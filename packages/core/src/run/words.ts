@@ -18,7 +18,8 @@ export function runEnding(report: Pick<RunReport, "ended" | "reason">): string {
 
 /**
  * What a result's row says of itself. "passed" is said of tests alone: a 503 with no test is "untested", neither passed
- * nor failed, as Newman counts it (a request, not a failure; `runFailed`).
+ * nor failed, as Newman counts it (a request, not a failure; `runFailed`). A `pm.test.skip` test is a passed test here,
+ * as the host records it (the pm-compat row of `pm.test.skip`).
  */
 export type RunMark = "passed" | "failed" | "skipped" | "untested";
 

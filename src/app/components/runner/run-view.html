@@ -196,12 +196,12 @@
     <thead>
       <tr>
         <th scope="col" class="num">#</th>
-        @if (iterated()) {
+        <!-- In a narrow view the iteration, the time and the actions fold into the name's and the status's cells (F4). -->
+        @if (iterated() && !compact()) {
         <th scope="col" class="num">Iteration</th>
         }
         <th scope="col">Request</th>
         <th scope="col">Status</th>
-        <!-- In a narrow view the time goes under the status and the actions under the name (F4). -->
         @if (!compact()) {
         <th scope="col" class="num">Time</th>
         }
@@ -216,11 +216,13 @@
       @for (row of rows(); track row.number) { @let result = row.result;
       <tr [class.run-result-failed]="failedOf(result)">
         <td class="num">{{ row.number }}</td>
-        @if (iterated()) {
+        @if (iterated() && !compact()) {
         <td class="num">{{ result.iteration + 1 }}</td>
         }
         <td class="run-name break-words">
-          {{ result.name }} @for (problem of problems(result); track $index) {
+          {{ result.name }} @if (iterated() && compact()) {
+          <p class="type-footnote text-label-secondary m-0">{{ words.iteration(result.iteration + 1) }}</p>
+          } @for (problem of problems(result); track $index) {
           <p class="type-footnote text-status-error break-words">{{ problem }}</p>
           } @if (compact()) {
           <div class="run-actions-under flex flex-wrap gap-x-4">

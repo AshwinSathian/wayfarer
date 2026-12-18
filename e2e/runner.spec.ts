@@ -701,6 +701,50 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
+// F4: the table's widest cases, an iterated run (the # and Iteration columns) on a 320 px phone, and the seven columns
+// beside the pinned sidebar at 1,024 px, where the composer is 544 px wide and not yet compact.
+for (const { width, pinned } of [
+  { width: 320, pinned: false },
+  { width: 1024, pinned: true },
+]) {
+  test(`an iterated run's table fits its region at ${width} px${pinned ? " beside the pinned sidebar" : ""}`, async ({
+    page,
+  }) => {
+    if (pinned) await page.addInitScript(() => localStorage.setItem("wayfarer:sidebar-pinned", "true"));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await seedCollection(page, [
+      {
+        name: "A request with a long name that has to wrap somewhere",
+        url: `${ECHO}/status/503`,
+        post: `pm.test("is 200", () => pm.response.to.have.status(200));`,
+      },
+      { name: "Fine", url: `${ECHO}/echo` },
+    ]);
+    const view = await openRun(page);
+    await view
+      .getByLabel("Data file for the run")
+      .setInputFiles({ name: "rows.json", mimeType: "application/json", buffer: Buffer.from('[{"a":1},{"a":2}]') });
+    await expect(view).toContainText("rows.json: 2 rows");
+    await view.getByRole("button", { name: "Run", exact: true }).click();
+    await expect(status(view)).toContainText("The run is complete.", { timeout: 30_000 });
+    await expect(resultRows(view)).toHaveCount(4);
+    await page.setViewportSize({ width, height: 900 });
+    const region = view.getByRole("region", { name: "Run results" });
+    // Compact, the iteration goes under the name and the time under the status: a column each was too wide.
+    for (const name of ["Iteration", "Time"])
+      await expect(region.getByRole("columnheader", { name })).toHaveCount(pinned ? 1 : 0);
+    if (!pinned) await expect(resultRows(view).nth(2).locator("td").nth(1)).toContainText("Iteration 2");
+    await expect
+      .poll(() => region.evaluate((element) => element.scrollWidth - element.clientWidth), { message: "the table" })
+      .toBeLessThanOrEqual(0);
+    const right = await region.evaluate((element) => element.getBoundingClientRect().right);
+    for (const button of await view.getByRole("button", { name: /^(Show record of|Open) / }).all()) {
+      const box = await button.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= right + 0.5, await button.getAttribute("aria-label")).toBe(true);
+    }
+  });
+}
+
 // U-013 and U-014 of docs/design/audit.md: a run that fails the same way many times says so once,
 // counts what passed and failed, and can show the failures alone.
 test("a run's report counts passed and failed, says a shared error once, and can show the failures alone", async ({

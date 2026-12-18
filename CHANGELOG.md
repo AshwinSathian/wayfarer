@@ -7,18 +7,6 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
-### Fixed
-
-- **A collection run no longer calls a request passed when nothing tested it.** A row with no tests got a green tick
-  and, for a screen reader, "Passed.", so a 503 Service Unavailable or a 404 read as passing, and the summary counted
-  it among "passed". A row now has a tick or a cross only when its tests ran or it got no response; otherwise it shows
-  its status in the status's own colour. The summary counts "passed" (every test passed), "failed" and "without tests",
-  and says "2 of 3 tests passed". The command line marks such a request `·` instead of `✓`. What fails a run, and its
-  exit code, are unchanged: a 503 with no test is still not a failure, as in Newman.
-- **A collection run's table fits a phone.** At 390 px the table was wider than its box, so "Show record" and "Open"
-  were cut ("Sho reco") with no sign that it scrolled. In a narrow view the time now goes under the status and the
-  two buttons under the request's name, and the table fits from 320 px.
-
 ### Security
 
 - **The build and test tools are updated past 14 advisories; none reached the app you load.** `npm audit` had
@@ -39,6 +27,16 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
   Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
   keys now go to the input method only.
+- **A collection run no longer calls a request passed when nothing tested it.** A row with no tests got a green tick
+  and, for a screen reader, "Passed.", so a 503 Service Unavailable or a 404 read as passing, and the summary counted
+  it among "passed". A row now has a tick only when it has tests and they passed, and a cross when a test failed
+  or the request failed (no response, or a script's error); otherwise it shows its status in the status's own
+  colour. A test skipped with `pm.test.skip` still counts as passed, as before. The summary counts "passed",
+  "failed" and "without tests", and says "2 of 3 tests passed". The command line marks such a request `·` instead of `✓`. What fails a run, and its
+  exit code, are unchanged: a 503 with no test is still not a failure, as in Newman.
+- **A collection run's table fits a phone.** At 390 px the table was wider than its box, so "Show record" and "Open"
+  were cut ("Sho reco") with no sign that it scrolled. In a narrow view the time now goes under the status and the
+  two buttons under the request's name, and the table fits from 320 px.
 
 ## [3.6.1] - 2026-11-25
 

@@ -69,6 +69,8 @@ export const runView = {
   untested: "without tests",
   skipped: "skipped",
   tests: (passed: number, total: number) => `${passed} of ${total} tests passed`,
+  /** Under a row's name, where a narrow view has no Iteration column. */
+  iteration: (n: number) => `Iteration ${n}`,
   /** Heard before a row's status, with the glyph that shows it. */
   rowMark: { passed: "Tests passed.", failed: "Failed." },
 } as const;

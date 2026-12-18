@@ -189,7 +189,7 @@ export class RunView {
   protected readonly harSource = signal<HarSource | null>(null);
   protected readonly failedOf = runFailed;
   /** The table's columns, for a row that spans them all. */
-  protected readonly columns = computed(() => (this.iterated() ? 1 : 0) + (this.compact() ? 4 : 6));
+  protected readonly columns = computed(() => (this.compact() ? 4 : this.iterated() ? 7 : 6));
 
   /** The glyph and the heard word for what a row's tests found; none for a row no test judged (F10). */
   protected markOf(result: RunResult): { failed: boolean; icon: IconName; words: string } | null {

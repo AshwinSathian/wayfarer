@@ -364,7 +364,7 @@ test("a request that gets no response fails the run; --bail stops there; --timeo
   const run = await cli(["run", path]);
   assert.equal(run.code, 1);
   assert.match(run.stdout, /✗ Down: no response/);
-  assert.match(run.stdout, /✓ After: 200 OK/);
+  assert.match(run.stdout, /· After: 200 OK/);
   const bailed = await cli(["run", path, "--bail"]);
   assert.doesNotMatch(bailed.stdout, /After/);
   assert.match(bailed.stdout, /The run stopped at the first failure\./);

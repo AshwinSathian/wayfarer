@@ -10,6 +10,7 @@ import {
   runCounts,
   runEnding,
   runFailed,
+  runMark,
   sharedErrorHeading,
   sharedErrors,
   scriptsOf,
@@ -227,7 +228,8 @@ function scriptHolders(source: CollectionExport): string[] {
  * app's run view does, and the summary counts it (D4.9, U-014).
  */
 function line(result: RunResult, iterations: number, said: Set<string>): string {
-  const mark = runFailed(result) ? "✗" : result.skipped ? "-" : "✓";
+  // ✓ is said of tests that passed: a 503 with no test is "·", not passing (F10).
+  const mark = { failed: "✗", skipped: "-", passed: "✓", untested: "·" }[runMark(result)];
   const where = iterations > 1 ? ` (iteration ${result.iteration + 1})` : "";
   const status = result.skipped
     ? "skipped"

@@ -62,8 +62,10 @@ after a reload. <!-- claim:C-094 -->
 Postman, Insomnia and OpenAPI files come in through Import in the sidebar, which shows what the file holds before
 anything is stored. <!-- claim:C-054 --> [Import](import.md) has the details.
 
-A collection runs from its menu (**Run…**). The table marks each request passed or failed with a glyph as well as a
-colour, and says whether it was sent from this page or through the Local Bridge. <!-- claim:C-114 -->
+A collection runs from its menu (**Run…**). The table marks a request that has tests passed or failed with a glyph as
+well as a colour (a test skipped with `pm.test.skip` is listed as passed), and says whether it was sent from this page
+or through the Local Bridge. A request with no tests shows its status alone: a 503 that nothing tested is not called
+passed. <!-- claim:C-114 -->
 
 ## Move the address into an environment
 

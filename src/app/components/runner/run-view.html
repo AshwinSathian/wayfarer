@@ -134,16 +134,19 @@
 
 @if (results.length) {
 <div class="run-summary flex flex-wrap items-center gap-x-5 gap-y-2">
-  <span class="run-count run-count-passed"
-    ><app-icon name="check_circle" class="icon-xs run-glyph" /><b>{{ passed() }}</b> passed</span
+  <!-- "Passed" counts the rows whose tests passed; a row no test judged is "without tests", a 503 too (F10). -->
+  <span class="run-count run-count-passed" [class.run-count-zero]="!passed()"
+    ><app-icon name="check_circle" class="icon-xs run-glyph" /><b>{{ passed() }}</b> {{ words.passed }}</span
   >
   <span class="run-count run-count-failed" [class.run-count-zero]="!failed()"
-    ><app-icon name="error" class="icon-xs run-glyph" /><b>{{ failed() }}</b> failed</span
+    ><app-icon name="error" class="icon-xs run-glyph" /><b>{{ failed() }}</b> {{ words.failed }}</span
   >
-  @if (skipped()) {
-  <span class="run-count"><b>{{ skipped() }}</b> skipped</span>
+  @if (untested()) {
+  <span class="run-count"><b>{{ untested() }}</b> {{ words.untested }}</span>
+  } @if (skipped()) {
+  <span class="run-count"><b>{{ skipped() }}</b> {{ words.skipped }}</span>
   } @if (tests().length) {
-  <span class="run-count"><b>{{ tests().length - failedTests() }}/{{ tests().length }}</b> tests</span>
+  <span class="run-count">{{ words.tests(tests().length - failedTests(), tests().length) }}</span>
   } @if (state.running()) {
   <progress
     class="run-progress"
@@ -193,14 +196,19 @@
     <thead>
       <tr>
         <th scope="col" class="num">#</th>
-        @if (iterated()) {
+        <!-- In a narrow view the iteration, the time and the actions fold into the name's and the status's cells (F4). -->
+        @if (iterated() && !compact()) {
         <th scope="col" class="num">Iteration</th>
         }
         <th scope="col">Request</th>
         <th scope="col">Status</th>
+        @if (!compact()) {
         <th scope="col" class="num">Time</th>
+        }
         <th scope="col">Tests</th>
+        @if (!compact()) {
         <th scope="col"><span class="sr-only">Actions</span></th>
+        }
       </tr>
     </thead>
     <tbody>
@@ -208,24 +216,31 @@
       @for (row of rows(); track row.number) { @let result = row.result;
       <tr [class.run-result-failed]="failedOf(result)">
         <td class="num">{{ row.number }}</td>
-        @if (iterated()) {
+        @if (iterated() && !compact()) {
         <td class="num">{{ result.iteration + 1 }}</td>
         }
         <td class="run-name break-words">
-          {{ result.name }} @for (problem of problems(result); track $index) {
+          {{ result.name }} @if (iterated() && compact()) {
+          <p class="type-footnote text-label-secondary m-0">{{ words.iteration(result.iteration + 1) }}</p>
+          } @for (problem of problems(result); track $index) {
           <p class="type-footnote text-status-error break-words">{{ problem }}</p>
+          } @if (compact()) {
+          <div class="run-actions-under flex flex-wrap gap-x-4">
+            <ng-container *ngTemplateOutlet="actions; context: { $implicit: row }" />
+          </div>
           }
         </td>
         <td>
           @if (result.skipped) {
           <span class="text-label-secondary">Skipped</span>
           } @else {
-          <!-- The glyph says the row's result, as its colour does (a run has no colour-only state). -->
+          <!-- The glyph says what the row's tests found, as its colour does (a run has no colour-only state). A row no
+               test judged has none: its status speaks in its own tone, and a 503 is not called passed (F10). -->
           <span class="inline-flex items-center gap-1.5"
-            ><app-icon
-              [name]="failedOf(result) ? 'error' : 'check_circle'"
-              [class]="failedOf(result) ? 'icon-xs text-status-error-text' : 'icon-xs text-status-success-text'"
-            /><span class="sr-only">{{ failedOf(result) ? "Failed. " : "Passed. " }}</span>
+            >@if (markOf(result); as mark) {<app-icon
+              [name]="mark.icon"
+              [class]="mark.failed ? 'icon-xs run-mark text-status-error-text' : 'icon-xs run-mark text-status-success-text'"
+            /><span class="sr-only">{{ mark.words }}&ngsp;</span>} @else {<span class="icon-xs run-mark-gap"></span>}
             @if (result.status) {
             <span class="status-code" [class]="statusTone(result.status)">{{ result.status }}</span>
             @if (result.statusText) {&ngsp;<span class="text-label-secondary">{{ result.statusText }}</span>} } @else {
@@ -234,40 +249,24 @@
           >
           @if (routeOf(row.record); as route) {
           <p class="type-footnote text-label-secondary m-0">{{ route }}</p>
-          } }
-        </td>
-        <td class="num">{{ formatDuration(result.durationMs) }}</td>
-        <td>{{ testsOf(result) }}</td>
-        <!-- One column for the row's actions, aligned on every row (V15). -->
-        <td class="run-actions text-right">
-          @if (row.record) {
-          <!-- The row opens into its exchange record (D4.12, U-076). -->
-          <button
-            uiButton
-            class="btn-sm run-action"
-            type="button"
-            [attr.aria-label]="'Show record of ' + result.name"
-            [attr.aria-expanded]="openRecord() === row.number"
-            [attr.aria-controls]="'run-record-' + row.number"
-            (click)="openRecord.set(openRecord() === row.number ? null : row.number)"
-            >Show record</button
-          >
-          } @if (requestOf(result.id); as doc) {
-          <!-- Its request, in a tab of its own: the run keeps its results (U-076). -->
-          <button
-            uiButton
-            class="btn-sm run-action"
-            type="button"
-            [attr.aria-label]="'Open ' + result.name"
-            (click)="openRequest.emit(doc)"
-            >Open</button
-          >
+          } } @if (compact() && result.durationMs !== undefined) {
+          <p class="type-footnote text-label-secondary m-0">{{ formatDuration(result.durationMs) }}</p>
           }
         </td>
+        @if (!compact()) {
+        <td class="num">{{ formatDuration(result.durationMs) }}</td>
+        }
+        <td>{{ testsOf(result) }}</td>
+        @if (!compact()) {
+        <!-- One column for the row's actions, aligned on every row (V15). -->
+        <td class="run-actions text-right">
+          <ng-container *ngTemplateOutlet="actions; context: { $implicit: row }" />
+        </td>
+        }
       </tr>
       @if (row.record && openRecord() === row.number) {
       <tr class="run-record-row">
-        <td [attr.colspan]="iterated() ? 7 : 6">
+        <td [attr.colspan]="columns()">
           <section
             [id]="'run-record-' + row.number"
             class="type-footnote"
@@ -302,3 +301,30 @@
 }
 
 <app-har-export-dialog [source]="harSource()" (closed)="harSource.set(null)" />
+
+<!-- A row's actions: in a column of their own, or under the request's name in a narrow view (F4). -->
+<ng-template #actions let-row>
+  @if (row.record) {
+  <!-- The row opens into its exchange record (D4.12, U-076). -->
+  <button
+    uiButton
+    class="btn-sm run-action"
+    type="button"
+    [attr.aria-label]="'Show record of ' + row.result.name"
+    [attr.aria-expanded]="openRecord() === row.number"
+    [attr.aria-controls]="'run-record-' + row.number"
+    (click)="openRecord.set(openRecord() === row.number ? null : row.number)"
+    >Show record</button
+  >
+  } @if (requestOf(row.result.id); as doc) {
+  <!-- Its request, in a tab of its own: the run keeps its results (U-076). -->
+  <button
+    uiButton
+    class="btn-sm run-action"
+    type="button"
+    [attr.aria-label]="'Open ' + row.result.name"
+    (click)="openRequest.emit(doc)"
+    >Open</button
+  >
+  }
+</ng-template>

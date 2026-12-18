@@ -134,7 +134,7 @@ export {
   type RunReport,
   type RunResult,
 } from "./run/runner";
-export { runCounts, runEnding, sharedErrorHeading, sharedErrors } from "./run/words";
+export { runCounts, runEnding, runMark, sharedErrorHeading, sharedErrors } from "./run/words";
 export { containsSecretPlaceholder } from "./send/wire";
 export { type TestResult } from "./send/assertions";
 export {
@@ -217,6 +217,7 @@ export {
   firstRun,
   firstRunWalk,
   importing,
+  runView,
   compare,
   scriptReview,
   sent,

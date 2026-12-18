@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runCounts, runEnding, sharedErrorHeading, sharedErrors } from "./words";
+import { runCounts, runEnding, runMark, sharedErrorHeading, sharedErrors } from "./words";
 
 const result = (error?: string, tests: boolean[] = []) => ({
   id: "r",
@@ -26,6 +26,16 @@ describe("what a run says (D4.9)", () => {
     expect(runCounts({ iterations: 2, results: [result(undefined, [true])] })).toBe(
       "1 result in 2 iterations; 0 failed; 1 of 1 tests passed.",
     );
+  });
+
+  it("marks a result passed only for its tests: a 503 with no test is neither passed nor failed", () => {
+    const unavailable = { ...result(), status: 503 };
+    const tested = { ...result(undefined, [true]), status: 503 };
+    expect(runMark(unavailable)).toBe("untested");
+    expect(runMark(tested)).toBe("passed");
+    expect(runMark(result(undefined, [true, false]))).toBe("failed");
+    expect(runMark(result("gone"))).toBe("failed");
+    expect(runMark({ ...result(), skipped: true })).toBe("skipped");
   });
 
   it("says an error that two or more results share once, the most frequent first", () => {

@@ -621,7 +621,7 @@ test("a run goes on while another tab is open, stops at the first failure when a
 });
 
 for (const theme of ["dark", "light"] as const) {
-  test(`a run's view has no critical or serious violation in the ${theme} theme, and is not wider than the window at four widths`, async ({
+  test(`a run's view has no critical or serious violation in the ${theme} theme, and is not wider than the window at five widths, its table too`, async ({
     page,
   }) => {
     test.slow();
@@ -656,7 +656,7 @@ for (const theme of ["dark", "light"] as const) {
     await expect(resultRows(view)).toHaveCount(3);
     await scan("after the run");
 
-    for (const width of [360, 390, 820, 1440]) {
+    for (const width of [320, 360, 390, 820, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(view.getByRole("button", { name: "Run again" })).toBeVisible();
       // Polled: below 1200 px the sidebar becomes a drawer, which takes the page a moment after the window changed.
@@ -665,7 +665,25 @@ for (const theme of ["dark", "light"] as const) {
           message: `at ${width} px`,
         })
         .toBeLessThanOrEqual(0);
-      // The table scrolls inside its own region when it must; the buttons stay in the window.
+      // F4: the table fits its region at every width, a phone's too: no column is scrolled out of sight.
+      const region = view.getByRole("region", { name: "Run results" });
+      await expect
+        .poll(() => region.evaluate((element) => element.scrollWidth - element.clientWidth), {
+          message: `the table at ${width} px`,
+        })
+        .toBeLessThanOrEqual(0);
+      for (const name of ["Show record of Fine", "Open Fine"]) {
+        await expect
+          .poll(
+            async () => {
+              const box = await view.getByRole("button", { name, exact: true }).boundingBox();
+              return !!box && box.x >= 0 && box.x + box.width <= width;
+            },
+            { message: `${name} at ${width} px` },
+          )
+          .toBe(true);
+      }
+      // The buttons stay in the window.
       // After a run the setup is one line with Change (U-096).
       for (const name of ["Run again", "JSON", "JUnit XML", "HAR…", "Change"]) {
         // Polled, like the width: the drawer's change of layout takes a moment.
@@ -679,6 +697,50 @@ for (const theme of ["dark", "light"] as const) {
           )
           .toBe(true);
       }
+    }
+  });
+}
+
+// F4: the table's widest cases, an iterated run (the # and Iteration columns) on a 320 px phone, and the seven columns
+// beside the pinned sidebar at 1,024 px, where the composer is 544 px wide and not yet compact.
+for (const { width, pinned } of [
+  { width: 320, pinned: false },
+  { width: 1024, pinned: true },
+]) {
+  test(`an iterated run's table fits its region at ${width} px${pinned ? " beside the pinned sidebar" : ""}`, async ({
+    page,
+  }) => {
+    if (pinned) await page.addInitScript(() => localStorage.setItem("wayfarer:sidebar-pinned", "true"));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await seedCollection(page, [
+      {
+        name: "A request with a long name that has to wrap somewhere",
+        url: `${ECHO}/status/503`,
+        post: `pm.test("is 200", () => pm.response.to.have.status(200));`,
+      },
+      { name: "Fine", url: `${ECHO}/echo` },
+    ]);
+    const view = await openRun(page);
+    await view
+      .getByLabel("Data file for the run")
+      .setInputFiles({ name: "rows.json", mimeType: "application/json", buffer: Buffer.from('[{"a":1},{"a":2}]') });
+    await expect(view).toContainText("rows.json: 2 rows");
+    await view.getByRole("button", { name: "Run", exact: true }).click();
+    await expect(status(view)).toContainText("The run is complete.", { timeout: 30_000 });
+    await expect(resultRows(view)).toHaveCount(4);
+    await page.setViewportSize({ width, height: 900 });
+    const region = view.getByRole("region", { name: "Run results" });
+    // Compact, the iteration goes under the name and the time under the status: a column each was too wide.
+    for (const name of ["Iteration", "Time"])
+      await expect(region.getByRole("columnheader", { name })).toHaveCount(pinned ? 1 : 0);
+    if (!pinned) await expect(resultRows(view).nth(2).locator("td").nth(1)).toContainText("Iteration 2");
+    await expect
+      .poll(() => region.evaluate((element) => element.scrollWidth - element.clientWidth), { message: "the table" })
+      .toBeLessThanOrEqual(0);
+    const right = await region.evaluate((element) => element.getBoundingClientRect().right);
+    for (const button of await view.getByRole("button", { name: /^(Show record of|Open) / }).all()) {
+      const box = await button.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= right + 0.5, await button.getAttribute("aria-label")).toBe(true);
     }
   });
 }
@@ -700,8 +762,10 @@ test("a run's report counts passed and failed, says a shared error once, and can
   await expect(view.getByRole("button", { name: "Run again" })).toBeVisible({ timeout: 15_000 });
 
   const summary = view.locator(".run-summary");
-  await expect(summary).toContainText("1 passed");
+  // Fine has no test: it is not called passed (F10).
+  await expect(summary).toContainText("0 passed");
   await expect(summary).toContainText("3 failed");
+  await expect(summary).toContainText("1 without tests");
   const shared = view.locator(".run-shared-error");
   await expect(shared).toHaveCount(1);
   await expect(shared).toContainText("3 requests failed with the same error");
@@ -737,7 +801,7 @@ test("a run's report says its counts once and that it is kept only until the tab
   await expect(status(view).getByText("2 results in 1 iteration; 1 failed; 0 of 0 tests passed.")).toHaveClass(
     /sr-only/,
   );
-  await expect(view.locator(".run-summary")).toContainText("1 passed");
+  await expect(view.locator(".run-summary")).toContainText("1 without tests");
   await expect(view.getByText("The report is kept only until this tab closes or the page reloads.")).toBeVisible();
 });
 
@@ -745,16 +809,28 @@ test("@claim:C-114 a run's rows say passed or failed with a glyph, and where eac
   page,
 }) => {
   await seedCollection(page, [
-    { name: "Fine", url: `${ECHO}/status/200` },
+    { name: "Fine", url: `${ECHO}/status/200`, post: `pm.test("is 200", () => pm.response.to.have.status(200));` },
+    { name: "Unavailable", url: `${ECHO}/status/503` },
     { name: "Gone", url: "http://127.0.0.1:9/a" },
   ]);
   const view = await openRun(page);
   await view.getByRole("button", { name: "Run", exact: true }).click();
   await expect(view.getByRole("button", { name: "Run again" })).toBeVisible({ timeout: 15_000 });
   const rows = resultRows(view);
-  await expect(rows.nth(0)).toContainText("Passed. 200");
-  await expect(rows.nth(0)).toContainText("Sent from this page");
-  await expect(rows.nth(1)).toContainText("Failed. No response");
+  const statusCell = (row: Locator) => row.locator("td").nth(2);
+  await expect(statusCell(rows.nth(0))).toContainText("Tests passed. 200");
+  await expect(statusCell(rows.nth(0))).toContainText("Sent from this page");
+  await expect(statusCell(rows.nth(0)).locator(".run-mark")).toHaveCount(1);
+  // F10: a 503 that nothing tested is its status, in the status's own tone: no glyph and no word says it passed.
+  await expect(statusCell(rows.nth(1))).toContainText("503");
+  await expect(statusCell(rows.nth(1))).not.toContainText(/passed|failed/i);
+  await expect(statusCell(rows.nth(1)).locator(".run-mark")).toHaveCount(0);
+  await expect(statusCell(rows.nth(2))).toContainText("Failed. No response");
+  const summary = view.locator(".run-summary");
+  await expect(summary).toContainText("1 passed");
+  await expect(summary).toContainText("1 failed");
+  await expect(summary).toContainText("1 without tests");
+  await expect(summary).toContainText("1 of 1 tests passed");
   await expect(view.locator(".run-summary .run-glyph")).toHaveCount(2);
 });
 

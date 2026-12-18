@@ -7,6 +7,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+## [3.6.2] - 2026-12-19
+
+Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.
+
 ### Security
 
 - **The build and test tools are updated past 14 advisories; none reached the app you load.** `npm audit` had

@@ -109,8 +109,12 @@ test("searching a response runs in the app's JSON worker, not on the main thread
 test.describe("An input method's Enter", () => {
   // Safari sends the Enter that commits a composition after compositionend, unmarked, with key code 229; the others
   // mark it isComposing. Either way it picks a word and is not the app's.
-  const imeEnter = (target: Element, init: KeyboardEventInit): boolean =>
-    target.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init }));
+  const imeEnter = (target: Element, init: KeyboardEventInit): boolean => {
+    if (init.keyCode === 229) target.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true }));
+    return target.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init }),
+    );
+  };
 
   for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
     const how = Object.keys(init)[0];
@@ -137,6 +141,17 @@ test.describe("An input method's Enter", () => {
       const palette = page.getByRole("dialog", { name: "Search and commands" });
       await expect(palette).toBeVisible();
       await field.press("Enter");
+      await expect(palette).toBeHidden();
+    });
+
+    test(`an Escape that cancels a composition leaves the palette open (${how})`, async ({ page }) => {
+      await page.goto("/app/");
+      const field = await openPalette(page);
+      await field.fill("settings");
+      await field.evaluate(imeEnter, { ...init, key: "Escape" });
+      const palette = page.getByRole("dialog", { name: "Search and commands" });
+      await expect(palette).toBeVisible();
+      await field.press("Escape");
       await expect(palette).toBeHidden();
     });
   }

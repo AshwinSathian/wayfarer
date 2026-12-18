@@ -82,6 +82,9 @@
     margin: 0;
     font-size: var(--type-site-body-size);
     line-height: var(--type-site-body-line);
+    /* A word longer than its line breaks rather than widen the page: with the browser's text at 32 px, "Changelog" in
+       the display size was 160 px wider than a 390 px window. */
+    overflow-wrap: break-word;
   }
   h1,
   h2,
@@ -132,11 +135,19 @@
   dd {
     text-wrap: pretty;
   }
-  /* No focus ring (an outline), from a pointer or the keyboard (maintainer, 2026-11-09), as in the app. A link's
-     underline, a button's fill and the header mark's inset edge say where focus is instead (WCAG 2.4.7). */
+  /* No focus ring (an outline), from a pointer or the keyboard (maintainer, 2026-11-09), as in the app. An edge inside
+     the box says where focus is instead (WCAG 2.4.7), after this layer. */
   :focus,
   :focus-visible {
     outline: none !important;
+  }
+  /* Forced colours take every box-shadow away, and with it that edge: there, and only there, focus is an outline in a
+     system colour, inside the box. In this layer, after the rule above: a layered !important beats an unlayered one. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: -2px;
+    }
   }
   ::selection {
     background: var(--selection-bg);
@@ -187,6 +198,17 @@
 
 /* --- Links, buttons --------------------------------------------------------------------------------------- */
 
+/* A picture that scrolls in its plate is a stop of its own: the picture would cover an edge inside its box, so the edge
+   is just outside it, in the plate's margin. */
+.plate > [tabindex]:focus-visible {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+/* What the keyboard reaches shows it (WCAG 2.4.7), as in the app (src/styles.css): an edge of ink, 2 px, inside the
+   box, so nothing moves or is cut off. Of no weight (:where), so a part that draws its focus otherwise says so. */
+:where(a[href], button, summary, input, [tabindex]:not([tabindex="-1"])):focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
 .link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -196,15 +218,11 @@
 .link:focus-visible {
   text-decoration-thickness: 2px;
 }
-/* The mark and name in the header: a link with no underline and no fill, so focus is an edge inside its box (WCAG 2.4.7),
-   with room around the mark for it. */
+/* The mark and name in the header: a link with no underline and no fill, with room around the mark for its focus edge. */
 .brand {
   margin: -0.25rem -0.5rem;
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-sm);
-}
-.brand:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 /* A quiet link: underlined only when pointed at or focused. */
@@ -240,6 +258,10 @@
 .btn:hover,
 .btn:focus-visible {
   background: var(--ink-hover);
+}
+/* On the ink, the edge is the label's colour, as the app's filled button's is. */
+.btn:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--on-ink);
 }
 .btn:active {
   background: var(--ink-press);
@@ -289,6 +311,13 @@
   top: 0;
   z-index: 20;
   background: var(--canvas-app);
+}
+/* Narrower than 20 em (a phone with the browser's text made larger), the header's Open Wayfarer is in the menu: beside
+   Menu it ran 112 px past a 390 px window at 32 px text. A rule here, as .btn's display is one. */
+@media (width < 20em) {
+  .open-app {
+    display: none;
+  }
 }
 /* The menu below 1024 px: the browser's <details>, with none of its look. */
 .menu > summary {
@@ -443,22 +472,19 @@
 
 /* --- Figures: the quiet number lines --------------------------------------------------------------------- */
 
-.figures > div {
+/* The number, then what it counts: read in that order, as it is drawn. */
+.figures > li {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1.5rem;
   align-items: baseline;
 }
 @media (min-width: 48em) {
-  .figures > div {
+  .figures > li {
     grid-template-columns: 10rem minmax(0, 1fr);
   }
 }
-.figures dt {
-  order: 2;
-}
-.figures dd {
-  order: 1;
+.figures > li > :first-child {
   text-align: right;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -701,9 +727,29 @@
   --pagefind-ui-border-radius: var(--radius-sm);
   --pagefind-ui-font: var(--font-text);
 }
-/* Pagefind sets its Clear button at 0.8 of its own size (11.2 px): nothing on the site is under 12 px. */
+/* Pagefind unsets every style of its own parts (all: unset), the focus edge with them: here it is again. Its
+   placeholder was a fifth of the text's colour (1.5:1); its marks were the browser's yellow. */
+#search :is(input, button, a):focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+/* With nothing typed, Pagefind hides Clear by its opacity alone, and the keyboard stopped on a button no one could see. */
+#search .pagefind-ui__search-clear.pagefind-ui__suppressed {
+  visibility: hidden;
+}
+#search .pagefind-ui__search-input::placeholder {
+  color: var(--label-secondary);
+  opacity: 1;
+}
+#search mark {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+/* Pagefind sets its Clear button at 0.8 of its own size (11.2 px): nothing on the site is under 12 px. Its own fill
+   covered the field's focus edge. */
 #search .pagefind-ui__search-clear {
   font-size: var(--type-site-caption-size);
+  background-color: transparent;
+  padding-left: 0.75rem;
 }
 
 /* The comparison pages' tables (W5.4): they scroll sideways in their own box on a narrow window, never the page. */
@@ -846,6 +892,9 @@
 }
 .demo-switch input:checked + span {
   color: var(--on-ink);
+}
+.demo-switch input:checked:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--on-ink);
 }
 @media (forced-colors: active) {
   .demo-switch input:checked {

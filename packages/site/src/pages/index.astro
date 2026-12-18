@@ -312,7 +312,7 @@ const graph = {
           AFTER.map((item) => (
             <div class={item.class}>
               <h3 class="rise type-site-title-3 text-ink">{item.title}</h3>
-              <p class="rise mt-2 mb-6 text-ink">
+              <p class="rise mt-2 mb-6 max-w-xl text-ink">
                 {item.text} <Claims ids={item.ids} />
               </p>
               <!-- On a phone the picture keeps its size, so that its words read, and the plate scrolls sideways. -->
@@ -414,7 +414,7 @@ const graph = {
                 <label><input type="radio" name="key-view" value="history" /><span>Kept in history</span></label>
               </div>
             </fieldset>
-            <div class="mt-5 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-3">
+            <div class="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3">
               <span class="text-ink-muted">Host</span>
               <code class="truncate text-ink">api.example.com</code>
               <span class="text-ink-muted">Authorization</span>
@@ -452,24 +452,24 @@ const graph = {
     <section aria-labelledby="figures" class="section frame">
       <div class="col-wide grid grid-cols-1 gap-10 lg:max-w-[72rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <h2 id="figures" class="rise type-site-title-1 text-ink">In figures</h2>
-        <dl class="figures space-y-7 lg:pt-2">
-          <div class="rise">
-            <dt class="text-ink">accounts to make before your first request. <Claims ids={["C-001"]} /></dt>
-            <dd class="type-site-title-2 text-ink sm:type-site-title-1">0</dd>
-          </div>
-          <div class="rise">
-            <dt class="text-ink">servers of ours between you and your API. <Claims ids={["C-001"]} /></dt>
-            <dd class="type-site-title-2 text-ink sm:type-site-title-1">0</dd>
-          </div>
-          <div class="rise">
-            <dt class="text-ink">PBKDF2 iterations between your passphrase and the vault's key. <Claims ids={["C-004"]} /></dt>
-            <dd class="type-site-title-2 text-ink sm:type-site-title-1">600,000</dd>
-          </div>
-          <div class="rise">
-            <dt class="text-ink">public claims about the app, each held by an automated test.</dt>
-            <dd class="type-site-title-2 text-ink sm:type-site-title-1">{ledger.length}</dd>
-          </div>
-        </dl>
+        <ul class="figures space-y-7 lg:pt-2">
+          <li class="rise">
+            <span class="type-site-title-2 text-ink sm:type-site-title-1">0</span>
+            <span class="text-ink">accounts to make before your first request. <Claims ids={["C-001"]} /></span>
+          </li>
+          <li class="rise">
+            <span class="type-site-title-2 text-ink sm:type-site-title-1">0</span>
+            <span class="text-ink">servers of ours between you and your API. <Claims ids={["C-001"]} /></span>
+          </li>
+          <li class="rise">
+            <span class="type-site-title-2 text-ink sm:type-site-title-1">600,000</span>
+            <span class="text-ink">PBKDF2 iterations between your passphrase and the vault's key. <Claims ids={["C-004"]} /></span>
+          </li>
+          <li class="rise">
+            <span class="type-site-title-2 text-ink sm:type-site-title-1">{ledger.length}</span>
+            <span class="text-ink">public claims about the app, each held by an automated test.</span>
+          </li>
+        </ul>
       </div>
     </section>
 

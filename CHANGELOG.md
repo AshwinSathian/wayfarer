@@ -32,11 +32,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   it among "passed". A row now has a tick only when it has tests and they passed, and a cross when a test failed
   or the request failed (no response, or a script's error); otherwise it shows its status in the status's own
   colour. A test skipped with `pm.test.skip` still counts as passed, as before. The summary counts "passed",
-  "failed" and "without tests", and says "2 of 3 tests passed". The command line marks such a request `·` instead of `✓`. What fails a run, and its
-  exit code, are unchanged: a 503 with no test is still not a failure, as in Newman.
+  "failed" and "without tests", and says "2 of 3 tests passed". The command line marks such a request `·` instead of
+  `✓`. What fails a run, and its exit code, are unchanged: a 503 with no test is still not a failure, as in Newman.
 - **A collection run's table fits a phone.** At 390 px the table was wider than its box, so "Show record" and "Open"
-  were cut ("Sho reco") with no sign that it scrolled. In a narrow view the time now goes under the status and the
-  two buttons under the request's name, and the table fits from 320 px.
+  were cut ("Sho reco") with no sign that it scrolled. In a narrow view the iteration and the two buttons now go
+  under the request's name and the time under the status, and the table fits from 320 px.
 
 - Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
   last response. The tab showed the other request's body and test results, and the route strip said the new

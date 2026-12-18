@@ -28,6 +28,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
   keys now go to the input method only.
 
+- Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
+  last response. The tab showed the other request's body and test results, and the route strip said the new
+  request had been "Sent from this page" when it had not been sent at all. The tab now starts without a response;
+  the last one is still in History.
+
 - Keyboard focus no longer falls to the page in three places, where the next key went nowhere. Setting up the vault
   from the status bar now leaves focus on its button, which reads "Vault unlocked": the button that opened the dialog
   was replaced by another one. Delete on a focused row of the collections tree leaves focus on the row now in its

@@ -29,6 +29,25 @@ describe("Composer: which tab a request goes into", () => {
     expect(first.bound()?.meta.id).toBe("x");
   });
 
+  it("a saved request opened into a tab that was sent does not keep the other request's answer", () => {
+    const tabs = TestBed.inject(Tabs);
+    component.loadCollectionRequest(makeRequestDoc({ id: "x" }));
+    const tab = tabs.active();
+    tab.responseStatusCode.set(200);
+    tab.responseData.set('{"ok":true}');
+    tab.lastTestResults.set([{ label: "ok", passed: false, source: "script" }]);
+    tab.historyKey.set(1);
+
+    component.loadCollectionRequest(makeRequestDoc({ id: "y" }));
+    expect(tabs.active()).toBe(tab);
+    expect(tab.bound()?.meta.id).toBe("y");
+    expect(tab.responseStatusCode()).toBeUndefined();
+    expect(tab.responseData()).toBe("");
+    expect(tab.lastTestResults()).toEqual([]);
+    expect(tab.record()).toBeNull();
+    expect(tab.historyKey()).toBeUndefined();
+  });
+
   it("Duplicate tab on the Environments tab or a settings tab makes no second one", () => {
     const tabs = TestBed.inject(Tabs);
     view.openEnvironments();

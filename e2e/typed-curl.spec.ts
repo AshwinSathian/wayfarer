@@ -38,3 +38,22 @@ test("@claim:C-107 a method typed before an address is offered as the method and
   await expect(page.getByRole("textbox", { name: "HTTP method" })).toHaveValue("POST");
   await expect(problem.getByRole("button")).toHaveCount(0);
 });
+
+test("a command imported into a tab that was sent leaves nothing of the last answer: no status, no tests, no Sent", async ({
+  page,
+}) => {
+  await page.goto("/app/");
+  const address = page.locator("input.address-url");
+  await address.fill(`${ECHO}/content/json?todo=1`);
+  await address.press("Enter");
+  const strip = page.locator("app-route-strip");
+  await expect(page.locator(".status-badge")).toHaveText("200");
+  await expect(strip.locator(".route-label-route")).toHaveText("Sent from this page");
+
+  await address.fill(`curl -X POST ${ECHO}/echo`);
+  await page.locator(".route-problem").getByRole("button", { name: "Import as request" }).click();
+  await expect(page.getByRole("textbox", { name: "HTTP method" })).toHaveValue("POST");
+  // The POST was never sent: the strip says where it would go, and the pane has no response.
+  await expect(strip.locator(".route-label-route")).not.toHaveText(/^Sent/);
+  await expect(page.locator(".status-badge")).toHaveCount(0);
+});

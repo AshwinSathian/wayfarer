@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { ECHO } from "./support/echo";
-import { dumpIdb, seedAndOpen } from "./support/app";
+import { dumpIdb, seedAndOpen, treeRow } from "./support/app";
 
 test.describe("Collections", () => {
   test("@claim:C-024 creates a collection, creates a request inside it, and loads it into the composer", async ({
@@ -259,4 +259,22 @@ test("a switched-off query parameter stays through opening, an edit of the addre
   await expect
     .poll(async () => JSON.stringify((await dumpIdb(page))["requests"]))
     .toContain('{"key":"off","value":"x","enabled":false}');
+});
+
+// loupe, WCAG 2.4.3: Delete on a focused row took the row and focus with it, to the page: the arrows did nothing.
+test("Delete on a focused row leaves focus in the tree, on the row now in its place, and the arrows move on", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await seedAndOpen(page, {}, { method: "GET", url: `${ECHO}/content/json`, folder: {} });
+  const tree = page.getByRole("tree");
+  const request = treeRow(tree, "Tripwire request");
+  await request.click();
+  await expect(request).toBeFocused();
+  await page.keyboard.press("Delete");
+  await expect(request).toHaveCount(0);
+  // The request was the last row: the one before it, its folder, takes focus.
+  await expect(treeRow(tree, "Tripwire folder")).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(tree.getByRole("treeitem").first()).toBeFocused();
 });

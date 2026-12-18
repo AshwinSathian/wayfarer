@@ -613,15 +613,22 @@ export class AppShell implements OnInit {
     if (added) untracked(() => this.revealInSidebar(`collection:${added.id}`));
   });
 
-  /** A file's Import ends on its first request, open in the composer (S5c): the next step is Send, not a closed dialog. */
+  /**
+   * A file's Import ends on its first request, open in the composer (S5c): the next step is Send, not a closed dialog.
+   * After the report has closed: while it is open the page is inert and takes no focus, and its close gave focus back
+   * to Import, hidden in the closed drawer below 1,200 px (loupe, WCAG 2.4.3).
+   */
   private readonly importedFirst = effect(() => {
     const added = this.importPipeline.addedFirst();
     if (!added) return;
-    untracked(() => {
-      const tree = this.collections.getCollectionTree(added.id);
-      const first = tree ? requestsInOrder(tree)[0] : undefined;
-      if (first) this.handleLoadCollectionRequest(first);
-    });
+    afterNextRender(
+      () => {
+        const tree = this.collections.getCollectionTree(added.id);
+        const first = tree ? requestsInOrder(tree)[0] : undefined;
+        if (first) this.handleLoadCollectionRequest(first);
+      },
+      { injector: this.injector },
+    );
   });
 
   /** The sidebar is shown (a drawer below 1,200 px), then the row selected in it. */

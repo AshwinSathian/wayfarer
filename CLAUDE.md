@@ -1169,7 +1169,7 @@ code errors.
   the route's mark). Aria writes `aria-level`, and `level()` read in a row's
   own binding throws at first render. `[wrap]="false"`: Aria
   wraps by default, WAI-ARIA's tree does not. A click on a row with
-  children opens or closes it (Aria's). Three things Aria does not do, each
+  children opens or closes it (Aria's). Four things Aria does not do, each
   with a test:
   - it does not follow focus: a row focused by code (`focusNode`, the
     menu giving focus back) is made Aria's active row in the row's
@@ -1180,7 +1180,10 @@ code errors.
   - it stops every key it handles (arrows, Home, End, Enter, Space, any
     letter): a listener on `window` never hears them from a row. The
     sidebar's single-key shortcuts ("c", "n", Delete) are read on `window`
-    in the capture phase, before the tree.
+    in the capture phase, before the tree;
+  - a focused row that leaves the rows (a delete) takes focus with it: the
+    tree focuses the row now in its place, or the last, when focus fell to
+    the body.
 
 ## Monaco
 

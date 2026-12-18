@@ -53,5 +53,5 @@ test("a wrong passphrase is an alert, and the field is marked invalid and descri
   await expect(alert).toHaveText("A passphrase needs at least 8 characters.");
   const field = create.getByLabel("Passphrase", { exact: true });
   await expect(field).toHaveAttribute("aria-invalid", "true");
-  await expect(field).toHaveAttribute("aria-describedby", "vault-error");
+  await expect(field).toHaveAttribute("aria-describedby", "vault-passphrase-rule vault-error");
 });

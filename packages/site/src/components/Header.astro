@@ -13,7 +13,8 @@ const LINKS = [
 const here = Astro.url.pathname;
 // The site's header: the name, the pages a reader looks for, the theme, and the app, on the page's own ground. Below
 // 1024 px the pages and the theme fold into a menu, and below 416 px the name is the mark alone, so that "Open
-// Wayfarer" keeps to one line at 320 px.
+// Wayfarer" keeps to one line at 320 px. Narrower than 20 em (a phone with the browser's text made larger), Open
+// Wayfarer moves into the menu: beside Menu it ran 112 px past a 390 px window at 32 px text.
 // One link is current, the longest the address starts with: "page" when it is this page, "true" when the page is in
 // its part of the site (a doc, under Docs).
 const match = LINKS.map(([, href]) => href as string)
@@ -54,10 +55,13 @@ const current = (href: string) => (href !== match ? undefined : href === here ? 
             ))
           }
           <ThemeToggle labelled />
+          <a href="/app/" class="rounded-sm px-3 py-2 text-ink no-underline hover:bg-paper-sunk min-[20em]:hidden">
+            Open Wayfarer
+          </a>
         </nav>
       </details>
       <span class="hidden lg:block"><ThemeToggle /></span>
-      <a href="/app/" class="btn type-site-small px-3 sm:px-4">Open Wayfarer</a>
+      <a href="/app/" class="open-app btn type-site-small px-3 sm:px-4">Open Wayfarer</a>
     </div>
   </div>
 </header>

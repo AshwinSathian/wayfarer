@@ -40,6 +40,24 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   ends with focus in the address field of the request it opened: below 1,200 px focus went back to Import, hidden in
   the closed sidebar, and at wider windows it stayed on Import.
 
+- **On the website, the keyboard's place shows everywhere.** The landing's pictures, the demo's Sent and Kept in
+  history switch, links in running text, the comparison tables, the changelog's versions and the docs' search field
+  took focus without looking any different, and the filled buttons only darkened slightly. Each now draws a 2 px edge,
+  as the app does. In Windows' high-contrast mode (forced colours) no focus showed at all; it is now an outline in the
+  system's highlight colour. The docs' search no longer stops on its hidden Clear button, its placeholder is readable,
+  matches are marked in the site's selection colour, and results no longer keep an empty column for pictures.
+
+- **On a phone with the browser's text made larger, the site no longer scrolls sideways.** At 390 px with text at
+  32 px the header ran 112 px past the window; below 20 em of window Open Wayfarer is now in the menu, and a word
+  longer than its line breaks.
+
+- **Screen readers hear the site in the order it is drawn.** The landing's figures were read label first and number
+  second; the changelog's version headings are now headings outside the button that opens each version.
+
+- Getting started names the response's Sent tab.
+
+- A local build of the site no longer makes pages of files under `docs/` that git ignores.
+
 ## [3.6.1] - 2026-11-25
 
 The redesign of 3.6.0, with one fix. 3.6.0 was tagged but never put on the site: its smoke test of loading the app offline failed on a preview, which led to this fix.

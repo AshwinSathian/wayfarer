@@ -113,7 +113,7 @@ test.describe("Receive a link (T1.3)", () => {
     await field.fill(code.replace(/(.{4})/g, "$1 "));
     await field.press("Enter");
     const report = receiver.getByRole("dialog", { name: "Import collection" });
-    await expect(report).toContainText('"the shared link" will add 1 collection and 1 request.');
+    await expect(report).toContainText("The shared link will add 1 collection and 1 request.");
     await expect(report.getByRole("list", { name: "Hosts its requests go to" })).toHaveText("api.shop.example.com");
     await report.getByRole("button", { name: "Cancel" }).click();
     await expect(report).toBeHidden();
@@ -155,7 +155,7 @@ test.describe("Receive a link (T1.3)", () => {
     const receiver = await (await browser.newContext()).newPage();
     await receiver.goto(address);
     await expect(receiver.getByRole("dialog", { name: "Import collection" })).toContainText(
-      '"the shared link" will add 1 collection and 1 request.',
+      "The shared link will add 1 collection and 1 request.",
     );
     expect(await receiver.evaluate(() => location.hash)).toBe("");
 
@@ -233,7 +233,7 @@ test("a link opened over an unsaved tab and an unlocked vault changes nothing be
   );
   await page.evaluate((fragment) => (location.hash = fragment), hash);
   const report = page.getByRole("dialog", { name: "Import collection" });
-  await expect(report).toContainText('"the shared link" will add 1 collection and 1 request.');
+  await expect(report).toContainText("The shared link will add 1 collection and 1 request.");
   await expect(address).toHaveValue(edited);
   await expect(unsaved).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Vault unlocked", exact: true })).toBeVisible();
@@ -262,7 +262,7 @@ test.describe("Paste a link (receive.md, Entry points)", () => {
     await box.getByRole("textbox", { name: "Code" }).fill(code);
     await box.getByRole("button", { name: "Open", exact: true }).click();
     const report = receiver.getByRole("dialog", { name: "Import collection" });
-    await expect(report).toContainText('"the shared link" will add 1 collection and 1 request.');
+    await expect(report).toContainText("The shared link will add 1 collection and 1 request.");
     expect(receiver.url()).toBe(at);
     expect(asked.filter((url) => url.includes("#share=") || new URL(url).hostname === "elsewhere.example")).toEqual([]);
     await report.getByRole("button", { name: "Cancel" }).click();

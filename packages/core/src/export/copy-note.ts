@@ -30,5 +30,10 @@ export function copyNote(
           ? " Its vault secrets are replaced by ***."
           : "";
   const reference = copied.includes("{{$secret.") ? " A vault secret is copied as its reference, not its value." : "";
-  return `Copied as ${format}${options.credentials ? ", with credentials" : ""}.${masked}${reference}`;
+  // A format with no way to skip the check (fetch) writes the same text either way: the copy says what it left out.
+  const checked =
+    source.insecure && copied === build(redactExport({ ...source, insecure: undefined }, options))
+      ? " It does not turn off the certificate check, which this request skips through the Local Bridge."
+      : "";
+  return `Copied as ${format}${options.credentials ? ", with credentials" : ""}.${masked}${reference}${checked}`;
 }

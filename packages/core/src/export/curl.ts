@@ -67,6 +67,7 @@ export function buildCurl(request: ExportRequest): string {
     // An imported collection can carry any string as its method; only a plain token goes unquoted.
     parts.push(`-X ${/^[A-Za-z]+$/.test(request.method) ? request.method : shellQuote(request.method)}`);
   }
+  if (request.insecure) parts.push("--insecure");
   // curl reads [] and {} in an address as a range or a list of addresses.
   if (/[[\]{}]/.test(request.url)) parts.push("--globoff");
   // An address that starts with "-" would be read as an option: --url takes it as its value.

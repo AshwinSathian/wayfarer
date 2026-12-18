@@ -284,7 +284,7 @@ describe("ImportPipeline", () => {
     expect(collections.importCollection).toHaveBeenCalledTimes(1);
     expect(collections.importCollection.mock.calls[0][0]).toMatchObject({
       collection: { name: "Imported from cURL" },
-      requests: [{ name: "GET api.test/users", url: "https://api.test/users" }],
+      requests: [{ name: "api.test/users", url: "https://api.test/users", settings: { tlsInsecure: true } }],
     });
   });
 

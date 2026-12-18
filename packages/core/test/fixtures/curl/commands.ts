@@ -19,6 +19,8 @@ export interface CurlFixture {
   /** Every header, in order, cookies given with `-b` as a `Cookie` header. */
   headers: [string, string][];
   body: ExportBody;
+  /** `-k`: the certificate is not verified. */
+  insecure?: true;
   /** How many things the import says it left out. */
   warnings?: number;
 }
@@ -111,7 +113,7 @@ export const CURL_FIXTURES: CurlFixture[] = [
     url: "https://localhost:8443/health",
     headers: [["accept", "*/*"]],
     body: none,
-    warnings: 1,
+    insecure: true,
   },
   {
     name: "a GraphQL query",

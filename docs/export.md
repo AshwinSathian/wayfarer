@@ -30,7 +30,11 @@ an encrypted link ([Sharing](sharing.md)).
 | File | `--data-binary '@file name'` |
 
 `HEAD` is written as `--head`: with `-X HEAD` curl sends the method and then
-waits for a body that never comes.
+waits for a body that never comes. A request whose Network tab has "Do not
+verify the server's certificate" is written with `--insecure`, in the
+command copied from the composer and from the response. As code it is
+`verify=False` for Python and `--verify=no` for HTTPie; `fetch` has no
+such option, so its code checks the certificate, and the copy says so.
 
 **A file is named, not embedded.** The command says `@report.pdf`; run it
 in the folder that holds the file. The app does not read a file to copy a

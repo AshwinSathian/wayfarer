@@ -5,7 +5,7 @@ import { UiCheckbox } from "../../ui/checkbox";
 import { UiSpinner } from "../../ui/spinner";
 import { UiInput } from "../../ui/input";
 import { Icon } from "../../shared/icon/icon";
-import { ImportPipeline } from "../../services/import-pipeline";
+import { ImportPipeline, PASTED_COMMAND } from "../../services/import-pipeline";
 import { CollectionsStore } from "../../services/collections-store";
 import { ScriptTrust } from "../../services/script-trust";
 import { SecretsVault } from "../../services/secrets-vault";
@@ -103,7 +103,7 @@ export class ImportDialog {
     const pasting = this.pipeline.pasting();
     if (!pasting) await this.pipeline.confirm();
     else if (pasting === "link") await this.pipeline.openPastedLink(this.pipeline.pasted());
-    else await this.pipeline.stage("the pasted command", this.pipeline.pasted());
+    else await this.pipeline.stage(PASTED_COMMAND, this.pipeline.pasted());
   }
 
   protected async importAndReview(): Promise<void> {
@@ -166,7 +166,7 @@ export class ImportDialog {
     const refused = this.pipeline.refused();
     if (!refused) return "";
     const issues = refused.issues.map((issue) => (issue.path ? `${issue.path} — ` : "") + issue.message);
-    return [`"${this.pipeline.fileName()}" was not imported:`, refused.message, ...issues].join(" ");
+    return [`${this.pipeline.source()} was not imported:`, refused.message, ...issues].join(" ");
   });
   protected readonly reportText = computed(() => {
     const imported = this.pipeline.imported();
@@ -175,7 +175,7 @@ export class ImportDialog {
     const known = [...this.reviews().values()].flatMap(({ known }) =>
       known ? [`You have this collection: ${known}. Review what this file changes.`] : [],
     );
-    const said = [...known, `"${this.pipeline.fileName()}" will add ${this.counts()}.`];
+    const said = [...known, `${this.pipeline.source()} will add ${this.counts()}.`];
     if (warnings) said.push(`${warnings} ${warnings === 1 ? "thing" : "things"} to know before you import.`);
     const [first] = imported.collections.length === 1 ? this.linesOf(imported.collections[0]) : [];
     if (first) said.push(receiverLineText(first));

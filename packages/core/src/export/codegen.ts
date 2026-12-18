@@ -87,6 +87,7 @@ function pythonCode(request: ExportRequest): string {
   } else if (body.mode === "binary" && body.fileName) {
     args.push(`data=open(${literal(body.fileName)}, "rb")`);
   }
+  if (request.insecure) args.push("verify=False");
   return [
     "import requests",
     "",
@@ -128,7 +129,7 @@ function httpieCode(request: ExportRequest): string {
   ].find((key) => key.startsWith("-"));
   if (dashed !== undefined)
     return notHttpie(`the name ${commentName(dashed)} starts with "-", which HTTPie reads as an option`);
-  const flags = ["--ignore-stdin"];
+  const flags = ["--ignore-stdin", ...(request.insecure ? ["--verify=no"] : [])];
   const items: string[] = [];
   for (const [key, value] of sentHeaders(request)) {
     if (unsafe(value))

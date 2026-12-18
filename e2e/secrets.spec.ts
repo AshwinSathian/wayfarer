@@ -25,6 +25,31 @@ test.describe("Secrets vault", () => {
     await expect(page.getByRole("dialog", { name: "Unlock vault", exact: true })).toBeVisible();
   });
 
+  test("says the passphrase's length before Set up vault is pressed, and names each field for a password manager", async ({
+    page,
+  }) => {
+    await page.goto("/app/");
+    await page.getByRole("button", { name: "Set up vault to store secrets", exact: true }).click();
+    const setUp = page.getByRole("dialog", { name: "Set up vault", exact: true });
+    const passphrase = setUp.getByLabel("Passphrase", { exact: true });
+    // The rule is there before anything is typed, and the field is described by it: the button is disabled with a reason.
+    await expect(setUp.getByText("A passphrase needs at least 8 characters.")).toBeVisible();
+    await expect(passphrase).toHaveAccessibleDescription("A passphrase needs at least 8 characters.");
+    await expect(passphrase).toHaveAttribute("autocomplete", "new-password");
+    await expect(setUp.getByLabel("Confirm passphrase", { exact: true })).toHaveAttribute(
+      "autocomplete",
+      "new-password",
+    );
+    await passphrase.fill("correct horse battery staple");
+    await setUp.getByLabel("Confirm passphrase", { exact: true }).fill("correct horse battery staple");
+    await setUp.getByRole("button", { name: "Set up vault", exact: true }).click();
+    await page.getByRole("button", { name: "Vault unlocked", exact: true }).click();
+    await page.getByRole("button", { name: "Vault locked", exact: true }).click();
+    const unlock = page.getByRole("dialog", { name: "Unlock vault", exact: true });
+    await expect(unlock.getByLabel("Passphrase", { exact: true })).toHaveAttribute("autocomplete", "current-password");
+    await expect(unlock.getByText("A passphrase needs at least 8 characters.")).toHaveCount(0);
+  });
+
   test("rejects a mismatched passphrase confirmation on first use", async ({ page }) => {
     await page.goto("/app/");
 

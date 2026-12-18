@@ -23,6 +23,8 @@ export interface ResponseExportContext {
   secrets: string[];
   /** The credentials of its Auth tab: masked unless an export asks for them. */
   credentials: string[];
+  /** The send's request did not verify the certificate (`settings.tlsInsecure`): a cURL command says `--insecure`. */
+  insecure?: true;
 }
 
 export interface BuildExportEntryInput {

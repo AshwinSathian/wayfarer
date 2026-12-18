@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { copyNote } from "./copy-note";
+import { generateCode } from "./codegen";
 import { buildCurl } from "./curl";
 import type { ExportSource } from "./request";
 
@@ -45,5 +46,15 @@ describe("copyNote (U-050)", () => {
     expect(copyNote("JavaScript (fetch)", reference, {}, buildCurl)).toBe(
       "Copied as JavaScript (fetch). A vault secret is copied as its reference, not its value.",
     );
+  });
+
+  it("says the certificate will be checked when the format cannot turn the check off, and only then", () => {
+    const insecure = request({ insecure: true });
+    const fetchCode = (sent: Parameters<typeof buildCurl>[0]) => generateCode("fetch", sent);
+    expect(copyNote("JavaScript (fetch)", insecure, {}, fetchCode)).toBe(
+      "Copied as JavaScript (fetch). It does not turn off the certificate check, which this request skips through the Local Bridge.",
+    );
+    expect(copyNote("cURL", insecure, {}, buildCurl)).toBe("Copied as cURL.");
+    expect(copyNote("JavaScript (fetch)", request(), {}, fetchCode)).toBe("Copied as JavaScript (fetch).");
   });
 });

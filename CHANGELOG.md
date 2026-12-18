@@ -23,6 +23,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- Typing with an input method (Japanese, Chinese, Korean) no longer sets off the app. The Enter that picks a word
+  ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
+  Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
+  keys now go to the input method only.
+
 - Keyboard focus no longer falls to the page in three places, where the next key went nowhere. Setting up the vault
   from the status bar now leaves focus on its button, which reads "Vault unlocked": the button that opened the dialog
   was replaced by another one. Delete on a focused row of the collections tree leaves focus on the row now in its
@@ -595,6 +600,7 @@ same name and version.
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
 
+
 - **The response's Tests tab takes you to the request's scripts.** "This request
   has no tests" ends in Add a test, and the line that says a request's
   scripts did not run ends in Open Scripts. Each opens the request's Scripts
@@ -614,6 +620,7 @@ same name and version.
   8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
+
 
 - The website no longer prints claim IDs ("C-001") beside its sentences. The landing, the comparison pages, the
   roadmap, "What changed in 3.0" and the blog read as plain text; before, nearly every sentence ended in a row of small
@@ -641,6 +648,7 @@ same name and version.
   8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
+
 
 - **The request's tabs say what they hold.** Params and Headers show how
   many rows will be sent ("Headers 2"). Body, Auth, Scripts and Network
@@ -675,6 +683,7 @@ same name and version.
   Each opens the site's page in a new tab. Before, no screen of the app linked to the docs, so someone stuck on a held
   script, a variable's scope or an import note had nowhere in the app to read more (U-166).
 
+
 - **A form body's first row is not sent until it has a name.** Choosing
   Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
   that was already checked while empty; Params and Headers stopped doing
@@ -684,6 +693,8 @@ same name and version.
   triangle beside it, which read as a Run button or a closed section, and
   "Post-response script" and "Tests" had icons of their own; all three are
   gone. (U-189)
+
+
 
 - **A request that got no response says why once.** The pane explained
   the failure under the status line and again in the Body tab, and kept
@@ -747,6 +758,7 @@ same name and version.
   triangle beside it, which read as a Run button or a closed section, and
   "Post-response script" and "Tests" had icons of their own; all three are
   gone. (U-189)
+
 
 - **A form body's first row is not sent until it has a name.** Choosing
   Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
@@ -3171,6 +3183,7 @@ first deploy.
   - A HAR written here imports again as the same requests.
   - The builder is fetched the first time a HAR is asked for, and is no longer in the first load.
   - See [`docs/export.md`](docs/export.md).
+
 
 - The message for a file that is not JSON is now "The file is not valid JSON, so it is not a file Wayfarer can import." for every kind of file; the Environments panel said "File does not contain a valid JSON payload."
 - **Collections saved by an earlier version are removed by this update, and collection and backup files are format 3.** A stored collection, folder and request did not hold what the settings above need, so the database goes to version 10 and empties those three stores and the body files only they named. Environments, global variables, secrets and history are kept, and the page says once that collections were removed. A collection file or a workspace backup written by 2.0 or 2.1 (`wayfarer/collection/2`, `wayfarer/workspace/2`) is refused with a message that names the format; nothing converts it. This was decided while the app has no users with data to keep (it is not deployed in any 2.x version). Export a collection again to get a format 3 file.

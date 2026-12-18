@@ -27,8 +27,17 @@ export function GET() {
     ["/changelog/", lastChanged("CHANGELOG.md")],
     ["/roadmap/", lastChanged("docs/roadmap.md")],
   ];
+  // A path is a file's name under docs/ or a post's slug: text, escaped as XML's, whatever a name holds.
+  const text = (value: string) =>
+    value
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&apos;");
   const urls = pages.map(
-    ([path, modified]) => `<url><loc>${SITE}${path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`,
+    ([path, modified]) =>
+      `<url><loc>${text(SITE + path)}</loc>${modified ? `<lastmod>${text(modified)}</lastmod>` : ""}</url>`,
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });

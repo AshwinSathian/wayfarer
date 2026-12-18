@@ -10,8 +10,13 @@ const PAGES = ["/", "/docs/getting-started/", "/docs/", "/changelog/", "/compare
 // The changelog has a version for each release: the first stops are every kind there is.
 const MAX_STOPS = 40;
 
+/** Two frames, then every transition the change started has ended (the site's buttons ease their fill and place). */
 async function frames(page: Page): Promise<void> {
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await page.evaluate(async () => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const transitions = document.getAnimations().filter((animation) => animation instanceof CSSTransition);
+    await Promise.allSettled(transitions.map((transition) => transition.finished));
+  });
 }
 
 /** Tabs through the page and names each stop whose pixels are the same focused and at rest. */

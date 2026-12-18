@@ -65,7 +65,7 @@ export class SocketView {
 
   /** Enter sends; Shift+Enter is a line break in the message. */
   protected onKeydown(event: KeyboardEvent): void {
-    if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+    if (event.key !== "Enter" || event.shiftKey) return;
     event.preventDefault();
     this.client.send();
   }

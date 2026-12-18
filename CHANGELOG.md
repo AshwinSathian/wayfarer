@@ -7,6 +7,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Fixed
+
+- Typing with an input method (Japanese, Chinese, Korean) no longer sets off the app. The Enter that picks a word
+  ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
+  Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
+  keys now go to the input method only.
+
 ## [3.6.1] - 2026-11-25
 
 The redesign of 3.6.0, with one fix. 3.6.0 was tagged but never put on the site: its smoke test of loading the app offline failed on a preview, which led to this fix.

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { ECHO } from "./support/echo";
+import { openPalette } from "./support/app";
 
 test.describe("Send request → view response", () => {
   test("@claim:C-022 sends a GET request and renders the response body, headers, and status", async ({ page }) => {
@@ -103,4 +104,40 @@ test("searching a response runs in the app's JSON worker, not on the main thread
   expect(requested.filter((path) => path.endsWith(".ts"))).toEqual([]);
   expect(workerUrls.slice(before).some((path) => /^\/app\/worker-[A-Z0-9]+\.js$/.test(path))).toBe(true);
   expect(consoleErrors.filter((text) => text.includes("json worker"))).toEqual([]);
+});
+
+test.describe("An input method's Enter", () => {
+  // Safari sends the Enter that commits a composition after compositionend, unmarked, with key code 229; the others
+  // mark it isComposing. Either way it picks a word and is not the app's.
+  const imeEnter = (target: Element, init: KeyboardEventInit): boolean =>
+    target.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init }));
+
+  for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+    const how = Object.keys(init)[0];
+
+    test(`does not send from the address (${how})`, async ({ page }) => {
+      await page.goto("/app/");
+      const sent: string[] = [];
+      page.on("request", (request) => {
+        if (request.url().includes("/content/json")) sent.push(request.url());
+      });
+      const urlInput = page.locator("input.address-url");
+      await urlInput.fill(`${ECHO}/content/json?todo=1`);
+      await urlInput.evaluate(imeEnter, init);
+      await urlInput.press("Enter");
+      await expect(page.locator(".status-badge")).toHaveText("200", { timeout: 15_000 });
+      expect(sent).toHaveLength(1);
+    });
+
+    test(`does not run a palette command (${how})`, async ({ page }) => {
+      await page.goto("/app/");
+      const field = await openPalette(page);
+      await field.fill("settings");
+      await field.evaluate(imeEnter, init);
+      const palette = page.getByRole("dialog", { name: "Search and commands" });
+      await expect(palette).toBeVisible();
+      await field.press("Enter");
+      await expect(palette).toBeHidden();
+    });
+  }
 });

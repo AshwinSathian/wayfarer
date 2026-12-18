@@ -10,11 +10,14 @@ import { listenForCspViolations } from "./app/services/diagnostics";
 import { takeShareFragment } from "./app/shared/share/link-at-start";
 import { showBootFailure } from "./app/shared/boot-failure";
 import { restoreTabsAtStart } from "./app/state/tabs-storage";
+import { holdImeKeys } from "./app/shared/ime-keys";
 
 // A shared link (T1.3) leaves the address bar before anything else reads the address.
 takeShareFragment();
 installTrustedTypesPolicy();
 listenForCspViolations();
+// Before any listener of the app: an input method's Enter and Escape are its own.
+holdImeKeys();
 
 // D3.3's widget catalogue, in development builds only: a production build
 // defines ngDevMode as false, and drops this branch and the page with it.

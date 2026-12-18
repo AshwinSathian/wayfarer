@@ -87,9 +87,9 @@ export class AddressRow {
     void this.view.pasteCurl(text);
   }
 
-  /** Enter in the address sends, as in Postman, Insomnia and Hoppscotch; not while an input method is composing. */
+  /** Enter in the address sends, as in Postman, Insomnia and Hoppscotch (an input method's Enter never gets here: holdImeKeys). */
   protected onEnter(event: Event): void {
-    if ((event as KeyboardEvent).isComposing || !this.store.draft().url || this.store.loadingState()) return;
+    if (!this.store.draft().url || this.store.loadingState()) return;
     event.preventDefault();
     this.send.emit();
   }

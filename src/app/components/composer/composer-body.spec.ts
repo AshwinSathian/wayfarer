@@ -332,6 +332,11 @@ describe("Composer: methods and body modes", () => {
       return copied.at(-1)!.split(" \\\n  ");
     };
 
+    it("a request that does not verify the certificate is --insecure, as curl's -k", async () => {
+      store.setTlsInsecure(true);
+      expect(await lines()).toEqual(["curl", "-X POST", "--insecure", "'https://a.test/upload'"]);
+    });
+
     it("a form: one --data-urlencode per field that is switched on, variables replaced", async () => {
       store.setBody({
         mode: "urlencoded",

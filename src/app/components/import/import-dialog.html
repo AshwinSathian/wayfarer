@@ -70,7 +70,7 @@
   </form>
   } @else if (pipeline.refused(); as refused) {
   <div class="import-refused space-y-2 type-callout text-status-error">
-    <p class="font-semibold">"{{ pipeline.fileName() }}" was not imported:</p>
+    <p class="font-semibold">{{ pipeline.source() }} was not imported:</p>
     <p>{{ refused.message }}</p>
     @if (refused.issues.length) {
     <ul class="list-disc pl-5 space-y-1">
@@ -85,7 +85,7 @@
     <!-- The report: what the file is, what it will add, what could not be kept. -->
     <div class="import-report">
       <p class="ds-section-label mb-1.5">{{ imported.report.formatName }}</p>
-      <p class="type-subhead text-label-primary">"{{ pipeline.fileName() }}" will add {{ counts() }}.</p>
+      <p class="type-subhead text-label-primary">{{ pipeline.source() }} will add {{ counts() }}.</p>
       <p class="type-footnote text-label-tertiary mt-0.5">{{ importing.footer }}</p>
     </div>
     @if (imported.report.warnings.length) {

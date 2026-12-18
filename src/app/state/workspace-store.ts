@@ -840,6 +840,7 @@ export class WorkspaceStore {
         url: built.url,
         headers: built.headers,
         body,
+        ...(content.settings.tlsInsecure && { insecure: true }),
         secrets: built.secrets,
         credentials: built.credentials,
       };

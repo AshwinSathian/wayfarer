@@ -25,6 +25,8 @@ export interface ExportRequest {
   /** In the order they are sent. */
   headers: [string, string][];
   body: ExportBody;
+  /** The server's certificate is not verified (`-k`): the request's `settings.tlsInsecure`. Only `true` is written. */
+  insecure?: true;
 }
 
 /** A request as built, with what a redactor must look for in it. */
@@ -105,5 +107,6 @@ export function redactExport(source: ExportSource, options: RedactOptions = {}):
             : body.mode === "binary"
               ? { mode: "binary", fileName: text(body.fileName) }
               : body,
+    ...(source.insecure && { insecure: true }),
   };
 }

@@ -11,6 +11,7 @@ import {
   rewrapDek,
   unwrapDek,
   validateVaultFile,
+  vaultSetup,
   type VaultFile,
   type VaultKey,
 } from "@wayfarer/core";
@@ -31,7 +32,7 @@ const CHANNEL = "wayfarer:vault";
 
 /** Why a new vault's passphrase cannot be used, or null. The passphrase is used exactly as typed. */
 export function passphraseProblem(passphrase: string, confirmation: string): string | null {
-  if (passphrase.length < 8) return "A passphrase needs at least 8 characters.";
+  if (passphrase.length < 8) return vaultSetup.length;
   if (passphrase !== confirmation) return "The passphrases do not match.";
   return null;
 }

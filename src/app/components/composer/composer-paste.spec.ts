@@ -127,8 +127,10 @@ describe("Composer: a cURL command pasted into the address field", () => {
     await paste("curl -k --compressed https://api.test/ -F 'upload=@report.pdf'");
 
     expect(store.pasteNotes()).toHaveLength(3);
+    // -k is the request's own setting, which the Local Bridge honours.
+    expect(store.draft().settings.tlsInsecure).toBe(true);
     const notes = (fixture.nativeElement as HTMLElement).querySelector(".paste-notes")?.textContent ?? "";
-    expect(notes).toContain("-k (do not check the server's certificate) was left out");
+    expect(notes).toContain("-k (do not check the server's certificate) is set as Do not verify the server's certificate");
     expect(notes).toContain("Choose the file again in the Body tab");
   });
 

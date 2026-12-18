@@ -143,7 +143,8 @@ export function curlToRequest(text: string): { name: string; content: RequestCon
   if (issues.length) throw new ImportError("This cURL command does not describe a request Wayfarer can send.", issues);
   const address = URL.parse(parsed.request.url);
   return {
-    name: `${content.method} ${address ? address.host + address.pathname : parsed.request.url}`,
+    // Without the method: the tree draws it before the name.
+    name: address ? address.host + address.pathname : parsed.request.url,
     content,
     warnings,
   };

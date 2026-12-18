@@ -460,10 +460,14 @@
           [type]="showPassphrase() ? 'text' : 'password'"
           [ngModel]="unlockPassphrase()"
           (ngModelChange)="unlockPassphrase.set($event)"
+          [attr.autocomplete]="isFirstVaultSetup() ? 'new-password' : 'current-password'"
           [attr.aria-invalid]="unlockError() ? 'true' : null"
-          [attr.aria-describedby]="unlockError() ? 'vault-error' : null"
+          [attr.aria-describedby]="passphraseDescription()"
           (keydown.enter)="unlockSecrets()"
         />
+        @if (isFirstVaultSetup()) {
+        <p id="vault-passphrase-rule" class="type-footnote text-label-secondary mt-1 mb-0">{{ vaultSetup.length }}</p>
+        }
       </div>
       @if (isFirstVaultSetup()) {
       <div>
@@ -472,6 +476,7 @@
           id="vault-passphrase-confirm"
           class="font-sans w-full"
           uiInput
+          autocomplete="new-password"
           [type]="showPassphrase() ? 'text' : 'password'"
           [ngModel]="confirmPassphrase()"
           (ngModelChange)="confirmPassphrase.set($event)"

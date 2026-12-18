@@ -83,7 +83,8 @@ export function parseHar(value: unknown): HarRequest[] {
     const path = URL.canParse(url) ? new URL(url).pathname : url;
     return [
       {
-        name: `${method} ${path}`,
+        // Without the method: the tree draws it before the name.
+        name: path,
         request: { method, url, headers, body: bodyOf(own(request, "postData"), warnings) },
         warnings,
       },

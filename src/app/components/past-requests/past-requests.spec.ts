@@ -262,6 +262,19 @@ describe("PastRequests", () => {
       expect(railOpen).toHaveBeenLastCalledWith(true);
     });
 
+    it("says a send that got no response in the app's words, not in the box of what a server sent", async () => {
+      const failed: PastRequest = { id: 3, ...historyEntry({ error: "No response. The browser does not say why." }) };
+      stored = [failed, ...pair];
+      fixture.componentRef.setInput("pastRequests", stored);
+      fixture.componentRef.setInput("openEntry", { id: 3, compare: false });
+      const host = fixture.nativeElement as HTMLElement;
+      await vi.waitFor(() => expect(text()).toContain("Timings: not recorded."));
+      expect(host.querySelector(".detail-body")).toBeNull();
+      expect(host.querySelector(".detail-note")?.textContent?.trim()).toBe(
+        "No response. The browser does not say why.",
+      );
+    });
+
     it("drops a slow read that a later open has passed", async () => {
       let release: (entry: PastRequest | null) => void = () => undefined;
       const slow = new Promise<PastRequest | null>((resolve) => (release = resolve));
@@ -304,6 +317,30 @@ describe("PastRequests", () => {
       (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(".diff-bar button")?.click();
       fixture.detectChanges();
       expect(text()).not.toContain("$.n");
+    });
+
+    it("a header that differs reads as words: Changed, a space, then its name", async () => {
+      const dated = (entry: PastRequest, date: string): PastRequest => ({
+        ...entry,
+        sent: { ...entry.sent, headers: [["X-Run", date]] },
+        response: { ...entry.response!, headers: [["date", date]] },
+      });
+      stored = [dated(pair[0], "Fri"), dated(pair[1], "Sat")];
+      fixture.componentRef.setInput("pastRequests", stored);
+      fixture.detectChanges();
+      component.selecting.set(true);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const boxes = host.querySelectorAll<HTMLInputElement>('.history-row input[type="checkbox"]');
+      boxes[0].click();
+      boxes[1].click();
+      fixture.detectChanges();
+      [...host.querySelectorAll("button")].find((button) => button.textContent === "Compare the two")?.click();
+      await vi.waitFor(() => expect(host.querySelectorAll(".diff-list li")).toHaveLength(2));
+      const rows = [...host.querySelectorAll(".diff-list li")].map((row) =>
+        row.textContent?.replace(/\s+/g, " ").trim(),
+      );
+      expect(rows).toEqual(["Changed date: Fri to Sat", "Changed X-Run: Fri to Sat"]);
     });
   });
 });

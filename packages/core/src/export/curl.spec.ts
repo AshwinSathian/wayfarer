@@ -77,6 +77,12 @@ describe("buildCurl", () => {
     expect(buildCurl(request({ method: "HEAD" }))).toBe("curl \\\n  --head \\\n  'https://api.test/'");
   });
 
+  it("a request that does not verify the certificate is --insecure, also after the redactor", () => {
+    expect(buildCurl(request({ insecure: true }))).toBe("curl \\\n  --insecure \\\n  'https://api.test/'");
+    expect(redactExport({ ...request({ insecure: true }), secrets: [], credentials: [] }).insecure).toBe(true);
+    expect(redactExport({ ...request({}), secrets: [], credentials: [] })).not.toHaveProperty("insecure");
+  });
+
   it("a form is one --data-urlencode per field, the name encoded here since curl encodes only the value", () => {
     const command = buildCurl(
       request({

@@ -323,6 +323,8 @@ export const vaultSetup = {
   title: "Set up vault",
   fields: ["Passphrase", "Confirm passphrase"],
   note: "There is no way to recover a forgotten passphrase.",
+  /** Shown under a new passphrase's field from the start, and said again if Set up vault is pressed without it. */
+  length: "A passphrase needs at least 8 characters.",
   reveal: "Show passphrase",
   storeAsSecret: "Store as a secret",
   palette: ["Set up vault", "Unlock vault", "Add a secret"],

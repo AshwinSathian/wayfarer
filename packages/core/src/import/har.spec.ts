@@ -10,7 +10,7 @@ describe("parseHar", () => {
   it("a HAR 1.2 file with three entries is three requests, in the file's order", () => {
     const requests = parseHar(har);
 
-    expect(requests.map((request) => request.name)).toEqual(["GET /users", "POST /users", "POST /login"]);
+    expect(requests.map((request) => request.name)).toEqual(["/users", "/users", "/login"]);
     expect(requests[0].request).toEqual({
       method: "GET",
       url: "https://api.example.test/users?page=2",

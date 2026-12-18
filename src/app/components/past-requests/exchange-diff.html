@@ -83,8 +83,9 @@
   <ul class="diff-list">
     @for (change of d.headers; track change.name) {
     <li class="type-callout">
-      <span class="diff-kind type-footnote">{{ kindWord(change) }}</span>
-      <span class="font-mono">{{ change.name }}</span>: <span class="font-mono">{{ values(change.a) }}</span> to
+      <span class="diff-kind type-footnote">{{ kindWord(change) }}</span>&ngsp;<span class="font-mono"
+        >{{ change.name }}</span
+      >: <span class="font-mono">{{ values(change.a) }}</span> to
       <span class="font-mono">{{ values(change.b) }}</span>
     </li>
     }
@@ -110,8 +111,9 @@
   <ul class="diff-list">
     @for (change of d.requestHeaders; track change.name) {
     <li class="type-callout">
-      <span class="diff-kind type-footnote">{{ kindWord(change) }}</span>
-      <span class="font-mono">{{ change.name }}</span>: <span class="font-mono">{{ values(change.a) }}</span> to
+      <span class="diff-kind type-footnote">{{ kindWord(change) }}</span>&ngsp;<span class="font-mono"
+        >{{ change.name }}</span
+      >: <span class="font-mono">{{ values(change.a) }}</span> to
       <span class="font-mono">{{ values(change.b) }}</span>
     </li>
     }

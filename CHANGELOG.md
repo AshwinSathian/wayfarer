@@ -23,18 +23,39 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- Typing with an input method (Japanese, Chinese, Korean) no longer sets off the app. The Enter that picks a word
+  ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
+  Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
+  keys now go to the input method only.
+
+- Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
+  last response. The tab showed the other request's body and test results, and the route strip said the new
+  request had been "Sent from this page" when it had not been sent at all. The tab now starts without a response;
+  the last one is still in History.
+
+- Keyboard focus no longer falls to the page in three places, where the next key went nowhere. Setting up the vault
+  from the status bar now leaves focus on its button, which reads "Vault unlocked": the button that opened the dialog
+  was replaced by another one. Delete on a focused row of the collections tree leaves focus on the row now in its
+  place (or the one before, if it was the last), so the arrow keys go on working. Importing a cURL command or a file
+  ends with focus in the address field of the request it opened: below 1,200 px focus went back to Import, hidden in
+  the closed sidebar, and at wider windows it stayed on Import.
+
 - **On the website, the keyboard's place shows everywhere.** The landing's pictures, the demo's Sent and Kept in
   history switch, links in running text, the comparison tables, the changelog's versions and the docs' search field
   took focus without looking any different, and the filled buttons only darkened slightly. Each now draws a 2 px edge,
   as the app does. In Windows' high-contrast mode (forced colours) no focus showed at all; it is now an outline in the
   system's highlight colour. The docs' search no longer stops on its hidden Clear button, its placeholder is readable,
   matches are marked in the site's selection colour, and results no longer keep an empty column for pictures.
+
 - **On a phone with the browser's text made larger, the site no longer scrolls sideways.** At 390 px with text at
   32 px the header ran 112 px past the window; below 20 em of window Open Wayfarer is now in the menu, and a word
   longer than its line breaks.
+
 - **Screen readers hear the site in the order it is drawn.** The landing's figures were read label first and number
   second; the changelog's version headings are now headings outside the button that opens each version.
+
 - Getting started names the response's Sent tab.
+
 - A local build of the site no longer makes pages of files under `docs/` that git ignores.
 
 ## [3.6.1] - 2026-11-25

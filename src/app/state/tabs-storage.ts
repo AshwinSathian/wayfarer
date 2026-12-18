@@ -290,7 +290,7 @@ export class TabsStorage {
       tab.historyKey.set(record.historyKey);
       const entry = record.historyKey === undefined ? null : await this.historyRepository.get(record.historyKey);
       if (entry) tab.showRecorded(entry);
-      else tab.resetResponse();
+      else tab.forgetAnswer();
     }
   }
 

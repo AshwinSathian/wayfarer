@@ -59,6 +59,20 @@ export const sent = {
   historyKept: "History kept this request. No response came.",
 } as const;
 
+/**
+ * A collection run's summary and rows. "Passed" is said of tests alone: a request with no tests (a 503 among them) is
+ * counted "without tests", never passed (F10).
+ */
+export const runView = {
+  passed: "passed",
+  failed: "failed",
+  untested: "without tests",
+  skipped: "skipped",
+  tests: (passed: number, total: number) => `${passed} of ${total} tests passed`,
+  /** Heard before a row's status, with the glyph that shows it. */
+  rowMark: { passed: "Tests passed.", failed: "Failed." },
+} as const;
+
 /** The Sent part of the response: what the app built and sent, as history keeps it. */
 export const sentPart = {
   tab: "Sent",

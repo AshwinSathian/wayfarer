@@ -20,6 +20,8 @@ npx wayfarer-cli run orders.postman_collection.json -e local.postman_environment
 The run is complete. 2 results in 1 iteration; 0 failed; 3 of 3 tests passed.
 ```
 
+A request with no tests is marked `·`: its status is shown, but nothing tested it, so it is not called passed.
+
 When a test fails, the line says what was expected, and the exit code is `1`:
 
 ```

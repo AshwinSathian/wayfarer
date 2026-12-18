@@ -552,17 +552,21 @@ pre,
   .ds-table.run-results :is(th, td) {
     padding-inline: 6px;
   }
+}
 
-  /* The actions share the column's room, each on a line of its own, its words wrapping: they were cut at the edge of
-     the table ("Show reco"), or scrolled out of view. */
-  .ds-table.run-results .run-action {
-    display: block;
-    width: 100%;
-    height: auto;
-    padding-block: 2px;
-    white-space: normal;
-    text-align: end;
-  }
+/* Under the request's name in a narrow view (F4): each action on the name's edge. At 320 px the column is narrower
+   than "Show record", so its words may wrap, starting where the name starts. */
+.run-actions-under .ui-button.run-action {
+  height: auto;
+  padding-inline: 0;
+  white-space: normal;
+  text-align: start;
+}
+
+/* A row that no test judged keeps the glyph's room, so that every status code starts in one place (F10). */
+.run-mark-gap {
+  display: inline-block;
+  width: 1em;
 }
 
 /* A response's headers (U-058): a name or a value breaks between words, and inside one only when nothing else fits.
@@ -653,7 +657,7 @@ pre,
 .run-count-failed {
   color: var(--status-error-text);
 }
-.run-count-failed.run-count-zero {
+.run-count.run-count-zero {
   color: var(--label-secondary);
 }
 .run-count-passed b {
@@ -662,7 +666,7 @@ pre,
 .run-count-failed b {
   color: var(--status-error-text);
 }
-.run-count-failed.run-count-zero b {
+.run-count.run-count-zero b {
   color: var(--label-primary);
 }
 .run-progress {

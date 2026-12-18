@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from "@angular/core";
 import { scriptsApproved, scriptsOf } from "@wayfarer/core";
 import { UiButton } from "../../ui/button";
@@ -13,6 +14,8 @@ import {
   runCounts,
   runEnding,
   runFailed,
+  runMark,
+  runView,
   sent,
   sharedErrorHeading,
   sharedErrors,
@@ -25,6 +28,7 @@ import { CollectionsStore } from "../../services/collections-store";
 import { ScriptTrust } from "../../services/script-trust";
 import { ScriptReviewDialog } from "../composer/script-review-dialog";
 import { Icon } from "../../shared/icon/icon";
+import type { IconName } from "../../shared/icon/icon-paths";
 import { historyExchange, type HarSource } from "../../shared/inspect/har-export";
 import { saveFile } from "../../shared/save-file";
 import { RunState } from "../../state/run-state";
@@ -39,7 +43,17 @@ import { ExchangeRecordView } from "../exchange-record/exchange-record";
  */
 @Component({
   selector: "app-run-view",
-  imports: [ExchangeRecordView, Icon, ScriptReviewDialog, UiButton, UiCheckbox, UiInput, UiSpinner, HarExportDialog],
+  imports: [
+    ExchangeRecordView,
+    Icon,
+    NgTemplateOutlet,
+    ScriptReviewDialog,
+    UiButton,
+    UiCheckbox,
+    UiInput,
+    UiSpinner,
+    HarExportDialog,
+  ],
   templateUrl: "./run-view.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -48,6 +62,9 @@ export class RunView {
   private readonly collections = inject(CollectionsStore);
 
   readonly run = input.required<RunState>();
+  /** The composer is narrow (`Composer.compact`): the time and the actions fold into other cells (F4). */
+  readonly compact = input(false);
+  protected readonly words = runView;
   protected readonly formatDuration = formatDuration;
   protected readonly statusTone = statusTone;
 
@@ -63,19 +80,16 @@ export class RunView {
     const tree = this.collections.getCollectionTree(collectionId);
     return tree ? requestsInOrder(tree, folderId) : [];
   });
-  protected readonly failed = computed(() => this.run().results().filter(runFailed).length);
-  protected readonly passed = computed(
-    () =>
-      this.run()
-        .results()
-        .filter((result) => !result.skipped && !runFailed(result)).length,
-  );
-  protected readonly skipped = computed(
-    () =>
-      this.run()
-        .results()
-        .filter((result) => result.skipped).length,
-  );
+  /** How many results have each mark: "passed" is said of tests alone, so a 503 nothing tested is "untested" (F10). */
+  private readonly marks = computed(() => {
+    const counts = { passed: 0, failed: 0, skipped: 0, untested: 0 };
+    for (const result of this.run().results()) counts[runMark(result)]++;
+    return counts;
+  });
+  protected readonly failed = computed(() => this.marks().failed);
+  protected readonly passed = computed(() => this.marks().passed);
+  protected readonly untested = computed(() => this.marks().untested);
+  protected readonly skipped = computed(() => this.marks().skipped);
   /** How many results the run should give: its requests once an iteration. A script can send more or fewer. */
   protected readonly expected = computed(() => {
     const run = this.run();
@@ -174,6 +188,20 @@ export class RunView {
   protected readonly sharedHeading = sharedErrorHeading;
   protected readonly harSource = signal<HarSource | null>(null);
   protected readonly failedOf = runFailed;
+  /** The table's columns, for a row that spans them all. */
+  protected readonly columns = computed(() => (this.iterated() ? 1 : 0) + (this.compact() ? 4 : 6));
+
+  /** The glyph and the heard word for what a row's tests found; none for a row no test judged (F10). */
+  protected markOf(result: RunResult): { failed: boolean; icon: IconName; words: string } | null {
+    switch (runMark(result)) {
+      case "failed":
+        return { failed: true, icon: "error", words: runView.rowMark.failed };
+      case "passed":
+        return { failed: false, icon: "check_circle", words: runView.rowMark.passed };
+      default:
+        return null;
+    }
+  }
 
   /** The data file being read, if one is: Run pressed in that moment waits for it, or the run would go without it. */
   private reading: Promise<void> = Promise.resolve();

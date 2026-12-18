@@ -22,6 +22,7 @@
     <app-run-view
       class="block space-y-5"
       [run]="run"
+      [compact]="compact()"
       (openBridge)="openBridge.emit()"
       (openRequest)="loadCollectionRequest($event)"
     />

@@ -7,8 +7,26 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Security
+
+- **The build and test tools are updated past 14 advisories; none reached the app you load.** `npm audit` had
+  reported the development server's vite (GHSA-p4f5-76q4-ffq7), cross-spawn (on Windows only), minimatch, semver,
+  ws, css-what and the npm copy of DOMPurify. They are now vite 8.4.4 (8.3.8 inside the Angular build), cross-spawn
+  7.1.2, minimatch 11.0.18, semver 7.8.6 (angular-eslint 22.8.0), ws 8.23, css-what 8.1.0 and DOMPurify 3.5.1, with
+  Angular 22.3, Vitest 5.1.2, Playwright 1.66, wrangler 4.176 and the other minor and patch releases in their ranges.
+  The CI audit check now says "no advisory but the 1 allowed (GHSA-fc5q-39xc-vjpf)". Each of these packages runs
+  only while the app is built, tested or served for development. The editor in the app carries its own copy of
+  DOMPurify (3.4.15, built into Monaco) that the update does not change; both of its advisories need the
+  `SAFE_FOR_TEMPLATES` option, which Monaco never sets. The site's Astro moved to its development dependencies: it
+  writes static pages and none of its code is in them, and the SVG optimiser that pulls in css-what is not used by
+  the site's build.
+
 ### Fixed
 
+- Typing with an input method (Japanese, Chinese, Korean) no longer sets off the app. The Enter that picks a word
+  ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
+  Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
+  keys now go to the input method only.
 - A cURL command with `-k` or `--insecure` imports as a request with "Do not verify the server's certificate"
   ticked in its Network tab, which the Local Bridge honours. Before, `-k` was dropped with a warning that the
   Local Bridge could not skip the check, which it can. The warning now says that only the Local Bridge skips it.

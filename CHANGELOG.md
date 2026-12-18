@@ -23,6 +23,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- Typing with an input method (Japanese, Chinese, Korean) no longer sets off the app. The Enter that picks a word
+  ran the highlighted command in the palette, ended a rename or made a new environment with half the name, and in
+  Safari sent the request from the address. Escape that cancels a composition closed the dialog or the rename. Both
+  keys now go to the input method only.
+
 - Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
   last response. The tab showed the other request's body and test results, and the route strip said the new
   request had been "Sent from this page" when it had not been sent at all. The tab now starts without a response;

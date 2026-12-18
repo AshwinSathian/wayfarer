@@ -173,12 +173,34 @@ export class Tree<T> {
 
   constructor() {
     effect(() => {
-      this.rows();
+      const rows = this.rows();
       const key = untracked(() => this.refocus);
-      if (!key) return;
-      this.refocus = null;
-      afterNextRender(() => this.focusNode(key), { injector: this.injector });
+      if (key) {
+        this.refocus = null;
+        afterNextRender(() => this.focusNode(key), { injector: this.injector });
+        return;
+      }
+      // The focused row is going (a delete): focus goes to the row drawn in its place, else the last, not to the page
+      // (loupe, WCAG 2.4.3). The rows are still the old ones here: the template is drawn after this effect.
+      const focused = document.activeElement?.closest<HTMLElement>(".ui-tree-row");
+      if (!focused || !this.host.nativeElement.contains(focused) || rows.has(focused.dataset["key"] ?? "")) return;
+      const index = this.shownRows().indexOf(focused);
+      afterNextRender(
+        () => {
+          if (document.activeElement !== document.body) return;
+          const shown = this.shownRows();
+          shown[Math.min(index, shown.length - 1)]?.focus();
+        },
+        { injector: this.injector },
+      );
     });
+  }
+
+  /** The rows on screen, in order: a closed node's children are not. */
+  private shownRows(): HTMLElement[] {
+    return Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>(".ui-tree-row")).filter((row) =>
+      row.checkVisibility(),
+    );
   }
 
   /** Moves keyboard focus to a node's row, if it is visible. */

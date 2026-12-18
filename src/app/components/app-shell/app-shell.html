@@ -371,22 +371,19 @@
         <app-icon name="router" class="icon-xs" />Route: {{ routeSetting() }}
       </button>
       <!-- One name, Vault. With none made, the button is the way in: what it is for, then Set up vault (audit 11). The
-           list inside it is Secrets, a button of its own once there is a vault to hold them. -->
-      @if (secretsService.made() === false) {
-      <button type="button" uiButton class="btn-plain status-control" (click)="openLockDialog()">
-        <app-icon name="lock" class="icon-xs" />Set up vault to store secrets
-      </button>
-      } @else {
+           list inside it is Secrets, a button of its own once there is a vault to hold them. One button whose words
+           change: two in an @if, the one that opened Set up vault was gone when it closed, and focus fell to the page. -->
       <button
         type="button"
         uiButton
         class="btn-plain status-control"
         (click)="secretsUnlocked ? lockSecrets() : openLockDialog()"
-        [uiTooltip]="vaultAction()"
+        [uiTooltip]="secretsService.made() === false ? '' : vaultAction()"
       >
-        <app-icon [name]="secretsUnlocked ? 'lock_open' : 'lock'" class="icon-xs" />{{ secretsUnlocked ? "Vault
-        unlocked" : "Vault locked" }}
+        <app-icon [name]="secretsUnlocked ? 'lock_open' : 'lock'" class="icon-xs" />{{ secretsService.made() === false ?
+        "Set up vault to store secrets" : secretsUnlocked ? "Vault unlocked" : "Vault locked" }}
       </button>
+      @if (secretsService.made() !== false) {
       <button
         type="button"
         uiButton

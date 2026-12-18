@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { relative } from "node:path";
 import { axe } from "./support/axe";
@@ -436,12 +437,18 @@ test("the header fits the window when the web fonts do not load", async ({ page 
 });
 
 // W2.2: every file of docs/ is a page, and the search, the site's one script, finds them.
+// A file under docs/ that git ignores (the maintainer's private docs/design/) is no page: a local build listed 30.
 test("every doc of the repository is a page of the site, its links leading to pages", async ({ page }) => {
-  const docs = readdirSync("docs", { recursive: true })
-    .map(String)
-    .filter((name) => name.endsWith(".md"))
-    .map((name) => name.split("\\").join("/").slice(0, -3));
+  const listed = (...args: string[]) =>
+    execFileSync("git", ["ls-files", "-z", ...args, "--exclude-standard", "--", "docs"], { encoding: "utf8" })
+      .split("\0")
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => name.slice("docs/".length, -3));
+  const docs = listed("--cached", "--others");
   expect(docs.length).toBeGreaterThan(15);
+  for (const ignored of listed("--others", "--ignored")) {
+    expect((await page.goto(`/docs/${ignored}/`))?.status(), ignored).toBe(404);
+  }
   // The roadmap is its own page, /roadmap/, and not a doc's as well: two pages of one text split its search ranking.
   expect((await page.goto("/docs/roadmap/"))?.status()).toBe(404);
   for (const doc of docs.filter((doc) => doc !== "roadmap")) {
@@ -651,6 +658,35 @@ test("the header's Open Wayfarer is one line at every phone width", async ({ pag
   // Below 1024 px the theme is in the menu.
   await page.getByRole("banner").getByText("Menu", { exact: true }).click();
   await expect(page.getByRole("banner").getByRole("button", { name: "Switch between light and dark" })).toBeVisible();
+});
+
+// WCAG 1.4.4 and 1.4.10: with the browser's text at 32 px (twice the default, not a root size, so the em breakpoints
+// move as a reader's would), Menu and Open Wayfarer ran 112 px past a 390 px window, and "Changelog" 160 px. Only
+// Chromium sets the default size from a test (CDP); Firefox's is e2e/text-size.spec.ts's preference, for the app.
+test("at 390 px with the browser's text at 32 px no page is wider than the window, and the app is in the menu", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "the default text size is set through CDP");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 32 } });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [
+    "/",
+    "/docs/",
+    "/docs/getting-started/",
+    "/changelog/",
+    "/compare/postman/",
+    "/blog/",
+    "/404.html",
+  ]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+  const banner = page.getByRole("banner");
+  await expect(banner.getByRole("link", { name: "Open Wayfarer" })).toBeHidden();
+  await banner.getByText("Menu", { exact: true }).click();
+  await expect(banner.getByRole("link", { name: "Open Wayfarer" })).toBeVisible();
 });
 
 // Review: the menu stayed open over the page after Escape or a press outside it.

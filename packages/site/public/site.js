@@ -130,11 +130,14 @@ function showPosters() {
 showPosters();
 for (const button of document.querySelectorAll("[data-play]")) {
   const video = button.parentElement.querySelector("video");
+  // Without its controls it does nothing for the keyboard: Firefox's Tab stopped on it, and nothing showed.
   video.controls = false;
+  video.tabIndex = -1;
   button.hidden = false;
   button.addEventListener("click", () => {
     button.hidden = true;
     video.controls = true;
+    video.removeAttribute("tabindex");
     void video.play();
     video.focus();
   });

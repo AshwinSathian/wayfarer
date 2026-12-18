@@ -11,7 +11,7 @@ browser's IndexedDB. <!-- claim:C-002 -->
 Type an address in the address field, `https://httpbin.org/get` for instance, and press **Send** (⌘↵ on a Mac,
 Ctrl+Enter elsewhere). The method menu beside the address starts at `GET`. The response opens beside the request, or
 under it in a narrow window: the status line first (status, time, size, and where the request went), then the
-**Body**, **Headers**, **Timings** and **Tests** tabs. <!-- claim:C-022 -->
+**Body**, **Headers**, **Timings**, **Sent** and **Tests** tabs (and **Events** for an event stream). <!-- claim:C-022 -->
 
 The request goes from the page straight to that host. Wayfarer has no server of its own for it to pass through. <!-- claim:C-001 -->
 A server that does not allow requests from other sites (CORS) is a limit of the browser, and

@@ -1,6 +1,7 @@
 ---
 // The repository's CHANGELOG.md as a page (W2.4): an index of the versions, then each version folded in a <details>,
-// the latest release open. No script: the browser opens and closes them.
+// the latest release open. No script: the browser opens and closes them. Each version's heading is out of sight beside
+// its <details>, not in the summary: a summary is a button, and a button's content is no heading to every reader.
 import Base from "../../layouts/Base.astro";
 import { posts } from "../../lib/blog";
 import { changelog, REPO } from "../../lib/content";
@@ -52,22 +53,25 @@ const releasePosts = new Map(posts().map((post) => [post.slug, post]));
         versions.map((v, i) => {
           const post = releasePosts.get(`wayfarer-${v.title.replace(/\./g, "-")}`);
           return (
-            <details id={v.id} open={i === latest} class="version">
-              <summary class="flex flex-wrap items-baseline gap-x-3 py-3">
-                <h2 class="type-site-title-2 text-ink">{v.title}</h2>
-                {v.date && <span class="type-site-small text-ink-muted">{v.date}</span>}
-              </summary>
-              <div class="pb-10 pl-5">
-                {post && (
-                  <p class="mt-2 type-site-small">
-                    <a class="link" href={`/blog/${post.slug}/`}>
-                      Read the release post: {post.title}
-                    </a>
-                  </p>
-                )}
-                <article class="prose mt-4" set:html={v.html} />
-              </div>
-            </details>
+            <section aria-labelledby={`${v.id}-title`}>
+              <h2 id={`${v.id}-title`} class="sr-only">{v.title}</h2>
+              <details id={v.id} open={i === latest} class="version">
+                <summary class="flex flex-wrap items-baseline gap-x-3 py-3">
+                  <span class="type-site-title-2 text-ink">{v.title}</span>
+                  {v.date && <span class="type-site-small text-ink-muted">{v.date}</span>}
+                </summary>
+                <div class="pb-10 pl-5">
+                  {post && (
+                    <p class="mt-2 type-site-small">
+                      <a class="link" href={`/blog/${post.slug}/`}>
+                        Read the release post: {post.title}
+                      </a>
+                    </p>
+                  )}
+                  <article class="prose mt-4" set:html={v.html} />
+                </div>
+              </details>
+            </section>
           );
         })
       }

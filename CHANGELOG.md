@@ -38,6 +38,18 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   were cut ("Sho reco") with no sign that it scrolled. In a narrow view the time now goes under the status and the
   two buttons under the request's name, and the table fits from 320 px.
 
+- Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
+  last response. The tab showed the other request's body and test results, and the route strip said the new
+  request had been "Sent from this page" when it had not been sent at all. The tab now starts without a response;
+  the last one is still in History.
+
+- Keyboard focus no longer falls to the page in three places, where the next key went nowhere. Setting up the vault
+  from the status bar now leaves focus on its button, which reads "Vault unlocked": the button that opened the dialog
+  was replaced by another one. Delete on a focused row of the collections tree leaves focus on the row now in its
+  place (or the one before, if it was the last), so the arrow keys go on working. Importing a cURL command or a file
+  ends with focus in the address field of the request it opened: below 1,200 px focus went back to Import, hidden in
+  the closed sidebar, and at wider windows it stayed on Import.
+
 ## [3.6.1] - 2026-11-25
 
 The redesign of 3.6.0, with one fix. 3.6.0 was tagged but never put on the site: its smoke test of loading the app offline failed on a preview, which led to this fix.

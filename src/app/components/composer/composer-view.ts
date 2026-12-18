@@ -179,11 +179,14 @@ export class ComposerView {
       const { content, warnings } = await this.importWorker.curl(text);
       if (!this.tabs.tabs().includes(tab)) return;
       this.tabs.activate(tab.id);
-      // A run's tab or the Environments tab holds no request: a new one goes into a tab of its own.
-      if (tab.document) this.tabs.open();
+      // A run's tab or the Environments tab holds no request, and a tab waiting for its answer or with a socket open
+      // keeps it: the command goes into a tab of its own.
+      if (tab.document || tab.loadingState() || tab.socket.status() !== "closed") this.tabs.open();
       this.requestSave.bind(null);
       this.trust.openedHere();
       this.store.load(content);
+      this.tabs.active().forgetAnswer();
+      this.tabs.active().historyKey.set(undefined);
       // Unsaved against an empty request, as anything typed into a new tab is: so the tab is kept (P5.1).
       this.tabs.active().baseline.set(JSON.stringify(contentOf(emptyDraft())));
       this.mobilePane.set("request");
@@ -233,7 +236,9 @@ export class ComposerView {
   private load(request: RequestContent): void {
     this.store.load(request);
     this.tabs.active().markClean();
-    // The response on screen is another request's now: a reload does not show it for this one.
+    // The answer on screen was another request's: shown beside this one it said this one was sent, and a reload
+    // would show it again.
+    this.tabs.active().forgetAnswer();
     this.tabs.active().historyKey.set(undefined);
     this.activeTab.set(request.body.mode !== "none" ? "body" : "params");
     this.mobilePane.set("request");

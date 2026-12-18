@@ -179,8 +179,9 @@ export class ComposerView {
       const { content, warnings } = await this.importWorker.curl(text);
       if (!this.tabs.tabs().includes(tab)) return;
       this.tabs.activate(tab.id);
-      // A run's tab or the Environments tab holds no request: a new one goes into a tab of its own.
-      if (tab.document) this.tabs.open();
+      // A run's tab or the Environments tab holds no request, and a tab waiting for its answer or with a socket open
+      // keeps it: the command goes into a tab of its own.
+      if (tab.document || tab.loadingState() || tab.socket.status() !== "closed") this.tabs.open();
       this.requestSave.bind(null);
       this.trust.openedHere();
       this.store.load(content);

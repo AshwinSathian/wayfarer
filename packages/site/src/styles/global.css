@@ -204,8 +204,9 @@
   box-shadow: 0 0 0 2px var(--ink);
 }
 /* What the keyboard reaches shows it (WCAG 2.4.7), as in the app (src/styles.css): an edge of ink, 2 px, inside the
-   box, so nothing moves or is cut off. Of no weight (:where), so a part that draws its focus otherwise says so. */
-:where(a[href], button, summary, input, [tabindex]:not([tabindex="-1"])):focus-visible {
+   box, so nothing moves or is cut off. Of no weight (:where), so a part that draws its focus otherwise says so. A nav
+   is a stop only where it scrolls (Firefox's Tab reaches the docs' list beside a page). */
+:where(a[href], button, summary, input, nav, [tabindex]:not([tabindex="-1"])):focus-visible {
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 

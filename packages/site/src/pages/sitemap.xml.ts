@@ -30,11 +30,11 @@ export function GET() {
   // A path is a file's name under docs/ or a post's slug: text, escaped as XML's, whatever a name holds.
   const text = (value: string) =>
     value
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&apos;");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
   const urls = pages.map(
     ([path, modified]) =>
       `<url><loc>${text(SITE + path)}</loc>${modified ? `<lastmod>${text(modified)}</lastmod>` : ""}</url>`,

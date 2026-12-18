@@ -12,7 +12,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 - A cURL command with `-k` or `--insecure` imports as a request with "Do not verify the server's certificate"
   ticked in its Network tab, which the Local Bridge honours. Before, `-k` was dropped with a warning that the
   Local Bridge could not skip the check, which it can. The warning now says that only the Local Bridge skips it.
-  Copy as cURL writes `--insecure` for such a request.
+  Copy as cURL writes `--insecure` for such a request, from the composer and from the response; Copy as code
+  writes `verify=False` (Python) and `--verify=no` (HTTPie), and for `fetch`, which has no such option, the
+  copy says the certificate will be checked.
 - A request imported from a cURL command or a HAR file is named by its host and path (or its path), not
   "PUT 127.0.0.1:4300/echo": the tree draws the method before the name, so it read "PUT PUT …".
 - The import report no longer puts a paste or a shared link in quotes as if it were a file's name: it reads

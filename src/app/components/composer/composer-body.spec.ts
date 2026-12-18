@@ -337,6 +337,19 @@ describe("Composer: methods and body modes", () => {
       expect(await lines()).toEqual(["curl", "-X POST", "--insecure", "'https://a.test/upload'"]);
     });
 
+    it("the response's export knows the send did not verify the certificate, though the request has changed since", async () => {
+      store.patch({ method: "GET", url: "https://self-signed.test/" });
+      store.setTlsInsecure(true);
+      const pending = store.send();
+      await vi.waitFor(() => httpMock.expectOne("https://self-signed.test/"));
+      httpMock
+        .expectOne("https://self-signed.test/")
+        .flush(new Uint8Array(), { status: 204, statusText: "No Content" });
+      await pending;
+      store.setTlsInsecure(false);
+      expect(store.responseExportContext()?.insecure).toBe(true);
+    });
+
     it("a form: one --data-urlencode per field that is switched on, variables replaced", async () => {
       store.setBody({
         mode: "urlencoded",

@@ -130,7 +130,9 @@ describe("Composer: a cURL command pasted into the address field", () => {
     // -k is the request's own setting, which the Local Bridge honours.
     expect(store.draft().settings.tlsInsecure).toBe(true);
     const notes = (fixture.nativeElement as HTMLElement).querySelector(".paste-notes")?.textContent ?? "";
-    expect(notes).toContain("-k (do not check the server's certificate) is set as Do not verify the server's certificate");
+    expect(notes).toContain(
+      "-k (do not check the server's certificate) is set as Do not verify the server's certificate",
+    );
     expect(notes).toContain("Choose the file again in the Body tab");
   });
 

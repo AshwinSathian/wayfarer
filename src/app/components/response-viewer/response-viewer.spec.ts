@@ -3,6 +3,8 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { signal } from "@angular/core";
 import { ResponseViewer, type ResponseExportContext } from "./response-viewer";
 import { ResponseTimings } from "./response-timings";
+import { ResponseStatus } from "./response-status";
+import { By } from "@angular/platform-browser";
 import { liveExchange } from "../../state/exchange-view";
 import { ResponseInspection } from "../../shared/inspect/response-inspector";
 import { JsonWorkerClient } from "../../shared/json-worker/json-worker-client";
@@ -246,6 +248,27 @@ describe("ResponseViewer", () => {
     const line = host.querySelector(".response-status")!.getBoundingClientRect();
     const exportBox = host.querySelector('[aria-label="Export response"]')!.getBoundingClientRect();
     expect(line.right - exportBox.right).toBeLessThanOrEqual(17);
+  });
+
+  it("Copy as cURL of a response sent without verifying the certificate says --insecure", async () => {
+    const copied: string[] = [];
+    vi.spyOn(navigator.clipboard, "writeText").mockImplementation(async (text: string) => void copied.push(text));
+    fixture.componentRef.setInput("responseStatusCode", 200);
+    fixture.componentRef.setInput("exportContext", {
+      id: "r-1",
+      method: "GET",
+      url: "https://self-signed.test/",
+      headers: {},
+      exportBody: { mode: "none" },
+      secrets: [],
+      credentials: [],
+      insecure: true,
+    } satisfies ResponseExportContext);
+    fixture.detectChanges();
+    const status = fixture.debugElement.query(By.directive(ResponseStatus)).componentInstance as ResponseStatus;
+    await status.copyAsCurl();
+    expect(copied).toEqual(["curl \\\n  --insecure \\\n  'https://self-signed.test/'"]);
+    vi.restoreAllMocks();
   });
 
   it("says where a response came from: the page, or the Local Bridge (P6.4)", () => {

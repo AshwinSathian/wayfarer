@@ -115,7 +115,7 @@ The command is **read, never run**, and no file it names is opened.
 | `-I`, `--head` | `HEAD` |
 | `--url` | the address |
 | `--compressed` | left out, with a note: the browser asks for a compressed answer by itself |
-| `-k`, `--insecure` | left out, with a warning: a browser always checks the certificate, and the Local Bridge cannot skip the check yet |
+| `-k`, `--insecure` | the request's "Do not verify the server's certificate" (Network tab), with a warning: only the Local Bridge can skip the check, since a browser always checks the certificate |
 | `-o`, `--max-time`, `--proxy` and other options with a value | left out with their value, and said |
 | an option the app does not know | left out, and said |
 

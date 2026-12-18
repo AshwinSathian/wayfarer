@@ -30,6 +30,7 @@ describe("parseCurl: the thirty commands written in each browser's form", () => 
         url: fixture.url,
         headers: fixture.headers,
         body: fixture.body,
+        ...(fixture.insecure && { insecure: true }),
       });
       expect(result.warnings, result.warnings.join(" | ")).toHaveLength(fixture.warnings ?? 0);
     });
@@ -189,13 +190,15 @@ describe("parseCurl: options", () => {
     expect(parsed("curl --url '-o/tmp/x'").url).toBe("-o/tmp/x");
   });
 
-  it("--compressed is left out with a note, -k with a warning, and an option the app has no use for with its value", () => {
+  it("--compressed is left out with a note, -k is kept, and an option the app has no use for with its value", () => {
     expect(parseCurl("curl --compressed https://a.test/").warnings).toEqual([
       "--compressed was left out: the browser asks for a compressed answer by itself.",
     ]);
-    expect(parseCurl("curl -k https://a.test/").warnings).toEqual([
-      "-k (do not check the server's certificate) was left out: a browser always checks it, and the Local Bridge cannot skip the check yet.",
-    ]);
+    for (const command of ["curl -k https://a.test/", "curl --insecure https://a.test/", "curl -sSk https://a.test/"])
+      expect(parseCurl(command)).toEqual({
+        request: { method: "GET", url: "https://a.test/", headers: [], body: { mode: "none" }, insecure: true },
+        warnings: [],
+      });
     const result = parseCurl("curl -o out.json --max-time 5 --frobnicate -s https://a.test/ https://b.test/");
     expect(result.request.url).toBe("https://a.test/");
     expect(result.warnings).toEqual([
@@ -381,10 +384,14 @@ describe("the round trip: a request written by buildCurl is read back as that re
   /** What `buildCurl` sends for a request: GET and HEAD carry no body. */
   const asSent = (sent: ExportRequest): ExportRequest =>
     sent.method === "GET" || sent.method === "HEAD" ? { ...sent, body: { mode: "none" } } : sent;
+  /** A request that may skip the certificate's check: `insecure` is only ever `true`. */
+  const checked = fc
+    .tuple(request, fc.boolean())
+    .map(([sent, insecure]): ExportRequest => (insecure ? { ...sent, insecure: true } : sent));
 
   it("parse(buildCurl(request)) is the request, for generated requests of every body mode", () => {
     fc.assert(
-      fc.property(request.map(asSent), (sent) => {
+      fc.property(checked.map(asSent), (sent) => {
         const result = parseCurl(buildCurl(sent));
         expect(result.request).toEqual(sent);
         expect(result.warnings).toEqual([]);
@@ -395,6 +402,15 @@ describe("the round trip: a request written by buildCurl is read back as that re
 });
 
 describe("curlRequest: a parsed command as a request of the app", () => {
+  it("-k is the request's own setting to not verify the certificate, with a warning that only the Local Bridge can", () => {
+    const { content, warnings } = curlRequest(parseCurl("curl -k https://self-signed.test/"));
+    expect(content.settings).toEqual({ tlsInsecure: true });
+    expect(warnings).toEqual([
+      "-k (do not check the server's certificate) is set as Do not verify the server's certificate, in the Network tab. It works through the Local Bridge only: from the page, the browser always checks the certificate.",
+    ]);
+    expect(curlRequest(parseCurl("curl https://a.test/")).content.settings).toEqual({});
+  });
+
   it("a JSON body is raw JSON, and the Content-Type the app would send anyway has no row", () => {
     const { content, warnings } = curlRequest(
       parseCurl(`curl https://a.test/items -H 'Accept: */*' -H 'content-type: application/json' --data-raw '{"a":1}'`),

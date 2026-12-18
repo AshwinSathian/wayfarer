@@ -243,9 +243,9 @@ describe("importText: one road from a file's text to the app's model", () => {
       counts: { collections: 1, folders: 0, requests: 1, environments: 0 },
       warnings: [
         {
-          item: 'request "GET api.test/users"',
+          item: 'request "api.test/users"',
           message:
-            "-k (do not check the server's certificate) was left out: a browser always checks it, and the Local Bridge cannot skip the check yet.",
+            "-k (do not check the server's certificate) is set as Do not verify the server's certificate, in the Network tab. It works through the Local Bridge only: from the page, the browser always checks the certificate.",
         },
       ],
     });
@@ -257,9 +257,11 @@ describe("importText: one road from a file's text to the app's model", () => {
     });
     expect(payload.requests).toMatchObject([
       {
-        name: "GET api.test/users",
+        // Not "GET api.test/users": the tree draws the method before the name.
+        name: "api.test/users",
         method: "GET",
         url: "https://api.test/users?page=2",
+        settings: { tlsInsecure: true },
         auth: { type: "basic", username: "ada", password: "secret" },
         collectionId: payload.collection.meta.id,
       },
@@ -297,11 +299,11 @@ describe("importText: one road from a file's text to the app's model", () => {
       counts: { collections: 1, folders: 0, requests: 2, environments: 0 },
     });
     expect(imported.report.warnings).toEqual([
-      { item: 'request "POST /two"', message: "Its body is binary (base64 in the file) and was left out." },
+      { item: 'request "/two"', message: "Its body is binary (base64 in the file) and was left out." },
     ]);
     expect(imported.collections[0].payload.requests.map((request) => [request.name, request.order])).toEqual([
-      ["GET /one", 0],
-      ["POST /two", 1],
+      ["/one", 0],
+      ["/two", 1],
     ]);
   });
 

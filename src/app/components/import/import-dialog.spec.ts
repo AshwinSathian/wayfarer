@@ -157,6 +157,12 @@ describe("ImportDialog: a pasted cURL command", () => {
     importButton()?.click();
     await vi.waitFor(() => expect(pipeline.imported()?.report.formatName).toContain("cURL"));
     expect(collections.tree()).toEqual([]);
+    // A paste has no file name: the report says what it is, not a name in quotes.
+    await fixture.whenStable();
+    expect(host.querySelector(".import-report .type-subhead")?.textContent?.trim()).toBe(
+      "The pasted command will add 1 collection and 1 request.",
+    );
+    expect(host.querySelector('[role="status"]')?.textContent?.trim()).toMatch(/^The pasted command will add/);
 
     await fixture.whenStable();
     importButton()?.click();

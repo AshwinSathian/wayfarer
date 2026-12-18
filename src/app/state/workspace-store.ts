@@ -840,6 +840,7 @@ export class WorkspaceStore {
         url: built.url,
         headers: built.headers,
         body,
+        ...(content.settings.tlsInsecure && { insecure: true }),
         secrets: built.secrets,
         credentials: built.credentials,
       };
@@ -942,6 +943,8 @@ export class WorkspaceStore {
       exportBody: sentExportBody(request.body, content.body),
       secrets: request.secrets,
       credentials: request.credentials,
+      // The send's own request, not the open tab's: the setting may have changed since.
+      ...(content.settings.tlsInsecure && { insecure: true }),
     });
     tab.draft.update((draft) => ({ ...draft, responseId: id }));
     return request;

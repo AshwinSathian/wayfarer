@@ -327,6 +327,14 @@ describe("VariableRows", () => {
       await component.protectVariable(0);
       expect(component.vaultFor()).toBe(0);
       expect(secretsService.savedSecrets).toEqual([]);
+      // The rule is said before Set up vault is pressed, and the fields are new passwords to a password manager.
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const form = (fixture.nativeElement as HTMLElement).querySelector(".env-vault-create")!;
+      const [passphrase, confirmation] = [...form.querySelectorAll("input")];
+      const rule = form.querySelector(`#${passphrase.getAttribute("aria-describedby")?.split(" ")[0]}`);
+      expect(rule?.textContent?.trim()).toBe("A passphrase needs at least 8 characters.");
+      expect([passphrase.autocomplete, confirmation.autocomplete]).toEqual(["new-password", "new-password"]);
 
       component.vaultPassphrase.set("long enough");
       component.vaultConfirmation.set("not the same");

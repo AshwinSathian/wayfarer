@@ -62,13 +62,17 @@ test("@claim:C-056 a cURL command pasted into the address field fills the open t
 
   await expect(page.locator("input.address-url")).toHaveValue(`${ECHO}/echo?page=2`);
   await expect(page.getByRole("textbox", { name: "HTTP method" })).toHaveValue("PUT");
-  await expect(page.locator(".paste-notes")).toContainText("-k (do not check the server's certificate) was left out");
+  // -k is the request's own setting, which only the Local Bridge can honour; the note says so.
+  await expect(page.locator(".paste-notes")).toContainText(
+    "-k (do not check the server's certificate) is set as Do not verify the server's certificate, in the Network tab. It works through the Local Bridge only",
+  );
   // The tab holds it, and the tab is kept like any other (P5.1). Nothing else was written: no collection, no request, no history.
   await expect.poll(async () => ((await dumpIdb(page))["tabs"] ?? []).length).toBe(1);
   const after = await dumpIdb(page);
   expect((after["tabs"] as { draft: { url: string; method: string } }[])[0].draft).toMatchObject({
     url: `${ECHO}/echo?page=2`,
     method: "PUT",
+    settings: { tlsInsecure: true },
   });
   expect(JSON.stringify({ ...after, tabs: [] })).toBe(before);
 
@@ -129,7 +133,10 @@ test("@claim:C-056 a cURL command pasted into the import dialog goes down the im
   await dialog.getByRole("button", { name: "Import", exact: true }).click();
 
   await expect(dialog.locator(".import-report")).toContainText("cURL command");
-  await expect(dialog.locator(".import-report")).toContainText("will add 1 collection and 1 request.");
+  // A paste is said as words, not quoted as if it were a file's name.
+  await expect(dialog.locator(".import-report")).toContainText(
+    "The pasted command will add 1 collection and 1 request.",
+  );
   expect(await stored(page)).toBe(before);
   await dialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(dialog).toHaveCount(0);
@@ -138,7 +145,7 @@ test("@claim:C-056 a cURL command pasted into the import dialog goes down the im
   expect(stores["collections"]).toMatchObject([{ name: "Imported from cURL", scriptTrust: { trusted: false } }]);
   expect(stores["requests"]).toMatchObject([
     {
-      name: "POST api.example.test/users",
+      name: "api.example.test/users",
       method: "POST",
       url: "https://api.example.test/users?page=2&per_page=50",
       headers: [
@@ -148,7 +155,8 @@ test("@claim:C-056 a cURL command pasted into the import dialog goes down the im
       body: { mode: "raw", raw: { language: "json", text: '{"name":"Ada"}' } },
     },
   ]);
-  await expect(page.getByRole("treeitem", { name: /POST api\.example\.test\/users/ })).toBeVisible();
+  // The row says the method once: its glyph and word, then the name (not "POST POST api.example.test/users").
+  await expect(page.getByRole("treeitem", { name: "POST api.example.test/users", exact: true })).toBeVisible();
 
   // A command that cannot be read is refused in the dialog, and nothing more is stored.
   await importMenu(page, "cURL command…");
@@ -187,9 +195,9 @@ test("@claim:C-056 a HAR 1.2 file with three entries imports as three requests",
     }[]
   ).sort((a, b) => a.order - b.order);
   expect(requests.map((request) => [request.name, request.method, request.url])).toEqual([
-    ["GET /users", "GET", "https://api.example.test/users?page=2"],
-    ["POST /users", "POST", "https://api.example.test/users"],
-    ["POST /login", "POST", "https://app.example.test/login"],
+    ["/users", "GET", "https://api.example.test/users?page=2"],
+    ["/users", "POST", "https://api.example.test/users"],
+    ["/login", "POST", "https://app.example.test/login"],
   ]);
   // HTTP/2's pseudo-headers are gone; the form's fields are rows.
   expect(requests[0].headers.map((row) => row.key)).toEqual(["accept", "cookie"]);
@@ -202,5 +210,5 @@ test("@claim:C-056 a HAR 1.2 file with three entries imports as three requests",
     ],
   });
   for (const name of ["GET /users", "POST /users", "POST /login"])
-    await expect(page.getByRole("treeitem", { name })).toBeVisible();
+    await expect(page.getByRole("treeitem", { name, exact: true })).toBeVisible();
 });

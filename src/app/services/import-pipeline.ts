@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from "@angular/core";
+import { Injectable, computed, inject, signal } from "@angular/core";
 import {
   ImportError,
   openShareLink,
@@ -38,6 +38,11 @@ export class ImportPipeline {
 
   readonly dialogVisible = signal(false);
   readonly fileName = signal("");
+  /** What the report names at the start of a sentence: a file's name in quotes, or a paste or a link said in words. */
+  readonly source = computed(() => {
+    const name = this.fileName();
+    return name === SHARED_LINK || name === PASTED_COMMAND ? name[0].toUpperCase() + name.slice(1) : `"${name}"`;
+  });
   /** The worker has the file. */
   readonly reading = signal(false);
   /** Why the file cannot be imported. */
@@ -312,6 +317,8 @@ export class ImportPipeline {
 
 /** What the report calls a link's content: it has no file name. */
 const SHARED_LINK = "the shared link";
+/** What the report calls a command pasted into the import dialog. */
+export const PASTED_COMMAND = "the pasted command";
 
 /** `name`, or `name (2)` and so on when it is taken; the name given is then taken too. */
 function uniqueName(name: string, used: Set<string>): string {

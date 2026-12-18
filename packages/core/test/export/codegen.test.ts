@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CODE_TARGETS, generateCode, type CodeTarget } from "../../src/export/codegen";
 import { buildCurl } from "../../src/export/curl";
+import type { ExportRequest } from "../../src/export/request";
 // @ts-expect-error -- a JavaScript module of the e2e support, without types.
 import { startEchoServer } from "../../../../e2e/support/echo-server.mjs";
 import { FILES, exportFixtures } from "./fixtures";
@@ -107,6 +108,24 @@ describe("generated code (P4.6 a)", () => {
       body: { mode: "none" },
     });
     expect(code).toContain(`headers={"X-Tag": "a, b", "Accept": "*/*"}`);
+  });
+
+  it("a request that does not verify the certificate: verify=False for Python, --verify=no for HTTPie, nothing fetch can say", () => {
+    const insecure: ExportRequest = {
+      method: "GET",
+      url: "https://self-signed.test/",
+      headers: [],
+      body: { mode: "none" },
+    };
+    const python = generateCode("python-requests", { ...insecure, insecure: true });
+    expect(python).toContain("    verify=False,\n)");
+    expect(generateCode("python-requests", insecure)).not.toContain("verify");
+    expect(generateCode("httpie", { ...insecure, insecure: true })).toBe(
+      "http \\\n  --ignore-stdin \\\n  --verify=no \\\n  'GET' \\\n  'https://self-signed.test/'",
+    );
+    expect(generateCode("httpie", insecure)).not.toContain("verify");
+    // fetch has no option for it (Node's needs an agent of its own): the code is the same, and the copy says so.
+    expect(generateCode("fetch", { ...insecure, insecure: true })).toBe(generateCode("fetch", insecure));
   });
 
   it("HTTPie: a value it would read as a file is not written as a command", () => {

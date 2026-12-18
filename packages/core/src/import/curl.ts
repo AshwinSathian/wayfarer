@@ -350,7 +350,7 @@ export function parseCurl(text: string): ParsedCurl {
   const urls: string[] = [];
   let method: string | undefined;
   let basic: ParsedCurl["basic"];
-  let [get, head, binaryOnly, json] = [false, false, true, false];
+  let [get, head, insecure, binaryOnly, json] = [false, false, false, true, false];
 
   const take = (kind: string, value: string): void => {
     switch (kind) {
@@ -427,7 +427,8 @@ export function parseCurl(text: string): ParsedCurl {
       urls.push(word);
     } else if (word.startsWith("--")) {
       if (Object.hasOwn(VALUE_OPTIONS, word)) take(VALUE_OPTIONS[word], valueOf(word));
-      else if (Object.hasOwn(FLAGS, word)) ({ get, head } = flag(FLAGS[word], { get, head }, warnings));
+      else if (Object.hasOwn(FLAGS, word))
+        ({ get, head, insecure } = flag(FLAGS[word], { get, head, insecure }, warnings));
       else if (SKIPPED_VALUE_OPTIONS.has(word))
         warnings.push(`${word} ${valueOf(word)} was left out: the app has nothing it applies to.`);
       else if (!QUIET_FLAGS.has(word)) warnings.push(`${word} was left out: the app does not know this option.`);
@@ -444,7 +445,8 @@ export function parseCurl(text: string): ParsedCurl {
           warnings.push(`${option} ${rest || valueOf(option)} was left out: the app has nothing it applies to.`);
           break;
         }
-        if (Object.hasOwn(FLAGS, option)) ({ get, head } = flag(FLAGS[option], { get, head }, warnings));
+        if (Object.hasOwn(FLAGS, option))
+          ({ get, head, insecure } = flag(FLAGS[option], { get, head, insecure }, warnings));
         else if (!QUIET_FLAGS.has(option)) warnings.push(`${option} was left out: the app does not know this option.`);
       }
     }
@@ -493,20 +495,23 @@ export function parseCurl(text: string): ParsedCurl {
     throw new ImportError(
       `The cURL command's method, ${method}, is not an HTTP method: one word of at most 32 characters.`,
     );
-  return { request: { method, url, headers, body }, ...(basic && { basic }), warnings };
+  return {
+    request: { method, url, headers, body, ...(insecure && { insecure: true }) },
+    ...(basic && { basic }),
+    warnings,
+  };
 }
 
-function flag(
-  kind: string,
-  state: { get: boolean; head: boolean },
-  warnings: string[],
-): { get: boolean; head: boolean } {
+interface FlagState {
+  get: boolean;
+  head: boolean;
+  insecure: boolean;
+}
+
+function flag(kind: string, state: FlagState, warnings: string[]): FlagState {
   if (kind === "get") return { ...state, get: true };
   if (kind === "head") return { ...state, head: true };
-  if (kind === "insecure")
-    warnings.push(
-      "-k (do not check the server's certificate) was left out: a browser always checks it, and the Local Bridge cannot skip the check yet.",
-    );
+  if (kind === "insecure") return { ...state, insecure: true };
   if (kind === "compressed")
     warnings.push("--compressed was left out: the browser asks for a compressed answer by itself.");
   return state;
@@ -559,6 +564,12 @@ export function curlRequest(parsed: ParsedCurl): { content: RequestContent; warn
     headers: headers.map(([name, value]) => row(name, value)),
   };
   if (basic) content.auth = { type: "basic", ...basic };
+  if (request.insecure) {
+    content.settings = { tlsInsecure: true };
+    warnings.push(
+      "-k (do not check the server's certificate) is set as Do not verify the server's certificate, in the Network tab. It works through the Local Bridge only: from the page, the browser always checks the certificate.",
+    );
+  }
   if (body.mode === "raw") {
     content.body = { mode: "raw", raw: { language, text: body.text } };
   } else if (body.mode === "urlencoded") {

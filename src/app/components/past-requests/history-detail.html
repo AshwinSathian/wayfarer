@@ -29,6 +29,9 @@
 <div appResponseSent [sent]="sent" label="What was sent, as kept"></div>
 } } @default { @if (ex.notRecorded.body) {
 <p class="detail-note type-callout">{{ words.noBodies }}</p>
+} @else if (ex.statusCode === undefined && ex.error) {
+<!-- No server answered: these are the app's words, not a body. -->
+<p class="detail-note type-callout">{{ ex.error }}</p>
 } @else if (bodyText()) {
 <pre class="detail-body type-mono-body font-mono" tabindex="0" aria-label="The response, as kept">{{ bodyText() }}</pre>
 } @else {

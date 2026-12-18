@@ -7,6 +7,20 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Security
+
+- **The build and test tools are updated past 14 advisories; none reached the app you load.** `npm audit` had
+  reported the development server's vite (GHSA-p4f5-76q4-ffq7), cross-spawn (on Windows only), minimatch, semver,
+  ws, css-what and the npm copy of DOMPurify. They are now vite 8.4.4 (8.3.8 inside the Angular build), cross-spawn
+  7.1.2, minimatch 11.0.18, semver 7.8.6 (angular-eslint 22.8.0), ws 8.23, css-what 8.1.0 and DOMPurify 3.5.1, with
+  Angular 22.3, Vitest 5.1.2, Playwright 1.66, wrangler 4.176 and the other minor and patch releases in their ranges.
+  The CI audit check now says "no advisory but the 1 allowed (GHSA-fc5q-39xc-vjpf)". Each of these packages runs
+  only while the app is built, tested or served for development. The editor in the app carries its own copy of
+  DOMPurify (3.4.15, built into Monaco) that the update does not change; both of its advisories need the
+  `SAFE_FOR_TEMPLATES` option, which Monaco never sets. The site's Astro moved to its development dependencies: it
+  writes static pages and none of its code is in them, and the SVG optimiser that pulls in css-what is not used by
+  the site's build.
+
 ### Fixed
 
 - Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
@@ -579,7 +593,6 @@ same name and version.
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
 
-
 - **The response's Tests tab takes you to the request's scripts.** "This request
   has no tests" ends in Add a test, and the line that says a request's
   scripts did not run ends in Open Scripts. Each opens the request's Scripts
@@ -599,7 +612,6 @@ same name and version.
   8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
-
 
 - The website no longer prints claim IDs ("C-001") beside its sentences. The landing, the comparison pages, the
   roadmap, "What changed in 3.0" and the blog read as plain text; before, nearly every sentence ended in a row of small
@@ -627,7 +639,6 @@ same name and version.
   8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
   the app does changes; `npm audit` still reports 0 vulnerabilities, and
   the mutation score is 90.17.
-
 
 - **The request's tabs say what they hold.** Params and Headers show how
   many rows will be sent ("Headers 2"). Body, Auth, Scripts and Network
@@ -662,7 +673,6 @@ same name and version.
   Each opens the site's page in a new tab. Before, no screen of the app linked to the docs, so someone stuck on a held
   script, a variable's scope or an import note had nowhere in the app to read more (U-166).
 
-
 - **A form body's first row is not sent until it has a name.** Choosing
   Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
   that was already checked while empty; Params and Headers stopped doing
@@ -672,8 +682,6 @@ same name and version.
   triangle beside it, which read as a Run button or a closed section, and
   "Post-response script" and "Tests" had icons of their own; all three are
   gone. (U-189)
-
-
 
 - **A request that got no response says why once.** The pane explained
   the failure under the status line and again in the Body tab, and kept
@@ -737,7 +745,6 @@ same name and version.
   triangle beside it, which read as a Run button or a closed section, and
   "Post-response script" and "Tests" had icons of their own; all three are
   gone. (U-189)
-
 
 - **A form body's first row is not sent until it has a name.** Choosing
   Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
@@ -3162,7 +3169,6 @@ first deploy.
   - A HAR written here imports again as the same requests.
   - The builder is fetched the first time a HAR is asked for, and is no longer in the first load.
   - See [`docs/export.md`](docs/export.md).
-
 
 - The message for a file that is not JSON is now "The file is not valid JSON, so it is not a file Wayfarer can import." for every kind of file; the Environments panel said "File does not contain a valid JSON payload."
 - **Collections saved by an earlier version are removed by this update, and collection and backup files are format 3.** A stored collection, folder and request did not hold what the settings above need, so the database goes to version 10 and empties those three stores and the body files only they named. Environments, global variables, secrets and history are kept, and the page says once that collections were removed. A collection file or a workspace backup written by 2.0 or 2.1 (`wayfarer/collection/2`, `wayfarer/workspace/2`) is refused with a message that names the format; nothing converts it. This was decided while the app has no users with data to keep (it is not deployed in any 2.x version). Export a collection again to get a format 3 file.

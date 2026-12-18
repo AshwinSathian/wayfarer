@@ -7,6 +7,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Fixed
+
+- Opening a saved request in a tab that had been sent, or importing a cURL command into it, no longer keeps the
+  last response. The tab showed the other request's body and test results, and the route strip said the new
+  request had been "Sent from this page" when it had not been sent at all. The tab now starts without a response;
+  the last one is still in History.
+
 ## [3.6.1] - 2026-11-25
 
 The redesign of 3.6.0, with one fix. 3.6.0 was tagged but never put on the site: its smoke test of loading the app offline failed on a preview, which led to this fix.

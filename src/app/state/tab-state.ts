@@ -221,10 +221,7 @@ export class TabState {
    * with its exchange record (D4.12), open when the person asked for the entry.
    */
   showRecorded(entry: PastRequest, open = false): void {
-    this.resetResponse();
-    this.lastTestResults.set([]);
-    this.lastScriptLogs.set([]);
-    this.lastTimings.set(null);
+    this.forgetAnswer();
     const view = recordedExchange(entry);
     this.responseIsError.set(view.isError);
     this.responseStatusCode.set(view.statusCode);
@@ -238,6 +235,17 @@ export class TabState {
     this.record.set(view.record);
     this.sent.set(view.sent);
     this.recordOpen.set(open && !!entry.record);
+  }
+
+  /**
+   * Another request was put in this tab: the response, the tests and the record of the last send were that one's, and
+   * shown beside this request they said it was sent (History keeps them). `historyKey` is the caller's.
+   */
+  forgetAnswer(): void {
+    this.resetResponse();
+    this.lastTestResults.set([]);
+    this.lastScriptLogs.set([]);
+    this.lastTimings.set(null);
   }
 
   /** `keepSent`: what the send now ending wrote while on its way stays (its export's context, its stream's events). */

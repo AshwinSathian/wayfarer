@@ -143,6 +143,28 @@ test.describe("Resizable composer/response layout (desktop)", () => {
     });
   }
 
+  // Loupe (live, 2026-12-19): a row's name and value were named by their placeholders alone, which go once typed in.
+  // A caption stands over each column, lined up with its field; where the pair wraps, only Name shows, over both.
+  for (const width of [390, 1440]) {
+    test(`at ${width} px the rows have Name and Value captions over their fields`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/app/");
+      const name = await page.getByRole("textbox", { name: "Parameter name, 1 of 1" }).boundingBox();
+      const value = await page.getByRole("textbox", { name: "Value of this parameter" }).boundingBox();
+      const captions = page.locator("app-params-panel .rows-captions");
+      const nameCaption = await captions.getByText("Name", { exact: true }).boundingBox();
+      expect(Math.abs(nameCaption!.x - name!.x)).toBeLessThanOrEqual(1);
+      expect(nameCaption!.y + nameCaption!.height).toBeLessThanOrEqual(name!.y);
+      const valueCaption = captions.getByText("Value", { exact: true });
+      if (value!.y > name!.y) {
+        await expect(valueCaption).not.toBeInViewport();
+        expect((await captions.boundingBox())!.height).toBeLessThan(name!.height);
+      } else {
+        expect(Math.abs((await valueCaption.boundingBox())!.x - value!.x)).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
   // D3.3e: in a 390 px window the export's three choices ran past the dialog's edge, and
   // "Plain text" was cut off; fitted to the dialog by clipping, "With the vault" lost its edge.
   for (const width of [360, 390]) {

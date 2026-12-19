@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
+  alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.
+
 - **After Try an example, keyboard focus is on Send.** The button went away with the empty state that held it, and
   focus fell to the page: the next Tab went to the status bar, past the request, the strip and the response.
 

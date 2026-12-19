@@ -279,13 +279,19 @@ export class AppShell implements OnInit {
       .join(" "),
   );
   readonly unlockError = signal("");
-  /** The passphrase field's description: a new one's rule, then the error once there is one. */
-  protected readonly passphraseDescription = computed(
-    () =>
-      [this.isFirstVaultSetup() && "vault-passphrase-rule", this.unlockError() && "vault-error"]
+  /**
+   * The passphrase field's description: a new one's rule, then the error once there is one. An error that is the
+   * rule's own words (too short) is not added: a screen reader read the rule twice.
+   */
+  protected readonly passphraseDescription = computed(() => {
+    const rule = this.isFirstVaultSetup();
+    const error = this.unlockError();
+    return (
+      [rule && "vault-passphrase-rule", error && !(rule && error === vaultSetup.length) && "vault-error"]
         .filter(Boolean)
-        .join(" ") || null,
-  );
+        .join(" ") || null
+    );
+  });
 
   readonly secretsDialogVisible = signal(false);
   /** The Environments tab (D4.5): it replaced the dialog that lost edits and stacked dialogs (U-060, U-085). */

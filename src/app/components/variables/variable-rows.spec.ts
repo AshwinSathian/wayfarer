@@ -336,10 +336,19 @@ describe("VariableRows", () => {
       expect(rule?.textContent?.trim()).toBe("A passphrase needs at least 8 characters.");
       expect([passphrase.autocomplete, confirmation.autocomplete]).toEqual(["new-password", "new-password"]);
 
+      // Too short: the error is the rule's words, so the field is described by the rule once.
+      component.vaultPassphrase.set("short");
+      component.vaultConfirmation.set("short");
+      await component.createVaultForRow();
+      fixture.detectChanges();
+      expect(passphrase.getAttribute("aria-describedby")).toBe("env-vault-rule");
+
       component.vaultPassphrase.set("long enough");
       component.vaultConfirmation.set("not the same");
       await component.createVaultForRow();
       expect(component.vaultError()).toBe("The passphrases do not match.");
+      fixture.detectChanges();
+      expect(passphrase.getAttribute("aria-describedby")).toBe("env-vault-rule env-error");
       expect(secretsService.createdWith).toEqual([]);
 
       component.vaultConfirmation.set("long enough");

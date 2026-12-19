@@ -9,6 +9,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **The changelog page shows no internal IDs, and no entry twice.** Its entries ended in the IDs the project tracks
+  its work by (a finding's, a claim's, a plan step's), which mean nothing to a reader; the page now leaves them out
+  and keeps a pull request's number. Sentences that named one say what it was instead. The 3.0.1 release listed
+  eight of its entries two to four times; each is there once.
+
 - **A screen reader reads the passphrase rule once.** Setting up the vault with a passphrase under 8 characters made
   the field's description the rule and then the error, which are the same words, so "A passphrase needs at least 8
   characters" was read twice, in the dialog and in an environment's row alike. The error is now left out of the
@@ -150,7 +155,7 @@ Your data carries over: the database is unchanged. Three small settings (the pal
 - **The website shows the product first, and says what a send leaves behind.** The landing's headline is now "See where each request goes", beside the route strip drawn the way the app draws it: an origin, a block where a secret is named, the host. The app's picture starts on the first screen on a laptop and on a phone. A new section shows the Sent part, a variable's popover and two History entries compared, taken from the app as it is now (the pictures and the four recordings showed "Direct to" and "Sends to"). On a phone those pictures keep their size and scroll sideways, so their words read. The landing no longer names another product outside its comparison table, whose rows still carry their source and the date they were read.
 - **The variables under the address are small buttons.** Each was a two-line box with its source, value and what it hides, and a click went straight to the place where it is set. They now show the name and scope, and the details are in the popover.
 - **On a phone the first step is where you are looking, and the response's tabs fit.** An empty tab opens on the request, but "Try an example" was under the Response tab; it is now at the top of the request. The response's tabs (Body, Headers, Timings, Sent, Tests) scrolled sideways with Tests half off the screen; all five now fit at 390 px. A long host no longer squeezes the route strip's summary button into four lines, and the cURL offer under the address stays on one row beside its button, so typing a command no longer pushes the page down. On a tablet the response under the request now gets two thirds of the height by default (it was three fifths), so it is in view after a send; a split you chose is kept.
-- **The same words everywhere, checked.** A test now reads every message the app can show (errors, labels, confirms, toasts) as well as the templates and docs, and fails on a banned word or an internal ID such as a claim number, a plan row or a step like P4.7. The last offenders are gone: the docs name claims in a comment instead of a "Claims" column, the runbook and deployment pages no longer carry step numbers, "wire" is "network" in the vault page, the README's claims no longer say "no vault secret", and the Sent record says "Nothing was filled from the vault." where it said "No vault secret was filled." Settings says "Always from this page." for the route that never uses the Local Bridge.
+- **The same words everywhere, checked.** A test now reads every message the app can show (errors, labels, confirms, toasts) as well as the templates and docs, and fails on a banned word or an internal ID: a claim's number, a plan's row or step. The last offenders are gone: the docs name claims in a comment instead of a "Claims" column, the runbook and deployment pages no longer carry step numbers, "wire" is "network" in the vault page, the README's claims no longer say "no vault secret", and the Sent record says "Nothing was filled from the vault." where it said "No vault secret was filled." Settings says "Always from this page." for the route that never uses the Local Bridge.
 - **Import is one menu everywhere, and ends on a request.** The Collections panel had a menu (file, cURL command, link), Environments and Settings had a button for a file only. All three now open the same menu, and the report says it once: the collection's name, then "2 requests in 1 folder go to:" and the hosts, with "Nothing is stored until you choose Import" (it also drew a "Collection" label and the same counts twice). After a file's Import the first request it added is open, ready to send, instead of leaving a closed dialog.
 - **The globals are a row in Environments, not a dialog.** A "Globals" button opened a dialog with its own Save. Globals are now the first row of the list and open in the pane with the same rows an environment has (switch, lock, JSON view), written as you leave a field. With no environment, the pane says what one is for ("An environment holds values such as a base address or a token...") and offers New environment, with Import beside it.
 - **Setting up the vault says what it is.** The dialog, the Secrets list (which said "No vault yet. Create one here...") and the row that asks for a passphrase use the same words: what the vault keeps, that it stays on this device, and that a forgotten passphrase cannot be recovered. The dialog has **Show passphrase**, and its field is labelled "Passphrase" (it said "Choose a passphrase").
@@ -241,7 +246,7 @@ Your data carries over: the database goes from version 2 to version 3, which onl
 - **The roadmap is now monthly.** A major release each month with one headline, small ones between, and the next month's item checked again before it starts. The roadmap lists November (collections as files in a Git repository, Chromium first) through April, and says the later months can change.
 - CI's audit step allows one advisory, picomatch's ReDoS (GHSA-fc5q-39xc-vjpf), until 2027-01-31: it covers every picomatch version, no fix exists, and only build and test tooling reaches it. Any other advisory still fails the build.
 - The README now says when to pick Bruno, Yaak or Hurl instead of Wayfarer, and its limitations list says what is missing: gRPC, MQTT, Socket.IO, an MCP server, Git-backed collections and shared workspaces. Before, it listed only the browser's own limits.
-- The Local Bridge's test for claim C-041 ("relays only for an allowed origin that presents its token") now sends a wrong token, and one a byte longer or shorter than the right one, and expects each to be refused; before, it sent none. No change in behaviour.
+- The Local Bridge's test for its claim that it "relays only for an allowed origin that presents its token" now sends a wrong token, and one a byte longer or shorter than the right one, and expects each to be refused; before, it sent none. No change in behaviour.
 
 ### Fixed
 
@@ -350,7 +355,7 @@ Your data carries over: 3.3.0 opens the same database as 3.2.5, under the same n
 
 ### Changed
 
-- **No focus rings.** No control draws a ring when it has focus, from a click or the keyboard. A text field still shows where typing goes with its own edge, and a menu's or a tree's row its fill. Claim C-067 no longer says every Tab stop shows a ring; the rest of it (the core flow by keyboard alone, a dialog opening on its field, focus going back on close) is unchanged.
+- **No focus rings.** No control draws a ring when it has focus, from a click or the keyboard. A text field still shows where typing goes with its own edge, and a menu's or a tree's row its fill. The claim that the app can be used by keyboard alone no longer says every Tab stop shows a ring; the rest of it (the core flow by keyboard alone, a dialog opening on its field, focus going back on close) is unchanged.
 
 - **The landing shows the app.** It opens with a picture of Wayfarer with a Postman collection imported and a request answered, four numbered marks on it, and the figures under it (no account, no server of ours, the tested claims, three browsers). The Postman move is three steps with a picture each, the day with the app is a gallery of recordings, the claims ledger is shown as its check prints, and the rest of the app is a grid with the app's icons. Before, the page had the most words per screen of the API clients we measured, and pictures filled 6% of it. The page's still of the app (`app.jpg`) is taken again with the collection.
 
@@ -358,7 +363,7 @@ Your data carries over: 3.3.0 opens the same database as 3.2.5, under the same n
 
 ## [3.2.5] - 2026-11-09
 
-Claim C-012 as production is, checked every 6 hours again, and dependency updates.
+The claim that the page runs no script but its own now says what production does, and is checked every 6 hours again; and dependency updates.
 
 Your data carries over: 3.2.5 opens the same database as 3.2.4, under the same name and version.
 
@@ -366,7 +371,7 @@ Your data carries over: 3.2.5 opens the same database as 3.2.4, under the same n
 
 - `graphql-language-service` 6.0.1 (was 5.7.0): the GraphQL editor's completion and checks. A diagnostic's message is now always text.
 - Dependencies: Angular 22.2.4 and its CDK and Aria 22.2.5, Tailwind 4.3.4, Vitest 5.1, ESLint 10.14, Next 16.4.5, Pagefind 1.6 and others (Dependabot #678), and the CodeQL actions 4.39.3 (#677).
-- Claim C-012 says what holds on the hosted app today: no script but the app's runs, and the Content-Security-Policy blocks any other, also the bot-detection script the host injects. Before, it said the page loaded with no CSP violation at all, which has not been true since that script appeared; its check was skipped on production, so nothing checked the claim. The check that runs every 6 hours is now the claim's own (`only-own-scripts`), and the stricter one stays for when the zone stops injecting.
+- The claim that the page runs no script but its own says what holds on the hosted app today: no script but the app's runs, and the Content-Security-Policy blocks any other, also the bot-detection script the host injects. Before, it said the page loaded with no CSP violation at all, which has not been true since that script appeared; its check was skipped on production, so nothing checked the claim. The check that runs every 6 hours is now the claim's own (`only-own-scripts`), and the stricter one stays for when the zone stops injecting.
 
 ## [3.2.4] - 2026-11-09
 
@@ -386,7 +391,7 @@ Your data carries over: 3.2.4 opens the same database as 3.2.3, under the same n
 
 ### Fixed
 
-- **Timings no longer shows a "Content" phase that is the time since the page loaded.** For a response from another origin without `Timing-Allow-Origin` (most public APIs), the browser withholds every phase time as 0, and the Content phase was read as the response's end minus 0: 1.9 s for a 750 ms request on a fresh page, 593 s ten minutes later. Such a response now shows no phase, as C-023 says, and that claim's test checks Content as well.
+- **Timings no longer shows a "Content" phase that is the time since the page loaded.** For a response from another origin without `Timing-Allow-Origin` (most public APIs), the browser withholds every phase time as 0, and the Content phase was read as the response's end minus 0: 1.9 s for a 750 ms request on a fresh page, 593 s ten minutes later. Such a response now shows no phase, as the claim on withheld timings says, and that claim's test checks Content as well.
 - **A link to the app makes a card in a chat or a feed.** `/app/` had a title and nothing else, so a link to it showed bare; it now carries the landing's title, description and picture. Chromium no longer warns that `apple-mobile-web-app-capable` is deprecated.
 - **On a phone, a request that got no response no longer asks you to start the Local Bridge in a terminal.** It says the bridge runs on a computer and that an API which allows requests from any page still answers from the phone. Before, it showed `npx wayfarer-bridge`, a Copy button and a pairing code, none of which a phone can use.
 
@@ -679,70 +684,7 @@ same name and version.
   tab with focus on it, on a phone too. Before, each line only said "the
   Scripts tab", and you had to find it. (U-202)
 
-- A cURL command pasted into the Import dialog is read by its Import button, which opens the same report a file
-  opens; the report's Import stores it. Before, the box had a button of its own, "Read the command", and Import
-  stayed grey until it was pressed. Nothing is stored before the report's Import, as before. (U-201)
-- The first save of a request is one press. Save to collection opens with the request named as its tab names it,
-  selected, so Save keeps it and a key replaces it; before, the name was empty and Save stayed grey until something
-  was typed. With no collection yet, the dialog names one ("My collection", which you can change) and Save makes it
-  and saves the request into it; before, it said to make a collection in the sidebar and offered a disabled Save.
-  (U-163, U-177)
-- Six development and site tools updated to their latest minor or patch
-  release: Stryker 10.1.1, knip 6.43.0, PostCSS 8.5.32, typescript-eslint
-  8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
-  the app does changes; `npm audit` still reports 0 vulnerabilities, and
-  the mutation score is 90.17.
 
-
-- The website no longer prints claim IDs ("C-001") beside its sentences. The landing, the comparison pages, the
-  roadmap, "What changed in 3.0" and the blog read as plain text; before, nearly every sentence ended in a row of small
-  boxed codes, and the landing had a table of five ledger rows. Each sentence is still held to its row of the claims
-  ledger by the site's tests, and a build that names a claim the ledger has not got still fails. The ledger itself,
-  with each claim's test and the CI run the site passed, is one link in the footer: "How we test what we say".
-- **The request's tabs say what they hold.** Params and Headers show how
-  many rows will be sent ("Headers 2"). Body, Auth, Scripts and Network
-  show a dot when they are not at their default. A screen reader hears the
-  dot as words ("Body (set)"). Scripts that have not been reviewed show
-  the warning glyph ("Scripts (not reviewed)"). The phone's sections show
-  the same marks. Before, the tabs were bare words, and a request with a
-  header, a body and a script looked the same as an empty one. (U-170)
-
-- A cURL command pasted into the Import dialog is read by its Import button, which opens the same report a file
-  opens; the report's Import stores it. Before, the box had a button of its own, "Read the command", and Import
-  stayed grey until it was pressed. Nothing is stored before the report's Import, as before. (U-201)
-- The first save of a request is one press. Save to collection opens with the request named as its tab names it,
-  selected, so Save keeps it and a key replaces it; before, the name was empty and Save stayed grey until something
-  was typed. With no collection yet, the dialog names one ("My collection", which you can change) and Save makes it
-  and saves the request into it; before, it said to make a collection in the sidebar and offered a disabled Save.
-  (U-163, U-177)
-- Six development and site tools updated to their latest minor or patch
-  release: Stryker 10.1.1, knip 6.43.0, PostCSS 8.5.32, typescript-eslint
-  8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
-  the app does changes; `npm audit` still reports 0 vulnerabilities, and
-  the mutation score is 90.17.
-
-
-- **The request's tabs say what they hold.** Params and Headers show how
-  many rows will be sent ("Headers 2"). Body, Auth, Scripts and Network
-  show a dot when they are not at their default. A screen reader hears the
-  dot as words ("Body (set)"). Scripts that have not been reviewed show
-  the warning glyph ("Scripts (not reviewed)"). The phone's sections show
-  the same marks. Before, the tabs were bare words, and a request with a
-  header, a body and a script looked the same as an empty one. (U-170)
-
-- A cURL command pasted into the Import dialog is read by its Import button, which opens the same report a file
-  opens; the report's Import stores it. Before, the box had a button of its own, "Read the command", and Import
-  stayed grey until it was pressed. Nothing is stored before the report's Import, as before. (U-201)
-- The first save of a request is one press. Save to collection opens with the request named as its tab names it,
-  selected, so Save keeps it and a key replaces it; before, the name was empty and Save stayed grey until something
-  was typed. With no collection yet, the dialog names one ("My collection", which you can change) and Save makes it
-  and saves the request into it; before, it said to make a collection in the sidebar and offered a disabled Save.
-  (U-163, U-177)
-- Six development and site tools updated to their latest minor or patch
-  release: Stryker 10.1.1, knip 6.43.0, PostCSS 8.5.32, typescript-eslint
-  8.72.1, Wrangler 4.154.0 and marked 18.1.2 (the site's Markdown). Nothing
-  the app does changes; `npm audit` still reports 0 vulnerabilities, and
-  the mutation score is 90.17.
 
 ### Fixed
 
@@ -821,26 +763,7 @@ same name and version.
   the tab still opened with a paragraph saying the server may have sent
   more. It now shows that paragraph only when the browser may have kept
   headers back (U-173).
-- **A form body's first row is not sent until it has a name.** Choosing
-  Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
-  that was already checked while empty; Params and Headers stopped doing
-  that in 3.0. The row is now unchecked, and typing its name checks it, as
-  theirs do. (U-200)
-- **The Scripts tab's headings are only words.** "Pre-request script" had a play
-  triangle beside it, which read as a Run button or a closed section, and
-  "Post-response script" and "Tests" had icons of their own; all three are
-  gone. (U-189)
 
-
-- **A form body's first row is not sent until it has a name.** Choosing
-  Form (URL-encoded) or Multipart, or adding a field or a part, gave a row
-  that was already checked while empty; Params and Headers stopped doing
-  that in 3.0. The row is now unchecked, and typing its name checks it, as
-  theirs do. (U-200)
-- **The Scripts tab's headings are only words.** "Pre-request script" had a play
-  triangle beside it, which read as a Run button or a closed section, and
-  "Post-response script" and "Tests" had icons of their own; all three are
-  gone. (U-189)
 
 ## [3.0.0] - 2026-11-05
 
@@ -935,7 +858,7 @@ Windows and iOS.
 - **AI has a page of its own, and its promises are tested claims.**
   `docs/ai.md` says how to set up a provider, what each call sends and
   when, what a proposal can change, and what History keeps. Its fifteen
-  promises are claims C-069 to C-083 in the ledger, each with tests in
+  promises are claims in the ledger, each with tests in
   Chromium, Firefox and WebKit. Among them: a prompt holds no vault
   secret or credential even when the response quoted them, accepted
   tests lift no hold on a request's scripts, and nothing calls a model
@@ -1003,7 +926,7 @@ Windows and iOS.
   request, refusing one that names a vault secret. Nothing in the app
   calls it yet: AI stays off, and no request goes to a model.
 
-- **The design docs say what session D4-i built.** The plan's row 1.59
+- **The design docs say what a design session built.** The plan
   lists the nine changes to the runner, its reports and the CLI, and the
   baseline gives tasks 2 and 7 measured again.
 
@@ -1040,7 +963,7 @@ Windows and iOS.
   click no longer starts a run and stops it, and Cancel run is no longer
   a red button.
 
-- **The design docs say what session D4-h built.** The plan's row 1.58
+- **The design docs say what a design session built.** The plan
   lists the seven changes to settings, the Local Bridge, import and the
   installed app, and the baseline gives tasks 2, 5a and 5b measured again.
 
@@ -1069,7 +992,7 @@ Windows and iOS.
   app keeps out of it and the home indicator; the page says it is in
   British English; and Settings › About says "Trust centre".
 
-- **The design docs say what session D4-g built.** The plan's row 1.57
+- **The design docs say what a design session built.** The plan
   lists the eight changes to environments, variables and the vault, the
   audit's notes close their findings, and the baseline gives tasks 3 and 4
   measured again: each takes two inputs fewer and about half the time.
@@ -1123,8 +1046,8 @@ Windows and iOS.
   dialogs on top of itself; now a request tab is one click away and the
   tab closes like any other.
 
-- **The design docs say what sessions D3-b and D4-f built.** The plan's
-  row 1.56 lists their pull requests, the team and AI flows designed, and
+- **The design docs say what two design sessions built.** The plan
+  lists their pull requests, the team and AI flows designed, and
   what is left (the screen-reader checks are the maintainer's); the
   benchmark has tasks 2 and 8 measured again.
 
@@ -1230,7 +1153,7 @@ Windows and iOS.
   same rule at a higher target. Controls take three heights and corners
   three radii.
 
-- **The design docs say what session D4-l built.** The plan's row 1.54
+- **The design docs say what a design session built.** The plan
   lists the exchange record's pull requests, what is done and what is left
   (the screen-reader checks are the maintainer's), and the audit has a new
   finding: when the Local Bridge cannot reach a server, the status line
@@ -1352,7 +1275,7 @@ Windows and iOS.
 ### Fixed
 
 - **The benchmark counts its eight tasks again, from a new run.** Two
-  counts were wrong after D5-e's changes: task 4 (a secret that never
+  counts were wrong after the last design session's changes: task 4 (a secret that never
   touches disk) still opened the toolbar's environment list and chose the
   environment already in use, two actions too many, and task 2 (import a
   Postman collection and run it) was counted by hand as 8 with a File…
@@ -1388,7 +1311,7 @@ Windows and iOS.
   is out.
 
 - **The claims ledger's IDs stay on one line.** Beside the long
-  statements, the ID column broke "C-041" one character a line. The
+  statements, the ID column broke a claim's ID one character a line. The
   page's last CI result, with the number of claims, now comes first,
   under the title, instead of after the paragraphs on how the ledger
   works.
@@ -1926,7 +1849,7 @@ Windows and iOS.
   what 3.0 brings, what comes next and what comes later (sharing with a
   team), each item as what you get. Before, it listed the design plan's
   tasks by their IDs, research and reviews among them. Both pages are
-  still made from `CHANGELOG.md` and `PLAN-design.md` when the site is
+  still made from `CHANGELOG.md` and the design plan when the site is
   built.
 
 - **A new mark, and the name in one weight.** The mark is now a W drawn
@@ -1982,8 +1905,8 @@ Windows and iOS.
   is a history entry with scripts of its own: before, it showed and
   cleared the entry's, and the collection stayed unreviewed.
 
-- **The plan records the final design pass as done.** Row 1.69 of
-  `PLAN-design.md` lists what session D5-e changed, the choices it made,
+- **The plan records the final design pass as done.** It lists what the
+  final design session changed, the choices it made,
   and what it left for later sessions.
 
 - **The design audit lists what the final design pass changed.** Each
@@ -1991,11 +1914,11 @@ Windows and iOS.
   session that has it next, and seven findings the pass made are added,
   three of them fixed.
 
-- **The design captures show the app as session D5-e left it.** The
+- **The design captures show the app as the final design pass left it.** The
   Chromium baseline of every screen is taken again after the final
   design pass.
 
-- **The design captures show the app as session D5-c left it.** The
+- **The design captures show the app as the fifth pass's fixes left it.** The
   Chromium baseline of every screen is taken again after the fixes of
   the fifth pass.
 
@@ -2018,7 +1941,7 @@ Windows and iOS.
   audit.** A new design doc follows a solo developer, a privacy-bound
   engineer, a tester, an occasional user and a team leaving Postman
   through their first ten minutes and their tenth day. Of 69 steps, 18
-  failed, from 12 causes, now findings U-156 to U-167: among them, a run
+  failed, from 12 causes, now twelve findings: among them, a run
   is reached only from a context menu, and the app says the vault is
   locked before there is one.
 
@@ -2047,7 +1970,7 @@ Windows and iOS.
   face. The pages' social images take the same colours. Lighthouse's
   mobile scores for the landing stay at 100.
 
-- **The design captures show the app as session D5-a left it.** The
+- **The design captures show the app as a design session left it.** The
   Chromium baseline of every screen is taken again: Params wraps its rows,
   a run's tab selects no row in the tree, and a tab bar with more tabs
   than fit fades on that side.
@@ -2065,7 +1988,7 @@ Windows and iOS.
   still marked open though their fixes had shipped: the palette's
   shortcut below 1,200 px (U-049, fixed in #484) and four of motion
   (U-079 and U-121 to U-123, fixed in #442). They now name their fixes.
-  U-100's remainder, names joined from parts, is accepted until a plan
+  The rest of one finding, names joined from parts, is accepted until a plan
   takes up translation.
 
 - **The site's picture of the app is the app as it is.** The landing
@@ -2097,17 +2020,17 @@ Windows and iOS.
   are reset to it as before (raw × 1.05 to warn, × 1.10 to fail, gzip
   × 1.10): 1169kb, 1225kb and 342,448 B. They were last reset at
   1,028,906 B: the build of 2026-11-03's first commit was already over the
-  warning (1,073 kB), and the design sessions D4-f to D4-i added about
+  warning (1,073 kB), and four design sessions added about
   14 kB raw, 5 kB gzip (the tabs' strip and menus, the palette, undo, the
   environments tab and the run's actions), measured input by input
   against that commit with `ng build --stats-json`. The gzip size was
   within 800 B of its gate.
 
-- **The design docs say what session D4-e fixed.** Each audit finding it
-  closed names its pull request; the plan's row 1.53 says what is done and
+- **The design docs say what a design session fixed.** Each audit finding it
+  closed names its pull request; the plan says what is done and
   what is left (the screen-reader checks, NVDA and VoiceOver, are the
   maintainer's), records the working text size (13 px, captions 12 px)
-  for D3.6 to build, and the baseline has task 5 measured again.
+  for a later step to build, and the baseline has task 5 measured again.
 
 - **Patch and minor updates of the build tools and the site.** Angular's
   CLI, build and Aria 22.2.4 (Aria fixes the combobox error that a select
@@ -3096,7 +3019,7 @@ version 10 to 12: it gains the stores of the tabs and of the cookie jar.
 - **A run asks before a vault secret goes to a host a script changed.** A send has asked this of its own pre-request script since v2.1.0. A run compares each request with the variables as they were when the run started, so a script of one request that sets the host of the next is asked about too, once for each host; "Don't send" ends the run.
 - **Tabs in the composer.** There was one request at a time: opening a saved request or a history entry replaced what you were working on, changes and response with it. Now a strip above the composer holds a tab per request, each with its own request and the response it last received. **New tab** (Alt+T, Option+T on a Mac), **Duplicate tab** and **Close tab** (Alt+W) are beside the strip and in the command palette; the browser keeps Ctrl/Cmd+T and W for its own tabs, so the app does not use them. A tab shows the method and the saved request's name, or else the address, and a dot when it holds changes that are not saved; closing such a tab asks first. A saved request that is already open goes to its tab, with your edits; a request opened while the open tab has unsaved changes gets a tab of its own. A tab of a saved request says where the request is kept (collection / folder / request). You can leave a tab while its request is on its way: open, switch to or send from another tab, and the response is in the tab that sent it when you come back. Closing a tab that is waiting for a response asks first, and cancels the request.
 - **Tabs are kept over a reload.** Each tab is stored in this browser a moment after it changes: the request in it, whether it has unsaved changes, and the saved request it belongs to. After a reload the tabs are back in their order with the same one open, and a tab shows the response of its last send as history kept it. No response and no secret's value is stored with a tab; a variable is stored as its name. A file chosen for a body and never saved has to be chosen again. Two browser tabs of the app share the same tabs: one opened, closed or edited in one appears so in the other, and each browser tab keeps its own open tab. **Reset all data** removes them. The database is version 11; nothing stored before is changed or removed.
-- **What you type into a tab is now stored before you save it.** A request being composed used to live in the page's memory until you saved it. A tab is stored as you type, so a token typed into the Auth tab or a header is plain text in this browser's storage from that moment until the tab is closed, as it always was in a saved request. A vault secret is not affected: a tab holds its reference, never its value. A cURL command pasted into the address field is in the open tab like any other request, credentials included; it is still not saved to a collection or to history (claim C-056 said "stores nothing", and now says this). The tabs are not part of a workspace backup (claim C-046 now names what is).
+- **What you type into a tab is now stored before you save it.** A request being composed used to live in the page's memory until you saved it. A tab is stored as you type, so a token typed into the Auth tab or a header is plain text in this browser's storage from that moment until the tab is closed, as it always was in a saved request. A vault secret is not affected: a tab holds its reference, never its value. A cURL command pasted into the address field is in the open tab like any other request, credentials included; it is still not saved to a collection or to history (the claim on a pasted cURL command said "stores nothing", and now says this). The tabs are not part of a workspace backup (the claim on backups now names what is).
 - **A script in a restored tab runs only if it was allowed when the tab was stored.** With each tab the app stores the SHA-256 of every script in it that was allowed to run. After a reload, a script whose digest is not in that list waits for a review, like a script of a history entry.
 
 ### Changed
@@ -3738,7 +3661,7 @@ No stored data changes.
 - **Import** under Settings, Environments, is a real button: it can be
   reached and pressed with the keyboard. It was a label around a hidden
   file field.
-- The roadmap (`PLAN-airtight-remediation.md`) describes the code as it is
+- The roadmap describes the code as it is
   today: its first section says what is done, what is merged but not
   released, and what comes next. It still described the app as it was
   before 37 later changes.

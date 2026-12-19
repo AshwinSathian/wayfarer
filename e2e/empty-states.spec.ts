@@ -6,16 +6,16 @@ import { ECHO } from "./support/echo";
 // BB1: each place with nothing yet draws the strip's path small, a headline, one sentence and its action.
 
 /** The state's picture, headline, sentence and the one action it names, all in one `app-empty-state`. */
-async function expectEmptyState(place: Locator, headline: string, action: string): Promise<Locator> {
+async function expectEmptyState(place: Locator, headline: string, action: string, glyph = true): Promise<Locator> {
   const state = place.locator("app-empty-state");
   await expect(state).toHaveCount(1);
-  await expect(state.locator("app-route-glyph svg")).toHaveCount(1);
+  await expect(state.locator("app-route-glyph svg")).toHaveCount(glyph ? 1 : 0);
   await expect(state.getByRole("heading", { name: headline })).toBeVisible();
   await expect(state.getByRole("heading", { name: headline })).toHaveClass(/type-empty-title/);
   await expect(state.getByRole("button", { name: action, exact: true })).toBeVisible();
   // A sentence (the response adds a note on the example), and the path is a picture: not read, not a link, nothing in it takes focus.
   await expect(state.locator("p").first()).toBeVisible();
-  await expect(state.locator("app-route-glyph")).toHaveAttribute("aria-hidden", "true");
+  if (glyph) await expect(state.locator("app-route-glyph")).toHaveAttribute("aria-hidden", "true");
   return state;
 }
 
@@ -24,8 +24,11 @@ test("@claim:C-122 collections, history, environments, the response, the vault, 
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/app/");
-  await expectEmptyState(page.locator("app-collections-sidebar"), "No collections yet.", "New collection");
+  // The sidebar is secondary to the first step beside it: no path of its own (the strip and the response draw it).
+  await expectEmptyState(page.locator("app-collections-sidebar"), "No collections yet.", "New collection", false);
   await expectEmptyState(page.locator(".response-pane"), "Send a request to see what comes back.", "Try an example");
+  // Sending is the first job: the one ink button the first screen offers is Try an example (Send waits for an address).
+  await expect(page.locator(".ui-button-filled:not(.btn-secondary):visible:enabled")).toHaveText(["Try an example"]);
 
   // The vault, from the palette (the status bar has no Secrets before a vault); its action sets one up, and then
   // the dialog's list is empty.
@@ -67,7 +70,7 @@ test("@claim:C-122 collections, history, environments, the response, the vault, 
 
 test("an empty place has no animation and no focus stop of its own in its picture", async ({ page }) => {
   await page.goto("/app/");
-  const state = page.locator("app-collections-sidebar app-empty-state");
+  const state = page.locator(".response-pane app-empty-state");
   await expect(state).toBeVisible();
   expect(await state.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
   expect(await state.locator("app-route-glyph [tabindex], app-route-glyph a, app-route-glyph button").count()).toBe(0);

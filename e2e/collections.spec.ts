@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { ECHO } from "./support/echo";
-import { dumpIdb, seedAndOpen, treeRow } from "./support/app";
+import { dumpIdb, openPalette, seedAndOpen, treeRow } from "./support/app";
 
 test.describe("Collections", () => {
   test("@claim:C-024 creates a collection, creates a request inside it, and loads it into the composer", async ({
@@ -252,6 +252,38 @@ test("after Undo, focus is on the row that came back", async ({ page }) => {
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await undo.click();
   await expect(treeRow(page, "Tripwire folder")).toBeFocused();
+});
+
+// Loupe (live, 2026-12-19): the bar goes after 10 s, and the delete could no longer be undone at all. The bar still
+// goes, but the last delete stays undoable for the session, by Ctrl+Z or the palette's command, until the next one.
+test("after the Undo bar has gone, Ctrl+Z and the palette still undo the last delete", async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await seedAndOpen(page, {}, { method: "GET", url: `${ECHO}/content/json`, folder: {} });
+  const tree = page.getByRole("tree");
+  const bar = page.locator(".undo-bar");
+  const remove = async () => {
+    await tree.getByText("Tripwire folder", { exact: true }).click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    await expect(tree.getByText("Tripwire folder", { exact: true })).toHaveCount(0);
+    await page.mouse.move(5, 450);
+    await page.clock.runFor(11_000);
+    await expect(bar).not.toContainText("Deleted");
+  };
+
+  await remove();
+  await tree.focus();
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(tree.getByText("Tripwire folder", { exact: true })).toBeVisible();
+
+  await remove();
+  await (await openPalette(page)).fill("Undo");
+  await page.getByRole("option", { name: /Undo: Deleted Tripwire folder/ }).click();
+  await expect(tree.getByText("Tripwire folder", { exact: true })).toBeVisible();
+
+  // Done once, it is gone: the palette offers it no more.
+  await (await openPalette(page)).fill("Undo");
+  await expect(page.getByRole("option", { name: /Undo:/ })).toHaveCount(0);
 });
 
 // U-139: a switched-off parameter is not in the address, and reading the address again dropped it: on opening the

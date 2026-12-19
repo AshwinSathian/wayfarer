@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **A delete can be undone after its bar has gone.** The Undo bar stays 10 seconds, as before, but once it went the
+  delete could not be put back. Now ⌘Z or Ctrl+Z (outside a text field) and the command palette's "Undo: …" put back
+  the last delete until the next one.
+
 - **Text in the light theme is drawn as the system draws it.** On a Mac, antialiasing was forced in both themes,
   which drew the light theme's dark 13 px text thinner than the system does. It now applies to the dark theme only.
 

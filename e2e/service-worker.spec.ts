@@ -124,8 +124,16 @@ test("@claim:C-015 offline after one visit, every script that visit loaded is th
       const kept = await Promise.all(paths.map((path) => caches.match(path)));
       return { loaded: paths, notKept: paths.filter((_, index) => !kept[index]) };
     });
-  await expect.poll(async () => (await scripts()).notKept).toEqual([]);
-  const { loaded } = await scripts();
+  // One reading for both: read again, `loaded` held a worker the editor started after the poll, whose copy was still
+  // being written when the network went (e2e.yml, 2026-12-19).
+  let loaded: string[] = [];
+  await expect
+    .poll(async () => {
+      const reading = await scripts();
+      loaded = reading.loaded;
+      return reading.notKept;
+    })
+    .toEqual([]);
   expect(loaded.filter((path) => path.startsWith("/app/chunk-")).length).toBeGreaterThan(5);
   server.kill();
   await new Promise((resolve) => server.once("exit", resolve));

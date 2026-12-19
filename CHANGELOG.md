@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **During the first-run walk, Send is the strongest button.** The walk's Next was filled in the same ink as Send,
+  so two buttons asked to be pressed first. Next is now outlined and Dismiss a plain text button.
+
 - **A delete can be undone after its bar has gone.** The Undo bar stays 10 seconds, as before, but once it went the
   delete could not be put back. Now ⌘Z or Ctrl+Z (outside a text field) and the command palette's "Undo: …" put back
   the last delete until the next one.

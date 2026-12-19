@@ -8,12 +8,10 @@
     <p class="type-callout text-label-primary m-0">{{ sentence() }}</p>
   </div>
   <div class="walk-actions">
-    <button uiButton="filled" class="btn-sm" type="button" (click)="walk.next()"
+    <button uiButton="outlined" class="btn-sm" type="button" (click)="walk.next()"
       >{{ walk.step() === total - 1 ? words.done : words.next }}</button
     >
-    <button uiButton="outlined" class="btn-secondary btn-sm" type="button" (click)="walk.finish()"
-      >{{ words.dismiss }}</button
-    >
+    <button uiButton class="btn-secondary btn-sm" type="button" (click)="walk.finish()">{{ words.dismiss }}</button>
   </div>
 </section>
 }

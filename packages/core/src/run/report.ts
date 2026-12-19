@@ -16,6 +16,7 @@ const counts = (results: RunResult[]) => ({
   skipped: results.filter((result) => result.skipped).length,
   tests: results.reduce((sum, result) => sum + result.tests.length, 0),
   failedTests: results.reduce((sum, result) => sum + result.tests.filter((test) => !test.passed).length, 0),
+  skippedTests: results.reduce((sum, result) => sum + result.tests.filter((test) => test.skipped).length, 0),
   errors: results.filter((result) => result.error !== undefined).length,
 });
 
@@ -54,15 +55,17 @@ const seconds = (ms: number | undefined) => ((ms ?? 0) / 1000).toFixed(3);
  * A run as JUnit XML, as CI servers read it (Jenkins' `junit-10.xsd`; a test
  * validates against it). A suite is one request of one iteration and a case
  * one of its tests. A request with no response, or whose script ended in an
- * error, has a case of its own with an `<error>`; a skipped one a `<skipped>`.
+ * error, has a case of its own with an `<error>`; a skipped one a `<skipped>`, as has a `pm.test.skip` test.
  */
 export function junitXml(report: RunReport, info: RunInfo): string {
   const suites = report.results.map((result) => {
     const classname = xml(result.name);
     const cases = result.tests.map((test) =>
-      test.passed
-        ? `    <testcase name="${xml(test.name)}" classname="${classname}"/>`
-        : `    <testcase name="${xml(test.name)}" classname="${classname}">\n      <failure type="AssertionFailure" message="${xml(test.error ?? "")}"/>\n    </testcase>`,
+      test.skipped
+        ? `    <testcase name="${xml(test.name)}" classname="${classname}">\n      <skipped message="pm.test.skip"/>\n    </testcase>`
+        : test.passed
+          ? `    <testcase name="${xml(test.name)}" classname="${classname}"/>`
+          : `    <testcase name="${xml(test.name)}" classname="${classname}">\n      <failure type="AssertionFailure" message="${xml(test.error ?? "")}"/>\n    </testcase>`,
     );
     if (result.error !== undefined)
       cases.push(
@@ -74,7 +77,7 @@ export function junitXml(report: RunReport, info: RunInfo): string {
       );
     const totals = counts([result]);
     const name = xml(report.iterations > 1 ? `${result.name} (iteration ${result.iteration + 1})` : result.name);
-    const open = `  <testsuite name="${name}" id="${xml(result.id)}" tests="${cases.length}" failures="${totals.failedTests}" errors="${totals.errors}" skipped="${totals.skipped}" time="${seconds(result.durationMs)}"`;
+    const open = `  <testsuite name="${name}" id="${xml(result.id)}" tests="${cases.length}" failures="${totals.failedTests}" errors="${totals.errors}" skipped="${totals.skipped + totals.skippedTests}" time="${seconds(result.durationMs)}"`;
     return cases.length ? `${open}>\n${cases.join("\n")}\n  </testsuite>` : `${open}/>`;
   });
   const totals = counts(report.results);
@@ -141,6 +144,7 @@ export function runReportHtml(report: RunReport, info: RunInfo): string {
   const rows = report.results
     .map((result, index) => {
       const failed = result.tests.filter((test) => !test.passed);
+      const passed = result.tests.filter((test) => test.passed && !test.skipped).length;
       const problems = [
         ...(result.error === undefined ? [] : [sharedNote(result.error)]),
         ...failed.map((test) => (test.error ? `${test.name}: ${test.error}` : test.name)),
@@ -154,7 +158,7 @@ export function runReportHtml(report: RunReport, info: RunInfo): string {
 <td>${index + 1}</td><td>${result.iteration + 1}</td>
 <td>${html(result.name)}${problems.map((problem) => `<p class="problem">${html(problem)}</p>`).join("")}</td>
 <td>${html(status)}</td><td>${result.durationMs === undefined ? "—" : `${result.durationMs} ms`}</td>
-<td>${result.tests.length ? `${result.tests.length - failed.length} of ${result.tests.length} passed` : "—"}</td>
+<td>${result.tests.length ? `${passed} of ${result.tests.length} passed` : "—"}</td>
 </tr>`;
     })
     .join("\n");

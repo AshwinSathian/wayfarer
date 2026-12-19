@@ -394,7 +394,7 @@ export const VM_BOOTSTRAP = `(function (host, contextText) {
   };
   pm.environment.name = given.environmentName;
   pm.variables.set = variables("local", true).set;
-  pm.test.skip = function (label) { host.test(String(label == null ? "" : label) + " (skipped)", true, ""); };
+  pm.test.skip = function (label) { host.test(String(label == null ? "" : label), true, "", true); };
   // Chai's expect, loaded when a script first asks for it, with Postman's
   // additions: pm.expect(pm.response).to.have.status(200) and the rest.
   var expect;

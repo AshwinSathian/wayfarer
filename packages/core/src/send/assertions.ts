@@ -9,6 +9,8 @@ export interface TestResult {
   actual?: unknown;
   expected?: unknown;
   error?: string;
+  /** \`pm.test.skip\`: not run, and counted neither passed nor failed (Newman's "skipped"). \`passed\` stays true. */
+  skipped?: true;
   /** "assertion" = visual builder row; "script" = pm.test() call from a script */
   source: "assertion" | "script";
 }

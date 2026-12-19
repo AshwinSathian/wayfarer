@@ -19,12 +19,21 @@
 <!-- Plain rows: the glyph alone carries the hue (V5); a card per passing test made green a texture. -->
 <div class="test-results">
   @for (result of exchange().testResults; track $index) {
-  <div class="test-result" [class.test-result-pass]="result.passed" [class.test-result-fail]="!result.passed">
+  <div
+    class="test-result"
+    [class.test-result-pass]="result.passed && !result.skipped"
+    [class.test-result-fail]="!result.passed"
+  >
+    @if (result.skipped) {
+    <!-- Not run: no glyph of a status, and its word where the others name their source. -->
+    <span class="line-glyph shrink-0 icon-sm inline-block w-[1em]" aria-hidden="true"></span>
+    } @else {
     <app-icon
       [name]="result.passed ? 'check_circle' : 'cancel'"
       class="line-glyph shrink-0 icon-sm"
       [class]="result.passed ? 'text-status-success' : 'text-status-error'"
     />
+    }
     <div class="flex-1 min-w-0">
       <div class="type-callout text-label-primary">{{ result.label }}</div>
       @if (!result.passed && result.error) {
@@ -33,7 +42,11 @@
       <div class="type-mono-body text-label-secondary mt-0.5 font-mono">Actual: {{ result.actual | json }}</div>
       }
     </div>
-    <span class="type-footnote text-label-tertiary shrink-0 capitalize">{{ result.source }}</span>
+    <span
+      class="type-footnote shrink-0 capitalize"
+      [class]="result.skipped ? 'text-label-secondary' : 'text-label-tertiary'"
+      >{{ result.skipped ? "skipped" : result.source }}</span
+    >
   </div>
   }
 </div>
@@ -52,6 +65,9 @@
     <app-icon name="cancel" class="icon-xs" />
     } {{ testFailCount() }} failed
   </span>
+  @if (testSkipCount()) {
+  <span class="type-subhead text-label-secondary">{{ testSkipCount() }} skipped</span>
+  }
 </div>
 } @if (scriptTimings()) {
 <p class="script-timings type-footnote text-label-tertiary tabular-nums pt-1">{{ scriptTimings() }}</p>

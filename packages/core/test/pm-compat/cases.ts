@@ -341,10 +341,9 @@ export const CASES: CompatCase[] = [
   },
   {
     api: "pm.test.skip",
-    status: "partial",
-    note: 'The test is not run and is listed as passed, with "(skipped)" after its name.',
+    status: "supported",
     script: `pm.test.skip("not now", () => { throw new Error("ran"); });`,
-    result: { testResults: [{ label: "not now (skipped)", passed: true }, { passed: true }] },
+    result: { testResults: [{ label: "not now", passed: true, skipped: true }, { passed: true }] },
   },
   {
     api: "pm.expect",

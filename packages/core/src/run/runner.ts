@@ -19,6 +19,8 @@ export interface RunTest {
   name: string;
   passed: boolean;
   error?: string;
+  /** \`pm.test.skip\`: not run, and counted neither passed nor failed (Newman's "skipped"). \`passed\` stays true. */
+  skipped?: true;
 }
 
 /** What the sender says of one request of a run. */

@@ -9,6 +9,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **The import report names the requests that do not check the server's certificate.** A Wayfarer collection, as a
+  file or a shared link, can turn off the certificate check for a request ("Do not verify the server's certificate"),
+  and the report said nothing of it: the receiver learnt it only from the pill after a send through the Local Bridge.
+  The report now lists each such request, with where to turn the check back on, before anything is stored.
+
 - **After Undo, keyboard focus is on what came back.** Undo took its own button away with the line, and focus fell
   to the page: a keyboard user had to start again from the top. A deleted request, folder or collection comes back
   focused and selected in the tree, and an environment on its row; after an import's Undo focus goes back to where

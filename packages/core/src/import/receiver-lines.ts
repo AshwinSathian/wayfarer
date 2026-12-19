@@ -10,7 +10,14 @@ import { scriptsOf } from "../scripting/trust";
  * drawn.
  */
 export interface ReceiverLine {
-  kind: "secrets-missing" | "secrets-same-name" | "secrets-unknown" | "secrets-yours" | "credentials" | "scripts";
+  kind:
+    | "secrets-missing"
+    | "secrets-same-name"
+    | "secrets-unknown"
+    | "secrets-yours"
+    | "credentials"
+    | "scripts"
+    | "tls-insecure";
   text: string;
   names: string[];
   after: string;
@@ -24,8 +31,8 @@ export interface VaultSecretName {
 
 /**
  * What a collection needs of the person receiving it, before anything is stored: the vault secrets its protected
- * variables refer to, the credentials its sender's share masked, and the scripts that came with it. In that order; the
- * hosts follow, from `collectionHosts`.
+ * variables refer to, the credentials its sender's share masked, the scripts that came with it and the requests that
+ * do not check the server's certificate. In that order; the hosts follow, from `collectionHosts`.
  *
  * A protected variable (its value one `{{$secret.<id>}}` reference) is sent with the secret of that id, and with no
  * other: a send reads the vault by id, and a reference this vault has no secret for is refused by the wire check
@@ -108,6 +115,18 @@ export function receiverLines(
       text: `${count(scripts, "script")} came with it. ${one ? "It does" : "They do"} not run until you read ${one ? "it" : "them"} and trust ${one ? "it" : "them"}.`,
       names: [],
       after: "",
+    });
+  }
+  // A file or a link can turn the check off for a request (`settings.tlsInsecure`): the sender's choice, said before
+  // it is the receiver's.
+  const insecure = requests.filter((request) => request.settings?.tlsInsecure === true);
+  if (insecure.length) {
+    const one = insecure.length === 1;
+    lines.push({
+      kind: "tls-insecure",
+      text: `${count(insecure.length, "request")} ${one ? "does" : "do"} not check the server's certificate:`,
+      names: insecure.map((request) => request.name || request.url),
+      after: `Through the Local Bridge ${one ? "it accepts" : "they accept"} any certificate; untick "Do not verify the server's certificate" in a request's Network tab to check it.`,
     });
   }
   return lines;

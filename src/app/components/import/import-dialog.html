@@ -120,12 +120,16 @@
       </div>
       }
       <p class="type-title-3 text-label-primary">{{ entry.payload.collection.name }}</p>
-      <!-- What it needs of the receiver, before the hosts (receive.md): secrets, credentials, scripts. -->
+      <!-- What it needs of the receiver, before the hosts (receive.md): secrets, credentials, scripts, requests that do
+           not check the certificate. Variables' names are monospace; requests' names are words. -->
       @for (line of linesOf(entry); track line.kind) {
       <div class="import-need type-footnote text-label-secondary mt-1.5" [attr.data-need]="line.kind">
         <p>{{ line.text }}</p>
-        @if (line.names.length) {
-        <ul class="import-names type-mono-body text-label-primary" aria-label="Secrets' names">
+        @if (line.names.length) { @let requestNames = line.kind === "tls-insecure";
+        <ul
+          [class]="'import-names text-label-primary ' + (requestNames ? 'type-callout' : 'type-mono-body')"
+          [attr.aria-label]="requestNames ? 'Requests' : 'Secrets\' names'"
+        >
           @for (name of line.names; track $index) {
           <li>{{ name }}</li>
           }

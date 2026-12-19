@@ -118,3 +118,20 @@ for (const id of ["response-error", "history", "response-headers", "run"] as con
     expect(small).toEqual([]);
   });
 }
+
+// Loupe (2026-12-19): antialiasing was forced in both themes, and drew the light theme's dark 13 px text thinner than
+// the system does. Only light text on the dark canvas is drawn so.
+for (const theme of ["light", "dark"] as const) {
+  test(`font smoothing is the system's in the light theme and antialiased in the dark (${theme})`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName === "firefox", "Firefox has no -webkit-font-smoothing; its -moz- rule reads only on macOS");
+    await page.addInitScript((choice) => localStorage.setItem("wayfarer:theme", choice), theme);
+    await page.goto("/app/");
+    const smoothing = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("-webkit-font-smoothing"),
+    );
+    expect(smoothing).toBe(theme === "dark" ? "antialiased" : "auto");
+  });
+}

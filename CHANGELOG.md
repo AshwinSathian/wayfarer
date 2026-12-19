@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Text in the light theme is drawn as the system draws it.** On a Mac, antialiasing was forced in both themes,
+  which drew the light theme's dark 13 px text thinner than the system does. It now applies to the dark theme only.
+
 - **After Try an example, keyboard focus is on Send.** The button went away with the empty state that held it, and
   focus fell to the page: the next Tab went to the status bar, past the request, the strip and the response.
 

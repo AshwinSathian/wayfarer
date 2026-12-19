@@ -38,6 +38,7 @@ export class AddressRow {
   protected readonly shortcuts = SHORTCUTS;
 
   private readonly urlInput = viewChild<ElementRef<HTMLInputElement>>("urlInput");
+  private readonly sendButton = viewChild<ElementRef<HTMLButtonElement>>("sendButton");
 
   protected readonly methodItems: UiMenuItem[] = HTTP_METHODS.map((method) => ({
     label: method,
@@ -92,6 +93,10 @@ export class AddressRow {
     if (!this.store.draft().url || this.store.loadingState()) return;
     event.preventDefault();
     this.send.emit();
+  }
+
+  focusSend(): void {
+    this.sendButton()?.nativeElement.focus();
   }
 
   focusUrl(): void {

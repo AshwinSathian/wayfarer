@@ -73,7 +73,7 @@ test("a parenthesis of IDs is left out of the page, and a pull request's number 
     '- Claim IDs ("C-001") are gone; a key (⌥ on a Mac) stays.',
   ].join("\n");
   const [version] = changelogOf(file);
-  const text = version.html.replace(/<[^>]*>/g, "");
+  const text = version.html.split(/<[^>]*>/).join("");
   assert.match(text, /looked the same as an empty one\.\n/);
   assert.match(text, /Shown as words, and the link opens\./);
   assert.match(text, /plain text \(#266\)\./);
@@ -85,7 +85,7 @@ test("a parenthesis of IDs is left out of the page, and a pull request's number 
 test("the repository's changelog page shows no internal ID", () => {
   const file = readFileSync(new URL("../../../CHANGELOG.md", import.meta.url), "utf8");
   for (const { title, html } of changelogOf(file)) {
-    const text = html.replace(/<a [^>]*>/g, "").replace(/<[^>]*>/g, "");
+    const text = html.split(/<[^>]*>/).join("");
     assert.doesNotMatch(text, INTERNAL_ID, title);
   }
 });

@@ -11,8 +11,9 @@ const ID = String.raw`(?:U-\d{2,3}|C-\d{3}|(?<![+⇧])F\d{2,3}|[PTW]\d+\.\d+|W\d
 export const INTERNAL_ID = new RegExp(String.raw`\b${ID}\b|PLAN-\w+|plan(?:'s)? row`);
 // One part of a parenthesis made of IDs: "U-170", "P4.6 b", "U-079 and U-121 to U-123", "\"C-001\"".
 const ID_PART = new RegExp(String.raw`^"?${ID}(?: [a-c])?"?(?:\s+(?:and|to)\s+"?${ID}"?)*$`);
-// A parenthesis, with any space before it; a Markdown link inside it is one piece.
-const PARENS = /\s*\(((?:[^()]|\[[^\]]*\]\([^)]*\))*)\)/g;
+// A parenthesis, with any space before it; a Markdown link inside it is one piece. A bracket is only ever a link's
+// (or a pair's) start, so that no text can be read two ways (CodeQL's js/redos).
+const PARENS = /\s*\(((?:[^()[\]]|\[[^()[\]]*\](?:\([^()]*\))?)*)\)/g;
 
 /** The file's text without its parentheses of IDs; a pull request's number or other words in one are kept. */
 function withoutIds(markdown) {

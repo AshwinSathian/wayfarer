@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from "@angular/common";
 import {
+  afterNextRender,
   computed,
   ApplicationRef,
   ChangeDetectionStrategy,
@@ -8,6 +9,7 @@ import {
   ElementRef,
   effect,
   inject,
+  Injector,
   input,
   output,
   signal,
@@ -180,6 +182,7 @@ export class Composer {
 
   /** Not there while the open tab is a run's. */
   private readonly addressRow = viewChild(AddressRow);
+  private readonly injector = inject(Injector);
   protected readonly tabs = inject(Tabs);
   protected readonly socket = inject(SocketClient);
   private readonly vault = inject(SecretsVault);
@@ -274,10 +277,15 @@ export class Composer {
    * First run: one click sends the example, whose host the empty state names beforehand. The address is in the tab
    * and its route strip shows the host and then what the send did, as for any request.
    */
+  /**
+   * The button goes with the empty state the response replaces, and focus fell to the page (WCAG 2.4.3): it goes to
+   * Send, beside the strip the walk explains. Not the address: Escape in a field is the field's, and the walk ends on it.
+   */
   tryExample(): void {
     this.store.setUrl(EXAMPLE_URL);
     this.firstWalk.start();
     void this.sendRequest();
+    afterNextRender(() => this.addressRow()?.focusSend(), { injector: this.injector });
   }
 
   /** The route strip's offer for text typed into the address: the cURL command imported (never run), or the method split off. */

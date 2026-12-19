@@ -28,6 +28,21 @@ async function tryExample(page: Page): Promise<void> {
   await expect(page.locator(".status-badge")).toHaveText("200");
 }
 
+// Loupe (live review, 2026-12-19): the button goes with the empty state the response replaces, and focus fell to the
+// page; the next Tab went to the status bar. It goes to Send, beside the strip the walk explains (not a field, where
+// Escape is the field's and would not end the walk).
+test("after Try an example from the keyboard, focus is on Send, and Escape still ends the walk", async ({ page }) => {
+  await answerExample(page);
+  await page.goto("/app/");
+  await page.locator(".response-pane").getByRole("button", { name: "Try an example" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".status-badge")).toHaveText("200");
+  await expect(page.getByRole("button", { name: "Send request" })).toBeFocused();
+  await expect(walk(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(walk(page)).toHaveCount(0);
+});
+
 const walk = (page: Page) => page.getByRole("region", { name: "How this request travelled" });
 const stored = (page: Page) => page.evaluate((key) => localStorage.getItem(key), KEY);
 

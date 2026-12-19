@@ -136,3 +136,11 @@ for (const theme of ["light", "dark"] as const) {
     expect((await axe(page).analyze()).violations).toEqual([]);
   });
 }
+
+// Loupe (live, 2026-12-19): the walk's Next was filled ink beside Send, two equal calls in one view. Send is the
+// view's one filled ink button; the walk's steps are outlined, and Dismiss is the quieter text button.
+test("while the walk is shown, Send is the one filled ink button", async ({ page }) => {
+  await tryExample(page);
+  await expect(walk(page)).toBeVisible();
+  await expect(page.locator(".ui-button-filled:not(.btn-secondary):visible:enabled")).toHaveText(["Send"]);
+});

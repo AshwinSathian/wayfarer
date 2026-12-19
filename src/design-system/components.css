@@ -6,9 +6,15 @@
 /* ── Font rendering ──────────────────────────────────────── */
 html {
   font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Light text on a dark canvas is drawn thinner (macOS): only there. Dark text on the light canvas keeps the system's
+   rendering, which antialiasing made too thin at 13 px (loupe, 2026-12-19). public/theme.js sets data-theme before
+   the first paint. */
+html[data-theme="dark"] {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 /* ── Font stack ──────────────────────────────────────────── */

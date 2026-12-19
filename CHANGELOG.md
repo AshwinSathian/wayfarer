@@ -12,6 +12,16 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 - **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
   alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.
 
+- **During the first-run walk, Send is the strongest button.** The walk's Next was filled in the same ink as Send,
+  so two buttons asked to be pressed first. Next is now outlined and Dismiss a plain text button.
+
+- **A delete can be undone after its bar has gone.** The Undo bar stays 10 seconds, as before, but once it went the
+  delete could not be put back. Now ⌘Z or Ctrl+Z (outside a text field) and the command palette's "Undo: …" put back
+  the last delete until the next one.
+
+- **Text in the light theme is drawn as the system draws it.** On a Mac, antialiasing was forced in both themes,
+  which drew the light theme's dark 13 px text thinner than the system does. It now applies to the dark theme only.
+
 - **After Try an example, keyboard focus is on Send.** The button went away with the empty state that held it, and
   focus fell to the page: the next Tab went to the status bar, past the request, the strip and the response.
 

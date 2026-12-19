@@ -1,45 +1,50 @@
 <div class="flex flex-col gap-2">
   <!-- By place, not by object: a list that is replaced (a request is opened) would otherwise destroy and rebuild every row (NG0956). -->
   @for (item of items(); track $index; let index = $index) {
-  <!-- Wraps by its own room, not by the window's width: beside the pinned sidebar the composer is 391 px. -->
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+  <!-- Wraps by its own room, not by the window's width: beside the pinned sidebar the composer is 391 px. The switch
+       stands outside the part that wraps, as tall as a field, so a wrapped value lines up under its name. -->
+  <div class="flex items-start gap-3">
     @if (switches()) {
-    <input
-      type="checkbox"
-      uiCheckbox
-      [attr.aria-label]="'Send ' + (item.key || 'this ' + noun())"
-      [(ngModel)]="item.enabled"
-      (ngModelChange)="itemChange.emit()"
-    />
-    }
-    <input
-      class="font-mono min-w-0 flex-1 basis-40"
-      uiInput
-      placeholder="Name"
-      #nameField
-      [ngModel]="item.key"
-      (ngModelChange)="rename(item, $event)"
-      [attr.aria-label]="title() + ' name, ' + (index + 1) + ' of ' + items().length"
-    />
-    <!-- The value and its remove button wrap together: the button never stands on a line alone. -->
-    <div class="flex min-w-0 flex-1 basis-48 items-center gap-2">
+    <span class="flex h-[var(--ctl-height-lg)] shrink-0 items-center">
       <input
-        class="font-mono min-w-0 flex-1"
-        uiInput
-        placeholder="Value"
-        [(ngModel)]="item.value"
+        type="checkbox"
+        uiCheckbox
+        [attr.aria-label]="'Send ' + (item.key || 'this ' + noun())"
+        [(ngModel)]="item.enabled"
         (ngModelChange)="itemChange.emit()"
-        [attr.aria-label]="'Value of ' + (item.key || 'this ' + noun())"
       />
-      <!-- Grey until hovered: red is for the one destructive action in view, not one on every row (U-018). -->
-      <button
-        uiButton="icon"
-        class="btn-plain"
-        type="button"
-        [attr.aria-label]="'Remove ' + (item.key || 'this ' + noun())"
-        (click)="remove.emit(index)"
-        ><app-icon name="close"
-      /></button>
+    </span>
+    }
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+      <input
+        class="font-mono min-w-0 flex-1 basis-40"
+        uiInput
+        placeholder="Name"
+        #nameField
+        [ngModel]="item.key"
+        (ngModelChange)="rename(item, $event)"
+        [attr.aria-label]="title() + ' name, ' + (index + 1) + ' of ' + items().length"
+      />
+      <!-- The value and its remove button wrap together: the button never stands on a line alone. -->
+      <div class="flex min-w-0 flex-1 basis-48 items-center gap-2">
+        <input
+          class="font-mono min-w-0 flex-1"
+          uiInput
+          placeholder="Value"
+          [(ngModel)]="item.value"
+          (ngModelChange)="itemChange.emit()"
+          [attr.aria-label]="'Value of ' + (item.key || 'this ' + noun())"
+        />
+        <!-- Grey until hovered: red is for the one destructive action in view, not one on every row (U-018). -->
+        <button
+          uiButton="icon"
+          class="btn-plain"
+          type="button"
+          [attr.aria-label]="'Remove ' + (item.key || 'this ' + noun())"
+          (click)="remove.emit(index)"
+          ><app-icon name="close"
+        /></button>
+      </div>
     </div>
   </div>
   }

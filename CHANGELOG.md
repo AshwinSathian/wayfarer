@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **On a phone a parameter's value lines up under its name.** Where a row of Params, Headers or a form body is too
+  narrow for name and value side by side, the value wrapped to the start of the row, under the checkbox, and the pair
+  read as two rows. The checkbox now stands beside both, and the value starts where the name does.
+
 - **The first screen's strongest button is Try an example.** On a new profile the only filled button was the sidebar's
   New collection, which makes an empty folder, while Try an example, the quickest way to see a response, was outlined.
   The route drawing was also on screen three times (the strip, the sidebar and the response). The sidebar's empty

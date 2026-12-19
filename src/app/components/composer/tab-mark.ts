@@ -20,8 +20,7 @@ export type TabMarkValue = number | "held" | null;
       @if (typeof m === "number") {
         <span class="tab-count" aria-hidden="true" [class]="failed() ? 'text-status-error' : 'text-label-secondary'">{{
           m > 99 ? "99+" : m
-        }}</span
-        ><span class="sr-only"> ({{ m }} {{ unit() }}{{ failed() ? ", " + failed() + " failed" : "" }})</span>
+        }}</span><span class="sr-only"> ({{ m }} {{ unit() }}{{ failed() ? ", " + failed() + " failed" : "" }})</span>
       } @else if (m === "held") {
         <app-icon name="warning" class="icon-xs text-status-warning" /><span class="sr-only">(not reviewed)</span>
       }

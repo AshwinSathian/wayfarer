@@ -22,8 +22,10 @@ import { Icon } from "../../shared/icon/icon";
             <details [open]="type.root === 'query'">
               <summary class="flex cursor-pointer items-center gap-1 px-3 py-2 type-footnote">
                 <app-icon name="chevron_right" class="explorer-chevron icon-xs text-label-tertiary" />
-                <span class="text-label-secondary">{{ type.root ?? type.kind }}</span
-                >&ngsp;<span class="font-mono text-label-primary">{{ type.name }}</span>
+                <span class="text-label-secondary">{{ type.root ?? type.kind }}</span>&ngsp;<span
+                  class="font-mono text-label-primary"
+                  >{{ type.name }}</span
+                >
               </summary>
               <div class="space-y-1 px-3 pb-3">
                 @if (type.description) {

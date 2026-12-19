@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Text in the light theme is drawn as the system draws it.** On a Mac, antialiasing was forced in both themes,
+  which drew the light theme's dark 13 px text thinner than the system does. It now applies to the dark theme only.
+
 - **On a phone a parameter's value lines up under its name.** Where a row of Params, Headers or a form body is too
   narrow for name and value side by side, the value wrapped to the start of the row, under the checkbox, and the pair
   read as two rows. The checkbox now stands beside both, and the value starts where the name does.

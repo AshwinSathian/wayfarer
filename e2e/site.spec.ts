@@ -284,6 +284,7 @@ test("no page a reader opens shows a claim's ID, and one link of the landing lea
     "/compare/postman/",
     "/compare/moving-from-postman/",
     "/roadmap/",
+    "/changelog/",
     "/what-changed-in-3-0/",
     "/blog/the-3-0-redesign/",
     "/docs/getting-started/",

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { changelogOf } from "./changelog.mjs";
+import { INTERNAL_ID, changelogOf } from "./changelog.mjs";
 
 test("one entry a version, without the file's head, Unreleased named for a reader", () => {
   const file = [
@@ -55,4 +55,37 @@ test("the repository's changelog gives every version, newest first", () => {
   assert.equal(versions.length, (file.match(/^## \[/gm)?.length ?? 0) - empty);
   assert.ok(versions.some((v) => v.title === "2.0.0" && v.date === "2026-10-10" && v.summary));
   for (const v of versions) assert.ok(v.id && v.html, v.title);
+});
+
+// Loupe: the page showed the IDs the file uses for its history (a finding's, a claim's, a plan step's). The page leaves
+// out a parenthesis of IDs and keeps a pull request's number in it; the file keeps them all.
+test("a parenthesis of IDs is left out of the page, and a pull request's number in it is kept", () => {
+  const file = [
+    "## [1.0.0] - 2026-11-01",
+    "",
+    "### Fixed",
+    "",
+    "- A script looked the same as an empty one. (U-170)",
+    "- Shown as words (C-069, C-071), and the link opens (T1.1, T1.2).",
+    "- The token is no longer kept as plain text (F83, #266).",
+    "- **OAuth 2.0 (P4.7, half of [#85](https://github.com/x/y/pull/85)).** Sign-in (P4.6 b).",
+    "- Findings closed (U-079 and U-121 to U-123, fixed in #442); NG0956 is from Angular (NG0956).",
+    '- Claim IDs ("C-001") are gone; a key (⌥ on a Mac) stays.',
+  ].join("\n");
+  const [version] = changelogOf(file);
+  const text = version.html.split(/<[^>]*>/).join("");
+  assert.match(text, /looked the same as an empty one\.\n/);
+  assert.match(text, /Shown as words, and the link opens\./);
+  assert.match(text, /plain text \(#266\)\./);
+  assert.match(text, /OAuth 2\.0 \(half of #85\)\. Sign-in\./);
+  assert.match(text, /Findings closed \(fixed in #442\); NG0956 is from Angular \(NG0956\)\./);
+  assert.match(text, /Claim IDs are gone; a key \(⌥ on a Mac\) stays\./);
+});
+
+test("the repository's changelog page shows no internal ID", () => {
+  const file = readFileSync(new URL("../../../CHANGELOG.md", import.meta.url), "utf8");
+  for (const { title, html } of changelogOf(file)) {
+    const text = html.split(/<[^>]*>/).join("");
+    assert.doesNotMatch(text, INTERNAL_ID, title);
+  }
 });

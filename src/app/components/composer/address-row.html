@@ -118,6 +118,7 @@
   >
   } @else {
   <button
+    #sendButton
     uiButton="filled"
     type="button"
     [disabled]="!store.loadingState() && !store.draft().url"

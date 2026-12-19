@@ -47,6 +47,7 @@ import {
   Injector,
   OnInit,
   afterNextRender,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -669,8 +670,38 @@ export class AppShell implements OnInit {
       this.paletteOpen.set(true);
     } else if (matches(event, SHORTCUTS.undo) && this.undo.current() && !typingIn(event.target)) {
       event.preventDefault();
-      void this.undo.undo();
+      void this.runUndo();
     }
+  }
+
+  /** Where focus was before it came into the Undo bar: it goes back there when nothing else can take it. */
+  private beforeUndoBar: HTMLElement | null = null;
+  private readonly undoButton = viewChild<ElementRef<HTMLButtonElement>>("undoButton");
+
+  protected undoBarFocused(event: FocusEvent): void {
+    this.undo.hold(true);
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !(event.currentTarget as HTMLElement).contains(from)) this.beforeUndoBar = from;
+  }
+
+  /**
+   * Undo, from the bar or by the key. The bar's button goes with the line, and focus on it fell to the page (loupe,
+   * WCAG 2.4.3): it goes to what came back, else to where it was before the bar, else to the Undo offered again
+   * after a failure. Focus that was anywhere else stays there.
+   */
+  protected async runUndo(): Promise<void> {
+    const focusRestored = await this.undo.undo();
+    const lost = () => !document.activeElement || document.activeElement === document.body;
+    afterNextRender(
+      () => {
+        if (!lost()) return;
+        focusRestored?.();
+        if (!lost()) return;
+        const again = this.undoButton()?.nativeElement;
+        (again ?? (this.beforeUndoBar?.isConnected ? this.beforeUndoBar : null))?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   /**

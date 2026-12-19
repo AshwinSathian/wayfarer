@@ -234,6 +234,26 @@ test("a deleted folder comes back with what was in it, by Undo or by Ctrl+Z", as
   await expect(page.getByRole("tree").getByText("Tripwire request", { exact: true })).toBeVisible();
 });
 
+// Loupe, WCAG 2.4.3: Undo took its own button away with the line, and focus fell to the page. It goes to the row that
+// came back, from the keyboard (Enter on Undo) as from the pointer.
+test("after Undo, focus is on the row that came back", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await seedAndOpen(page, {}, { method: "GET", url: `${ECHO}/content/json`, folder: {} });
+  const tree = page.getByRole("tree");
+  await tree.getByText("Tripwire folder", { exact: true }).click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  const undo = page.locator(".undo-bar").getByRole("button", { name: "Undo" });
+  await undo.focus();
+  await page.keyboard.press("Enter");
+  await expect(treeRow(page, "Tripwire folder")).toBeFocused();
+  await expect(treeRow(page, "Tripwire folder")).toHaveAttribute("aria-selected", "true");
+
+  await treeRow(page, "Tripwire folder").click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await undo.click();
+  await expect(treeRow(page, "Tripwire folder")).toBeFocused();
+});
+
 // U-139: a switched-off parameter is not in the address, and reading the address again dropped it: on opening the
 // request, on an edit of the address, and so on a save.
 test("a switched-off query parameter stays through opening, an edit of the address and a save", async ({ page }) => {

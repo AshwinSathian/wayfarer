@@ -214,8 +214,11 @@ test("a deleted environment comes back by Undo, in use again", async ({ page }) 
   await row.getByRole("button", { name: "Delete Tripwire env" }).click();
   await expect(region.locator(".env-item", { hasText: "Tripwire env" })).toHaveCount(0);
   await expect(page.locator(".undo-bar")).toContainText("Removed Tripwire env.");
-  await page.locator(".undo-bar").getByRole("button", { name: "Undo" }).click();
+  await page.locator(".undo-bar").getByRole("button", { name: "Undo" }).focus();
+  await page.keyboard.press("Enter");
   await expect(region.locator(".env-item", { hasText: "Tripwire env" })).toContainText("In use");
+  // Focus goes to the environment that came back, not to the page with the Undo button (loupe, WCAG 2.4.3).
+  await expect(region.locator(".env-item", { hasText: "Tripwire env" }).locator(".env-item-select")).toBeFocused();
   await expect(page.getByRole("combobox", { name: "Environment" })).toContainText("Tripwire env");
 });
 

@@ -581,7 +581,11 @@ export class CollectionsSidebar implements OnInit {
           ? await this.collectionsService.deleteFolder(data.ref.meta.id)
           : await this.collectionsService.deleteRequest(data.ref.meta.id);
     this.selectedNode.set(null);
-    this.undo.offer(`Deleted ${name}.${inside ? ` ${inside}` : ""}`, () => this.collectionsService.restore(removed));
+    const key = `${data.type}:${data.ref.meta.id}`;
+    this.undo.offer(`Deleted ${name}.${inside ? ` ${inside}` : ""}`, async () => {
+      await this.collectionsService.restore(removed);
+      return () => this.reveal(key);
+    });
   }
 
   /** What a folder's deletion takes with it, as a sentence; nothing for an empty folder. */

@@ -263,6 +263,10 @@ export class EnvironmentsManager implements OnInit, OnDestroy {
       this.undo.offer(`Removed ${env.name}.`, async () => {
         await this.envService.restoreEnvironment(removed);
         this.selectEnvironment(removed.doc.meta.id);
+        return () =>
+          this.host.nativeElement
+            .querySelector<HTMLElement>(`[data-env="${CSS.escape(removed.doc.meta.id)}"] .env-item-select`)
+            ?.focus();
       });
   }
 

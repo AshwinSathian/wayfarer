@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **During the first-run walk, Send is the strongest button.** The walk's Next was filled in the same ink as Send,
+  so two buttons asked to be pressed first. Next is now outlined and Dismiss a plain text button.
+
 - **After Try an example, keyboard focus is on Send.** The button went away with the empty state that held it, and
   focus fell to the page: the next Tab went to the status bar, past the request, the strip and the response.
 

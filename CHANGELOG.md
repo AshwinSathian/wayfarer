@@ -9,6 +9,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
+  alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.
+
 - **During the first-run walk, Send is the strongest button.** The walk's Next was filled in the same ink as Send,
   so two buttons asked to be pressed first. Next is now outlined and Dismiss a plain text button.
 

@@ -144,7 +144,7 @@ test("the P5.2 fixture with its data file gives Newman's results, writes both re
   const golden = JSON.parse(readFileSync(join(RUN_FIXTURES, "data.golden.json"), "utf8"));
   const report = JSON.parse(await readFile(join(folder, "wayfarer-run.json"), "utf8"));
   assert.equal(report.$id, "wayfarer/run");
-  assert.deepEqual(report.totals, { requests: 15, skipped: 0, tests: 40, failedTests: 2, errors: 0 });
+  assert.deepEqual(report.totals, { requests: 15, skipped: 0, tests: 40, failedTests: 2, skippedTests: 0, errors: 0 });
   assert.deepEqual(
     report.results.map((result) => ({
       iteration: result.iteration,

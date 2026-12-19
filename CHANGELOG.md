@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **A delete can be undone after its bar has gone.** The Undo bar stays 10 seconds, as before, but once it went the
+  delete could not be put back. Now ⌘Z or Ctrl+Z (outside a text field) and the command palette's "Undo: …" put back
+  the last delete until the next one.
+
 - **On a phone a parameter's value lines up under its name.** Where a row of Params, Headers or a form body is too
   narrow for name and value side by side, the value wrapped to the start of the row, under the checkbox, and the pair
   read as two rows. The checkbox now stands beside both, and the value starts where the name does.

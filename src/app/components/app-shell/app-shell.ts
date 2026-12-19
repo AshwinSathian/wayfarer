@@ -453,9 +453,18 @@ export class AppShell implements OnInit {
           ]
         : []),
       ...this.reachCommands(),
+      ...this.undoCommands(),
     ];
     // The jump keys are the registry's (`JUMPS`): a command that has one shows it.
     return commands.map((command) => ({ ...command, keys: command.keys ?? jumpOf(command.id) }));
+  }
+
+  /** The last delete, while it can be undone: the bar goes after 10 s, the Undo does not. */
+  private undoCommands(): PaletteAction[] {
+    const last = this.undo.last();
+    return last
+      ? [{ id: "undo-delete", label: `Undo: ${last.message}`, keys: SHORTCUTS.undo, run: () => this.runUndo() }]
+      : [];
   }
 
   /** What was in a menu, a pane or a drawer only: reached by name from the palette (BB2), and by jump keys. */
@@ -666,15 +675,15 @@ export class AppShell implements OnInit {
   }
 
   /**
-   * ⌘K anywhere, from a field too (U-049), unless a dialog has the keyboard. ⌘Z or Ctrl+Z, while an Undo is offered
-   * and focus is not where text is typed (there the key undoes typing), undoes the delete (U-080).
+   * ⌘K anywhere, from a field too (U-049), unless a dialog has the keyboard. ⌘Z or Ctrl+Z, while a delete can be
+   * undone and focus is not where text is typed (there the key undoes typing), undoes it (U-080), the bar gone or not.
    */
   protected paletteKey(event: KeyboardEvent): void {
     if (document.querySelector("dialog:modal")) return;
     if (matches(event, SHORTCUTS.palette)) {
       event.preventDefault();
       this.paletteOpen.set(true);
-    } else if (matches(event, SHORTCUTS.undo) && this.undo.current() && !typingIn(event.target)) {
+    } else if (matches(event, SHORTCUTS.undo) && this.undo.last() && !typingIn(event.target)) {
       event.preventDefault();
       void this.runUndo();
     }

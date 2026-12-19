@@ -812,6 +812,7 @@ test("@claim:C-114 a run's rows say passed or failed with a glyph, and where eac
     { name: "Fine", url: `${ECHO}/status/200`, post: `pm.test("is 200", () => pm.response.to.have.status(200));` },
     { name: "Unavailable", url: `${ECHO}/status/503` },
     { name: "Gone", url: "http://127.0.0.1:9/a" },
+    { name: "Later", url: `${ECHO}/status/200`, post: `pm.test.skip("later", () => {});` },
   ]);
   const view = await openRun(page);
   await view.getByRole("button", { name: "Run", exact: true }).click();
@@ -826,11 +827,15 @@ test("@claim:C-114 a run's rows say passed or failed with a glyph, and where eac
   await expect(statusCell(rows.nth(1))).not.toContainText(/passed|failed/i);
   await expect(statusCell(rows.nth(1)).locator(".run-mark")).toHaveCount(0);
   await expect(statusCell(rows.nth(2))).toContainText("Failed. No response");
+  // A test of pm.test.skip did not run: its row is not called passed.
+  await expect(statusCell(rows.nth(3))).toContainText("200");
+  await expect(statusCell(rows.nth(3))).not.toContainText(/passed|failed/i);
+  await expect(rows.nth(3).locator("td").nth(4)).toContainText("0 of 1 passed");
   const summary = view.locator(".run-summary");
   await expect(summary).toContainText("1 passed");
   await expect(summary).toContainText("1 failed");
-  await expect(summary).toContainText("1 without tests");
-  await expect(summary).toContainText("1 of 1 tests passed");
+  await expect(summary).toContainText("2 without tests");
+  await expect(summary).toContainText("1 of 2 tests passed, 1 skipped");
   await expect(view.locator(".run-summary .run-glyph")).toHaveCount(2);
 });
 

@@ -8,7 +8,7 @@ the app's own worker in a browser, on every commit, and must show what the
 row says. This file is written from those rows, and CI fails when it and
 they differ. <!-- claim:C-040 -->
 
-128 rows: 92 supported, 17 partial, 19 not supported.
+128 rows: 93 supported, 16 partial, 19 not supported.
 
 - **Supported:** as in Postman.
 - **Partial:** it is there, and the note says what differs.
@@ -137,7 +137,7 @@ How scripts run, what they can reach and which may run is in
 |---|---|---|
 | `pm.test` | Supported |  |
 | `pm.test (async)` | Supported |  |
-| `pm.test.skip` | Partial | The test is not run and is listed as passed, with "(skipped)" after its name. |
+| `pm.test.skip` | Supported |  |
 
 <a id="pm-expect"></a>
 

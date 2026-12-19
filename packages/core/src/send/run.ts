@@ -11,7 +11,12 @@ import {
 } from "./exchange";
 
 const tests = (rows: TestResult[]): RunOutcome["tests"] =>
-  rows.map((row) => ({ name: row.label, passed: row.passed, ...(row.error !== undefined && { error: row.error }) }));
+  rows.map((row) => ({
+    name: row.label,
+    passed: row.passed,
+    ...(row.error !== undefined && { error: row.error }),
+    ...(row.skipped && { skipped: true as const }),
+  }));
 
 /**
  * One request of a collection run (P5.2), sent by `send` (an `exchange`),

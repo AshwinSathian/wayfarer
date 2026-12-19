@@ -9,6 +9,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **A test skipped with `pm.test.skip` is counted skipped, not passed.** It was listed as a passed test with
+  "(skipped)" after its name, so a request whose only test was skipped was marked passed in a run, and the counts,
+  the JUnit report and the Tests tab all said more tests passed than ran. It now keeps its own name, is marked
+  "skipped" in the Tests tab, is left out of the passed counts ("1 of 2 tests passed, 1 skipped") and is a
+  `<skipped>` case in JUnit, as Newman counts it.
+
 - **The changelog page shows no internal IDs, and no entry twice.** Its entries ended in the IDs the project tracks
   its work by (a finding's, a claim's, a plan step's), which mean nothing to a reader; the page now leaves them out
   and keeps a pull request's number. Sentences that named one say what it was instead. The 3.0.1 release listed

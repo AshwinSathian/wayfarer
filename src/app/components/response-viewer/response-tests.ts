@@ -24,7 +24,11 @@ export class ResponseTests {
   /** The scripts did not run (not reviewed): the tab says so, with the way to review them. */
   protected readonly held = empty.testsHeld;
   protected readonly none = empty.tests;
-  protected readonly testPassCount = computed(() => this.exchange().testResults.filter((r) => r.passed).length);
+  protected readonly testPassCount = computed(
+    () => this.exchange().testResults.filter((r) => r.passed && !r.skipped).length,
+  );
+  /** `pm.test.skip`: not run, so neither passed nor failed. */
+  protected readonly testSkipCount = computed(() => this.exchange().testResults.filter((r) => r.skipped).length);
   protected readonly testFailCount = computed(() => this.exchange().testResults.filter((r) => !r.passed).length);
   /** How long the scripts and the request took, each by itself; shown when a script ran. */
   protected readonly scriptTimings = computed(() => {

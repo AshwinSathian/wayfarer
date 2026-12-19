@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runReportHtml } from "./report";
+import { junitXml, runReportHtml, runReportJson } from "./report";
 import type { RunReport } from "./runner";
 
 const report: RunReport = {
@@ -43,5 +43,36 @@ describe("runReportHtml (D4.9)", () => {
     expect(page).not.toMatch(/<script|<img|onerror="/i);
     expect(page).toContain("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
     expect(page).toContain(`content="default-src 'none'; style-src 'unsafe-inline'"`);
+  });
+});
+
+describe("a pm.test.skip test in the reports", () => {
+  const skipped: RunReport = {
+    iterations: 1,
+    ended: "completed",
+    results: [
+      {
+        id: "1",
+        name: "Later",
+        iteration: 0,
+        status: 200,
+        tests: [
+          { name: "now", passed: true },
+          { name: "later", passed: true, skipped: true },
+        ],
+      },
+    ],
+  };
+  const info = { name: "Shop", startedAt: "2026-11-03T10:00:00.000Z" };
+
+  it("is a skipped case in JUnit, not a passed one", () => {
+    const xml = junitXml(skipped, info);
+    expect(xml).toContain('<testcase name="later" classname="Later">\n      <skipped message="pm.test.skip"/>');
+    expect(xml).toContain('tests="2" failures="0" errors="0" skipped="1"');
+  });
+
+  it("is not counted as passed in the HTML and JSON reports", () => {
+    expect(runReportHtml(skipped, info)).toContain("1 of 2 passed");
+    expect(runReportJson(skipped, info)["totals"]).toMatchObject({ tests: 2, failedTests: 0, skippedTests: 1 });
   });
 });

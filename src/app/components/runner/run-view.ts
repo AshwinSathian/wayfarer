@@ -175,6 +175,7 @@ export class RunView {
       .flatMap((result) => result.tests),
   );
   protected readonly failedTests = computed(() => this.tests().filter((test) => !test.passed).length);
+  protected readonly skippedTests = computed(() => this.tests().filter((test) => test.skipped).length);
   /** How the run ended, in a sentence. */
   protected readonly ending = computed(() => {
     const report = this.run().report();
@@ -286,7 +287,7 @@ export class RunView {
   /** What a result's row says of its tests: how many passed, or that it had none. */
   protected testsOf(result: RunResult): string {
     if (!result.tests.length) return "—";
-    return `${result.tests.filter((test) => test.passed).length} of ${result.tests.length} passed`;
+    return `${result.tests.filter((test) => test.passed && !test.skipped).length} of ${result.tests.length} passed`;
   }
 
   /** What went wrong with a result: why there is no response, and each failed test with its message. */

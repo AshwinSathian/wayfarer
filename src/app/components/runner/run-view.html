@@ -146,7 +146,9 @@
   } @if (skipped()) {
   <span class="run-count"><b>{{ skipped() }}</b> {{ words.skipped }}</span>
   } @if (tests().length) {
-  <span class="run-count">{{ words.tests(tests().length - failedTests(), tests().length) }}</span>
+  <span class="run-count"
+    >{{ words.tests(tests().length - failedTests() - skippedTests(), tests().length, skippedTests()) }}</span
+  >
   } @if (state.running()) {
   <progress
     class="run-progress"

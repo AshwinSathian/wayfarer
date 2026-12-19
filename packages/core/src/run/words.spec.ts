@@ -38,6 +38,21 @@ describe("what a run says (D4.9)", () => {
     expect(runMark({ ...result(), skipped: true })).toBe("skipped");
   });
 
+  it("does not count a pm.test.skip test as passed", () => {
+    const skippedTest = { name: "later", passed: true, skipped: true as const };
+    const onlySkipped = { ...result(), tests: [skippedTest] };
+    expect(runMark(onlySkipped)).toBe("untested");
+    expect(runMark({ ...result(undefined, [true]), tests: [{ name: "now", passed: true }, skippedTest] })).toBe(
+      "passed",
+    );
+    expect(
+      runCounts({
+        iterations: 1,
+        results: [{ ...result(undefined, [true]), tests: [{ name: "now", passed: true }, skippedTest] }],
+      }),
+    ).toBe("1 result in 1 iteration; 0 failed; 1 of 2 tests passed; 1 skipped.");
+  });
+
   it("says an error that two or more results share once, the most frequent first", () => {
     expect(sharedErrors([result("a"), result("b"), result("b"), result("a"), result("b"), result("c")])).toEqual([
       { error: "b", count: 3 },

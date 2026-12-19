@@ -155,6 +155,8 @@ export interface ScriptTestResult {
   label: string;
   passed: boolean;
   error?: string;
+  /** \`pm.test.skip\`: not run, and counted neither passed nor failed (Newman's "skipped"). \`passed\` stays true. */
+  skipped?: true;
   source: "script";
 }
 
@@ -459,11 +461,18 @@ async function evaluate(
     const stack: ScopeStack = Object.fromEntries(VARIABLE_ORDER.map((name) => [name, rows(name)]));
     return vm.newString(new VariableResolver(stack).resolve(text(template)));
   });
-  bind("test", (label, passed, error) => {
+  bind("test", (label, passed, error, skipped) => {
     const ok = flag(passed);
+    const skip = skipped !== undefined && flag(skipped);
     const [name, message] = [text(label), ok ? "" : text(error)];
     charge(name, message);
-    state.tests.push({ label: name, passed: ok, ...(!ok && { error: message }), source: "script" });
+    state.tests.push({
+      label: name,
+      passed: ok,
+      ...(!ok && { error: message }),
+      ...(skip && { skipped: true as const }),
+      source: "script",
+    });
     return undefined;
   });
   const logLine = (written: string): void => {

@@ -104,6 +104,31 @@ test("F76: a number and an object a script sets are a number and an object to th
   expect(await violations()).toEqual([]);
 });
 
+test("a pm.test.skip test is listed as skipped in the Tests tab, and counted neither passed nor failed", async ({
+  page,
+}) => {
+  await captureTarget(page);
+  await seedAndOpen(
+    page,
+    {},
+    {
+      method: "GET",
+      url: `${TARGET}/skip`,
+      postRequestScript: "pm.test('now', () => {}); pm.test.skip('later', () => { throw new Error('ran'); });",
+    },
+  );
+  await send(page);
+  await openTests(page);
+  await expect(page.locator(".test-result-pass", { hasText: "now" })).toBeVisible();
+  const later = page.locator(".test-result", { hasText: "later" });
+  await expect(later).toContainText("skipped");
+  await expect(later).not.toContainText("(skipped)");
+  await expect(page.locator(".test-result-pass", { hasText: "later" })).toHaveCount(0);
+  await expect(page.locator(".test-result-fail")).toHaveCount(0);
+  await expect(page.getByText("1 passed", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 skipped", { exact: true })).toBeVisible();
+});
+
 test("a script that fails says so in the Tests tab (F65), and the next one runs", async ({ page }) => {
   const violations = await watchViolations(page);
   await captureTarget(page);

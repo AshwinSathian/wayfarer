@@ -108,8 +108,9 @@ supported.
 ### `pm.test(label, fn)`, `pm.expect`
 
 `pm.test` runs `fn` at once and records a passed or a failed test. A
-function that returns a promise is waited for. `pm.test.skip(label)` lists
-the test as passed with "(skipped)" after its name. Results appear in the
+function that returns a promise is waited for. `pm.test.skip(label)` runs
+nothing and lists the test as skipped, counted neither passed nor failed,
+as Newman counts it. Results appear in the
 **Tests** tab beside the assertion builder's rows.
 
 `pm.expect` is Chai's `expect` (Chai 6), with Postman's additions for a

@@ -550,17 +550,18 @@
   role="status"
   (pointerenter)="undo.hold(true)"
   (pointerleave)="undo.hold(false)"
-  (focusin)="undo.hold(true)"
+  (focusin)="undoBarFocused($event)"
   (focusout)="undo.hold(false)"
 >
   @if (undo.current(); as current) {
   <span class="type-callout">{{ current.message }}</span>
   <button
+    #undoButton
     uiButton
     class="btn-sm"
     type="button"
     [attr.aria-keyshortcuts]="ariaKeys(shortcuts.undo)"
-    (click)="undo.undo()"
+    (click)="runUndo()"
     >Undo</button
   >
   <button uiButton="icon" class="btn-plain" type="button" aria-label="Dismiss" (click)="undo.dismiss()"

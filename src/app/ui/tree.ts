@@ -208,7 +208,12 @@ export class Tree<T> {
     this.host.nativeElement.querySelector<HTMLElement>(`[data-key="${CSS.escape(key)}"]`)?.focus();
   }
 
-  /** Opens the node's parents, selects it and moves focus to it, once it is drawn (the palette finding a folder). */
+  /**
+   * Opens the node's parents, selects it and moves focus to it, once it is drawn (the palette finding a folder, an
+   * Undo). A drawn row takes focus now: with nothing to change no render comes to run a hook. A row not drawn yet is
+   * waited for a few renders: Aria draws a new group's rows a render after the nodes hold them (an Undo of a
+   * collection's only folder).
+   */
   reveal(key: string): void {
     const rows = this.rows();
     const row = rows.get(key);
@@ -217,7 +222,12 @@ export class Tree<T> {
     for (let parent = row.parent; parent; parent = rows.get(parent.key)?.parent ?? null) open.set(parent.key, true);
     this.toggled.set(open);
     this.select(row.node);
-    afterNextRender(() => this.focusNode(key), { injector: this.injector });
+    const focusWhenDrawn = (renders: number) => {
+      const drawn = this.host.nativeElement.querySelector<HTMLElement>(`[data-key="${CSS.escape(key)}"]`);
+      if (drawn) drawn.focus();
+      else if (renders) afterNextRender(() => focusWhenDrawn(renders - 1), { injector: this.injector });
+    };
+    focusWhenDrawn(3);
   }
 
   /** Selects a node, or none, as code asks (the open tab's request, U-144). Focus stays where it is. */

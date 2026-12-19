@@ -7,6 +7,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Fixed
+
+- **After Undo, keyboard focus is on what came back.** Undo took its own button away with the line, and focus fell
+  to the page: a keyboard user had to start again from the top. A deleted request, folder or collection comes back
+  focused and selected in the tree, and an environment on its row; after an import's Undo focus goes back to where
+  it was. The palette's way to a request or folder that was already selected moved no focus either; it does now.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

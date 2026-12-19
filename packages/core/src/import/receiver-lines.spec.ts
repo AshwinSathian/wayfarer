@@ -10,6 +10,7 @@ function collection(parts: {
   folderVariables?: { key: string; value: string; enabled: boolean }[];
   auths?: object[];
   scripts?: string[];
+  insecure?: boolean[];
 }): CollectionExport {
   return {
     collection: { ...holder, variables: parts.variables ?? [] },
@@ -19,11 +20,36 @@ function collection(parts: {
       url: "https://api.example.com",
       auth,
       scripts: { pre: parts.scripts?.[at] ?? "", post: "" },
+      settings: parts.insecure?.[at] ? { tlsInsecure: true } : {},
     })),
   } as unknown as CollectionExport;
 }
 
 describe("receiverLines", () => {
+  // Loupe: a shared link or file could turn off the certificate check for its requests and the report said nothing.
+  it("names each request that does not check the server's certificate, last, after the scripts", () => {
+    const shared = collection({
+      auths: [{ type: "none" }, { type: "none" }, { type: "none" }],
+      insecure: [true, false, true],
+    });
+    shared.requests[0].name = "Health";
+    shared.requests[2].name = "";
+    shared.requests[2].url = "https://self-signed.example.com/x";
+    shared.requests[0].scripts.pre = "pm.test('x', () => {});";
+    const lines = receiverLines(shared, []);
+    expect(lines.map((line) => line.kind)).toEqual(["scripts", "tls-insecure"]);
+    const line = lines[1];
+    expect(line.names).toEqual(["Health", "https://self-signed.example.com/x"]);
+    expect(receiverLineText(line)).toBe(
+      "2 requests do not check the server's certificate: Health, https://self-signed.example.com/x. Through the Local Bridge they accept any certificate; untick \"Do not verify the server's certificate\" in a request's Network tab to check it.",
+    );
+    const one = collection({ insecure: [true] });
+    one.requests[0].name = "Only";
+    expect(receiverLineText(receiverLines(one, [])[0])).toMatch(
+      /^1 request does not check the server's certificate: Only\./,
+    );
+  });
+
   it("says nothing of a collection that needs nothing", () => {
     expect(receiverLines(collection({ variables: [row("host", "api.example.com")] }), [])).toEqual([]);
   });

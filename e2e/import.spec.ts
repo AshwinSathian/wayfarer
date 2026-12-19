@@ -164,6 +164,39 @@ test("the report says what a collection needs of its receiver: the secrets it na
   await report.getByRole("button", { name: "Cancel", exact: true }).click();
 });
 
+// Loupe: a file or a link could turn off the certificate check for its requests, and the report said nothing of it.
+test("the report names the requests that do not check the server's certificate", async ({ page }) => {
+  await page.goto("/app/");
+  await expect(page.locator("input.address-url")).toBeVisible();
+  const before = await stored(page);
+  const insecure = { settings: { tlsInsecure: true } };
+  await pick(
+    page,
+    file(
+      "insecure.json",
+      collection([
+        request("r-1", "Health", insecure),
+        request("r-2", "Plain"),
+        request("r-3", "Self-signed", insecure),
+      ]),
+    ),
+  );
+  const report = dialog(page);
+  await expect(report.getByText("2 requests do not check the server's certificate:", { exact: true })).toBeVisible();
+  await expect(report.getByRole("list", { name: "Requests", exact: true }).getByRole("listitem")).toHaveText([
+    "Health",
+    "Self-signed",
+  ]);
+  await expect(
+    report.getByText(
+      `Through the Local Bridge they accept any certificate; untick "Do not verify the server's certificate" in a request's Network tab to check it.`,
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await report.getByRole("button", { name: "Cancel", exact: true }).click();
+  expect(await stored(page)).toBe(before);
+});
+
 test("one road: a collection file picked with the Environments panel's Import is imported as the collection it is", async ({
   page,
 }) => {

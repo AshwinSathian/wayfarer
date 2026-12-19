@@ -44,6 +44,12 @@ Every file reaches the app by one road, whichever Import button you press
   too. `pm.sendRequest` with a form or a file as its body is not looked
   for, since the text does not say which body a call is given.
 
+- **A request that does not check the server's certificate.** A Wayfarer
+  collection, a file or a link, may carry "Do not verify the server's
+  certificate" for a request (its Network tab). The report names each such
+  request before anything is stored: through the Local Bridge it accepts
+  any certificate until you untick it.
+
 More kinds of warning arrive with the formats that need them (an auth type
 or a body mode the app does not have, a field that is dropped).
 

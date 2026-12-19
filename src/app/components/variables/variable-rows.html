@@ -103,7 +103,7 @@
                   uiInput
                   type="password"
                   autocomplete="new-password"
-                  aria-describedby="env-vault-rule env-error"
+                  [attr.aria-describedby]="vaultError() === vaultSetup.length ? 'env-vault-rule' : 'env-vault-rule env-error'"
                   [attr.aria-invalid]="vaultError() ? 'true' : null"
                   [ngModel]="vaultPassphrase()"
                   (ngModelChange)="vaultPassphrase.set($event)"

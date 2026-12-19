@@ -53,5 +53,12 @@ test("a wrong passphrase is an alert, and the field is marked invalid and descri
   await expect(alert).toHaveText("A passphrase needs at least 8 characters.");
   const field = create.getByLabel("Passphrase", { exact: true });
   await expect(field).toHaveAttribute("aria-invalid", "true");
+  // The error is the rule's own words: the field is described by the rule once, not by the rule and the error.
+  await expect(field).toHaveAttribute("aria-describedby", "vault-passphrase-rule");
+  // Another problem is said after the rule.
+  await field.fill("long enough");
+  await create.getByLabel("Confirm passphrase", { exact: true }).fill("not the same");
+  await create.getByRole("button", { name: "Set up vault", exact: true }).click();
+  await expect(alert).toHaveText("The passphrases do not match.");
   await expect(field).toHaveAttribute("aria-describedby", "vault-passphrase-rule vault-error");
 });

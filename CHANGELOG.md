@@ -9,6 +9,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **A screen reader reads the passphrase rule once.** Setting up the vault with a passphrase under 8 characters made
+  the field's description the rule and then the error, which are the same words, so "A passphrase needs at least 8
+  characters" was read twice, in the dialog and in an environment's row alike. The error is now left out of the
+  description when it is the rule; another problem (passphrases that do not match) is still read after it.
+
 - **The import report names the requests that do not check the server's certificate.** A Wayfarer collection, as a
   file or a shared link, can turn off the certificate check for a request ("Do not verify the server's certificate"),
   and the report said nothing of it: the receiver learnt it only from the pill after a send through the Local Bridge.

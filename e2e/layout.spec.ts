@@ -131,6 +131,18 @@ test.describe("Resizable composer/response layout (desktop)", () => {
     });
   }
 
+  // Loupe (3.6.2): on a phone a row's value wrapped under its checkbox, not under its name, and the pair read as two rows.
+  for (const width of [360, 390]) {
+    test(`at ${width} px a parameter's value wraps under its name, not under its checkbox`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/app/");
+      const name = await page.getByRole("textbox", { name: "Parameter name, 1 of 1" }).boundingBox();
+      const value = await page.getByRole("textbox", { name: "Value of this parameter" }).boundingBox();
+      expect(value!.y).toBeGreaterThan(name!.y + name!.height);
+      expect(Math.abs(value!.x - name!.x)).toBeLessThanOrEqual(1);
+    });
+  }
+
   // D3.3e: in a 390 px window the export's three choices ran past the dialog's edge, and
   // "Plain text" was cut off; fitted to the dialog by clipping, "With the vault" lost its edge.
   for (const width of [360, 390]) {

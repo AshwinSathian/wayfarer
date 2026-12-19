@@ -13,6 +13,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   delete could not be put back. Now ⌘Z or Ctrl+Z (outside a text field) and the command palette's "Undo: …" put back
   the last delete until the next one.
 
+- **Text in the light theme is drawn as the system draws it.** On a Mac, antialiasing was forced in both themes,
+  which drew the light theme's dark 13 px text thinner than the system does. It now applies to the dark theme only.
+
+- **After Try an example, keyboard focus is on Send.** The button went away with the empty state that held it, and
+  focus fell to the page: the next Tab went to the status bar, past the request, the strip and the response.
+
 - **On a phone a parameter's value lines up under its name.** Where a row of Params, Headers or a form body is too
   narrow for name and value side by side, the value wrapped to the start of the row, under the checkbox, and the pair
   read as two rows. The checkbox now stands beside both, and the value starts where the name does.

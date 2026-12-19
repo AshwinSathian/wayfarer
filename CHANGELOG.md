@@ -9,6 +9,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **The first screen's strongest button is Try an example.** On a new profile the only filled button was the sidebar's
+  New collection, which makes an empty folder, while Try an example, the quickest way to see a response, was outlined.
+  The route drawing was also on screen three times (the strip, the sidebar and the response). The sidebar's empty
+  state now draws no route and its New collection is outlined; Try an example is filled.
+
 - **A test skipped with `pm.test.skip` is counted skipped, not passed.** It was listed as a passed test with
   "(skipped)" after its name, so a request whose only test was skipped was marked passed in a run, and the counts,
   the JUnit report and the Tests tab all said more tests passed than ran. It now keeps its own name, is marked

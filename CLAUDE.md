@@ -709,7 +709,9 @@ code errors.
   rest is ink), the headline in `type-empty-title` and one sentence, both from `empty` in `packages/core/src/strings.ts`.
   It is still: no animation at all, so there is nothing for reduced motion to stop. A new empty place uses it and
   gets a state in `?catalogue&empty`; do not draw a headline and a sentence by hand. A place with a second control
-  (Import beside New) has it projected too, but the filled button is the one action.
+  (Import beside New) has it projected too, but the filled button is the one action. The collections sidebar's
+  empty state is the exception: it stands beside the first step, so it has `[glyph]="false"` and an outlined New
+  collection, and the first screen's one filled button is the response's Try an example (loupe, 3.6.2).
 - The first-run walk (`FirstRunWalk`, `first-run-walk.ts` in the composer) starts only from "Try an example" on a
   profile without `wayfarer:first-walk`, and is the strip's three stops one sentence each, inline under the strip:
   never a dialog, never moved focus; its words are a polite region always in the page, and Escape ends it only when

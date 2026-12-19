@@ -183,7 +183,8 @@
 <!-- The first step, once (V2): in the response where it will be, and on a phone also in the request, which is the pane it opens on. -->
 <ng-template #firstRun>
   <app-empty-state class="px-4 pb-2" [headline]="empty.response.headline" [body]="empty.response.body">
-    <button uiButton="outlined" class="btn-secondary btn-sm" type="button" (click)="tryExample()"
+    <!-- The first screen's one filled button: sending is the product's first job. -->
+    <button uiButton="filled" class="btn-sm" type="button" (click)="tryExample()"
       >{{ empty.response.actions[0] }}</button
     >
     <button uiButton="outlined" class="btn-secondary btn-sm" type="button" (click)="importPipeline.openPaste()"

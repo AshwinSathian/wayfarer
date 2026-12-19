@@ -1675,7 +1675,8 @@ code errors.
   covers no part of the composer, the response or the splitter, and stays
   while the pointer or focus is on it (audit 21). It is not shortened to 5 s:
   the strip hides nothing, and 10 s is the time to read the line and reach
-  the button. Where the sidebar is a drawer, a delete made in it leaves the
+  the button. The bar goes then, the Undo does not: ⌘Z or Ctrl+Z outside a field and the palette's
+  "Undo: …" put back the last delete until the next one or a reload (loupe, live review). Where the sidebar is a drawer, a delete made in it leaves the
   drawer over the strip's start, so its words are at its end. `putBack` restores it as it was. A new delete of
   stored things takes the same road; a confirm is for what cannot be put
   back (Clear history, Reset all data, a vault secret).

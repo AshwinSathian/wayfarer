@@ -10,6 +10,8 @@ import { UiInput } from "./input";
     <input id="field" uiInput class="font-mono w-full" [disabled]="off()" [(ngModel)]="value" />
     <textarea id="lines" uiInput class="font-mono" rows="3"></textarea>
     <input id="plain" />
+    <input id="words" uiInput class="font-sans" />
+    <input id="method" uiInput class="font-mono" autocapitalize="characters" />
   `,
 })
 class TestHost {
@@ -63,6 +65,22 @@ describe("UiInput", () => {
     fixture.componentInstance.off.set(true);
     await fixture.whenStable();
     expect(field.disabled).toBe(true);
+    fixture.destroy();
+  });
+
+  // A monospace value is text a server reads: a browser that offers its own history of addresses over it, capitalises its
+  // first letter on a phone or underlines {{baseUrl}} as a misspelling is changing or hiding what will be sent.
+  it("tells the browser a monospace field holds text a server reads, and leaves words and a field's own choice alone", async () => {
+    const { fixture, el } = await setup();
+    for (const id of ["field", "lines"]) {
+      expect(el(id).getAttribute("autocomplete")).toBe("off");
+      expect(el(id).getAttribute("autocapitalize")).toBe("off");
+      expect(el(id).getAttribute("autocorrect")).toBe("off");
+      expect(el(id).getAttribute("spellcheck")).toBe("false");
+    }
+    expect(el("method").getAttribute("autocapitalize")).toBe("characters");
+    for (const name of ["autocomplete", "autocapitalize", "autocorrect", "spellcheck"])
+      expect(el("words").hasAttribute(name)).toBe(false);
     fixture.destroy();
   });
 });

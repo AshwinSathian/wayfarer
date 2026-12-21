@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
+  browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
+  `{{baseUrl}}` as a misspelling. Every such field now turns those off.
+
 - **A ticked checkbox shows when it has keyboard focus.** A ticked box is filled with ink, and the focus edge was
   ink drawn inside it, so Tab onto a ticked box (a parameter's, a setting's) changed nothing on screen. Focus is now
   an ink edge round the box.

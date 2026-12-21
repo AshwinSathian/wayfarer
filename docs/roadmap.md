@@ -11,7 +11,7 @@ is made from this file.
 - Before you send, the composer shows the address as it will go out, where each variable's value comes from, and which ones have no value yet. <!-- claims C-025 C-045 C-049 -->
 - A reply that takes under a second appears at once, with no spinner first, and the status line gives the time it really took.
 - From an empty app to a first response in two steps: paste or type an address, then Send.
-- A new look in light and dark: one ink colour for everything you act on, colour kept for methods and status codes, and type in which 0 and O, or l and 1, never look alike. <!-- claims C-037 -->
+- A new look in light and dark: one ink colour for everything you act on, colour kept for methods and status codes, and a monospaced face for addresses, values and bodies in which 0 and O, or l and 1, never look alike. <!-- claims C-037 -->
 - The app's words rewritten to say plainly what happened and what you can do next.
 - The core flow works from the keyboard alone, the main views and dialogs have no accessibility violation an automated scan finds, and every view holds at 320 px wide. <!-- claims C-038 C-067 -->
 - Environments open in a tab, as a request does, and save each row as you leave it. A deleted request, folder or environment can be put back for 10 seconds.

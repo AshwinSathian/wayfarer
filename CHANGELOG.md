@@ -12,6 +12,7 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 - **Moving the pointer across the toolbar no longer flashes every tooltip.** A tooltip showed the moment the
   pointer touched its button, so crossing a row of icon buttons on the way somewhere lit each one in turn. The first
   tooltip now waits 0.4 seconds; once one has shown, its neighbours show at once. Keyboard focus never waits.
+
 - **A ticked checkbox shows when it has keyboard focus.** A ticked box is filled with ink, and the focus edge was
   ink drawn inside it, so Tab onto a ticked box (a parameter's, a setting's) changed nothing on screen. Focus is now
   an ink edge round the box.

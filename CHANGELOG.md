@@ -15,6 +15,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Moving the pointer across the toolbar no longer flashes every tooltip.** A tooltip showed the moment the
+  pointer touched its button, so crossing a row of icon buttons on the way somewhere lit each one in turn. The first
+  tooltip now waits 0.4 seconds; once one has shown, its neighbours show at once. Keyboard focus never waits.
+
 - **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
   browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
   `{{baseUrl}}` as a misspelling. Every such field now turns those off.

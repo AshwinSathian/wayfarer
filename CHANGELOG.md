@@ -13,6 +13,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   the address, about 90 px before the request's own sections. They are now one row: where it leaves from, the path,
   and the method and host at its end, so the request's sections and the response start about 50 px higher.
 
+- **Params, Headers and form fields are a table.** Each row was two boxed fields with gaps, 52 px tall, so a
+  900 px window showed about five rows of a request. The rows are now one table with a header that names its
+  columns, 29 px a row, and adding a row is the table's last row. On a phone, the value sits under its name.
+
 ### Fixed
 
 - **On a touch screen a tapped button or row no longer stays highlighted.** A touch screen keeps the last tapped

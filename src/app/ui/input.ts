@@ -13,11 +13,31 @@ import { Directive, HostAttributeToken, inject } from "@angular/core";
  * Focus, the keys, `disabled` and the value are the element's own. A text
  * area grows with its text (`field-sizing`), so its `rows` are its least
  * height: `--ui-rows` hands them to `input.css`.
+ *
+ * A monospace field holds wire text (an address, a header, a variable), so
+ * it tells the browser not to complete, capitalise, correct or spell-check
+ * it, unless the template chose otherwise (the method's `characters`).
  */
 @Directive({
   selector: "input[uiInput], textarea[uiInput]",
-  host: { class: "ui-input", "[style.--ui-rows]": "rows" },
+  host: {
+    class: "ui-input",
+    "[style.--ui-rows]": "rows",
+    "[attr.autocomplete]": "wire ? (autocomplete ?? 'off') : autocomplete",
+    "[attr.autocapitalize]": "wire ? (autocapitalize ?? 'off') : autocapitalize",
+    "[attr.autocorrect]": "wire ? (autocorrect ?? 'off') : autocorrect",
+    "[attr.spellcheck]": "wire ? (spellcheck ?? 'false') : spellcheck",
+  },
 })
 export class UiInput {
-  protected readonly rows = inject(new HostAttributeToken("rows"), { optional: true });
+  protected readonly rows = attribute("rows");
+  protected readonly autocomplete = attribute("autocomplete");
+  protected readonly autocapitalize = attribute("autocapitalize");
+  protected readonly autocorrect = attribute("autocorrect");
+  protected readonly spellcheck = attribute("spellcheck");
+  protected readonly wire = /\b(font-mono|type-mono-[\w-]+)\b/.test(attribute("class") ?? "");
+}
+
+function attribute(name: string): string | null {
+  return inject(new HostAttributeToken(name), { optional: true });
 }

@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
+  browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
+  `{{baseUrl}}` as a misspelling. Every such field now turns those off.
+
 - **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
   alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.
 

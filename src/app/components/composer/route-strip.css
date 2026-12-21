@@ -115,11 +115,20 @@
   gap: 1.5rem;
 }
 
-/* The path takes the room of the request's column, its host at the column's end under the address row's own end:
-   it was a block of 24 rem that ended wherever it ended. */
+/* The path takes the room left between where the request leaves from and its host, so that it ends under the address
+   row's own end. */
 .route-wide {
+  display: flex;
   flex: 1 1 24rem;
+  align-items: center;
+  gap: 0.75rem;
   min-width: 0;
+  min-height: var(--route-node);
+}
+
+.route-wide-track {
+  flex: 1 1 4rem;
+  min-width: 3rem;
 }
 
 .route-facts-side {
@@ -153,23 +162,6 @@
   top: 50%;
 }
 
-.route-labels {
-  display: grid;
-  /* The host's column is as wide as the host when it can be, so that it breaks inside a word only when it must. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
-  column-gap: 0.75rem;
-  /* Two lines of the words (the method over the host): a longer route does not make the strip taller than a short
-     one. A route with a secret's block has a third, so it keeps room for it: the preview under the strip
-     (U-174) was 14 px short of its room with three lines reserved for every route. */
-  min-height: calc(2 * var(--type-callout-line));
-  margin-top: 0.25rem;
-}
-
-.route-labels.has-block {
-  min-height: calc(3 * var(--type-callout-line));
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr);
-}
-
 .route-label {
   margin: 0;
   min-width: 0;
@@ -180,25 +172,27 @@
 }
 
 .route-label-route {
+  flex: none;
   color: var(--route-text);
+  white-space: nowrap;
 }
 
 .route-label-block {
-  text-align: center;
+  flex: 0 1 auto;
   color: var(--label-secondary);
   /* The tail is what gives way: the names are in the strip's one string. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .route-label-host {
+  flex: 0 1 auto;
   text-align: end;
 }
 
 .route-method {
-  display: block;
+  margin-inline-end: 0.375rem;
   font-family: var(--font-mono);
   font-variant-ligatures: none;
   font-size: var(--type-mono-body-size);
@@ -362,8 +356,8 @@
   }
 }
 
-/* A block of its own, so that its line box does not depend on the face of the words in it: "No address yet" (sans) and a
-   host (mono) were half a pixel apart in Firefox and WebKit. */
-.route-label-host .route-host {
-  display: block;
+/* Inline beside its method, in one line box whichever face it is in: "No address yet" (sans) and a host (mono) were
+   half a pixel apart in Firefox and WebKit as blocks of their own. */
+.route-label-host {
+  line-height: var(--type-callout-line);
 }

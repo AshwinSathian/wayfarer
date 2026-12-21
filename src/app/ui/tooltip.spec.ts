@@ -1,8 +1,8 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
-import { afterEach, describe, expect, it } from "vitest";
-import { UiTooltip, placeTooltip } from "./tooltip";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { UiTooltip, placeTooltip, tooltipTiming } from "./tooltip";
 
 @Component({
   imports: [UiTooltip],
@@ -47,8 +47,47 @@ describe("UiTooltip", () => {
     return { fixture, el };
   }
 
+  // Hover's wait is its own test below; in the others a tooltip has always just shown, so each shows at once.
+  beforeEach(() => {
+    tooltipTiming.warmMs = Infinity;
+  });
+
   afterEach(() => {
     document.querySelectorAll(".ui-tooltip").forEach((tip) => tip.remove());
+    tooltipTiming.showMs = 400;
+    tooltipTiming.warmMs = 600;
+  });
+
+  // A pointer crossing the toolbar's or the address row's icon buttons flashed every tooltip on its way (loupe,
+  // 2026-12-21): the first waits, and once one has shown its neighbours show at once.
+  it("waits on the first hover, shows a neighbour's at once, and waits again once none has shown for a while", async () => {
+    tooltipTiming.showMs = 120;
+    tooltipTiming.warmMs = 150;
+    const { fixture, el } = await setup();
+    const first = el("labelled");
+    const second = el("keys");
+    enter(first);
+    expect(isOpen(first)).toBe(false);
+    leave(first);
+    await wait(160);
+    expect(isOpen(first)).toBe(false);
+
+    enter(first);
+    await wait(160);
+    expect(isOpen(first)).toBe(true);
+    leave(first);
+    enter(second);
+    expect(isOpen(second)).toBe(true);
+    leave(second);
+
+    await wait(400);
+    enter(first);
+    expect(isOpen(first)).toBe(false);
+    first.blur();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+    second.focus();
+    expect(isOpen(second)).toBe(true);
+    fixture.destroy();
   });
 
   it("is a popover with the tooltip's role, and its text describes the host from the start", async () => {

@@ -1715,8 +1715,12 @@ test("checkbox: none of the browser's look; under the pointer, focused, checked 
   await expect(off).toBeFocused();
   expect(await css(off, "outline-style")).toBe("none");
   expect(await css(off, "border-top-left-radius")).toBe(radius);
+  // An ink edge round the box, ticked or not: an ink edge inside a ticked box drew nothing (loupe, 2026-12-21).
   // A transition, even reduced to nothing, ends at a frame: Linux WebKit had none to give at once.
-  await expect.poll(async () => css(off, "border-top-color")).toBe(await token("--label-secondary"));
+  await expect.poll(async () => css(off, "border-top-color")).toBe(await token("--ink"));
+  expect(await css(off, "box-shadow")).toContain(" 0px 0px 0px 2px");
+  await on.focus();
+  expect(await css(on, "box-shadow")).toContain(" 0px 0px 0px 2px");
 
   // Disabled: the box and its text dimmed, and no pointer.
   const disabled = box("Stop on the first failure");

@@ -1,7 +1,9 @@
-/* A table of name and value rows (loupe, 2026-12-21). The outer edge is a control's (3:1, U-109); the lines inside
-   are separators, as a table's are. Each row is as tall as a small control. */
+/* A table of name and value rows (loupe, 2026-12-21): a request's params, headers and form fields, and a set of
+   variables. The outer edge is a control's (3:1, U-109); the lines inside are separators, as a table's are. Each row
+   is as tall as a small control. The last column holds the row's buttons: one, or two in `rows-grid-two-ends`. */
 .rows-grid {
-  --rows-cols: minmax(0, 2fr) minmax(0, 3fr) var(--ctl-height-sm);
+  --rows-end: var(--ctl-height-sm);
+  --rows-cols: minmax(0, 2fr) minmax(0, 3fr) var(--rows-end);
   container: rows / inline-size;
   border: 1px solid var(--ctl-boundary);
   border-radius: var(--radius-sm);
@@ -10,7 +12,11 @@
 }
 
 .rows-grid-switches {
-  --rows-cols: var(--ctl-height-sm) minmax(0, 2fr) minmax(0, 3fr) var(--ctl-height-sm);
+  --rows-cols: var(--ctl-height-sm) minmax(0, 2fr) minmax(0, 3fr) var(--rows-end);
+}
+
+.rows-grid-two-ends {
+  --rows-end: calc(2 * var(--ctl-height-sm));
 }
 
 .rows-head,
@@ -32,8 +38,33 @@
 }
 
 .rows-row + .rows-row,
-.rows-head + .rows-row {
+.rows-head + .rows-row,
+.rows-row + .rows-under,
+.rows-under + .rows-row {
   border-top: 1px solid var(--separator);
+}
+
+/* The row a link opened (a variable's "Edit"), until it is left. */
+.rows-row-focused {
+  background: var(--fill-selected);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* What belongs to the row above, the table's width: a note, or the vault's form. */
+.rows-under {
+  padding: 6px 8px;
+}
+
+/* A value kept in the vault: the cell says so in place of a field. */
+.rows-secret {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-inline: 8px;
+  background: var(--status-warning-fill);
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .rows-head {
@@ -93,7 +124,8 @@
 }
 
 .rows-head + .rows-add,
-.rows-row + .rows-add {
+.rows-row + .rows-add,
+.rows-under + .rows-add {
   border-top: 1px solid var(--separator);
 }
 
@@ -110,12 +142,12 @@
   /* On the rows, not the grid: a container query does not reach the container itself. */
   .rows-head,
   .rows-row {
-    grid-template-columns: minmax(0, 1fr) var(--ctl-height-sm);
+    grid-template-columns: minmax(0, 1fr) var(--rows-end);
   }
 
   .rows-grid-switches .rows-head,
   .rows-grid-switches .rows-row {
-    grid-template-columns: var(--ctl-height-sm) minmax(0, 1fr) var(--ctl-height-sm);
+    grid-template-columns: var(--ctl-height-sm) minmax(0, 1fr) var(--rows-end);
   }
 
   .rows-row .rows-switch {
@@ -129,11 +161,13 @@
   }
 
   .rows-name,
-  .rows-value {
+  .rows-value,
+  .rows-secret {
     grid-column: -3 / -2;
   }
 
-  .rows-value {
+  .rows-value,
+  .rows-secret {
     grid-row: 2;
     border-top: 1px solid var(--separator);
   }

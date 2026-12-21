@@ -117,6 +117,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   fade. The roadmap said the type keeps 0 and O, or l and 1, apart: that is true of the monospaced face used for
   addresses, values and bodies, not of the text face (whose I and l are the same), and it now says which.
 
+### Added
+
+- **The installed app has shortcuts: New request and History.** Right-click its icon in the dock or taskbar (or
+  long-press it on Android) to open Wayfarer on a new request beside your open tabs, or on History. Before, the icon
+  only opened the app.
+
 ### Changed
 
 - **The greys are the brand's sea colour, not warm.** The surfaces and text were a warm grey (hue 84) that measured

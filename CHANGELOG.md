@@ -110,6 +110,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
   "Edit environments…", which opens the Environments tab.
 
+### Added
+
+- **The installed app has shortcuts: New request and History.** Right-click its icon in the dock or taskbar (or
+  long-press it on Android) to open Wayfarer on a new request beside your open tabs, or on History. Before, the icon
+  only opened the app.
+
 ### Changed
 
 - **The greys are the brand's sea colour, not warm.** The surfaces and text were a warm grey (hue 84) that measured

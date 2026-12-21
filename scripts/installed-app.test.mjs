@@ -39,6 +39,20 @@ test("the manifest has an id, a description and the canvas as its colours", () =
   assert.equal(manifest.background_color, light);
 });
 
+test("the manifest's shortcuts are New request and History, each a word the shell reads", () => {
+  const manifest = JSON.parse(read("public/manifest.webmanifest"));
+  assert.deepEqual(
+    manifest.shortcuts.map((shortcut) => [shortcut.name, shortcut.url]),
+    [
+      ["New request", "./?open=new"],
+      ["History", "./?open=history"],
+    ],
+  );
+  const shell = read("src/app/components/app-shell/app-shell.ts");
+  for (const word of ["new", "history"])
+    assert.ok(shell.includes(`open === "${word}"`), `the shell does not read ${word}`);
+});
+
 test("the shell pads the safe area and is as tall as the dynamic viewport", () => {
   assert.match(read("src/styles.css"), /\.safe-area \{\s*padding: env\(safe-area-inset-top\)/);
   const shell = read("src/app/components/app-shell/app-shell.html");

@@ -110,6 +110,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
   "Edit environments…", which opens the Environments tab.
 
+### Changed
+
+- **The command palette forgives a slip.** Typing "histroy" or "enviroment" found nothing. A word of four letters or
+  more now also matches a word of a command's name one letter off (one added, dropped, changed, or two swapped), listed
+  after what matches as typed.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

@@ -49,6 +49,17 @@ test("the arrows move through the results and Enter runs the active one", async 
   await expect(tabs).toHaveCount(2);
 });
 
+// burnish, 2026-12-21: "histroy" found nothing. A slip in a word of four letters or more still finds the command,
+// after what matches as typed; Enter on it runs it.
+test("a typed slip still finds the command, and Enter runs it", async ({ page }) => {
+  await page.goto("/app/");
+  await openPalette(page);
+  await page.keyboard.type("histroy");
+  await expect(option(page, /^History/)).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "History", exact: true })).toBeVisible();
+});
+
 test("it finds a saved request by name or address and opens it", async ({ page }) => {
   await seedAndOpen(page, { host: ECHO }, { method: "POST", url: `${ECHO}/content/json?find=me` });
   await page.getByRole("button", { name: "New tab" }).click();

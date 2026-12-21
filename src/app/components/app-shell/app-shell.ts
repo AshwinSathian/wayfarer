@@ -122,10 +122,16 @@ import { Tabs } from "../../state/tabs";
   templateUrl: "./app-shell.html",
   styleUrl: "./app-shell.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { "(window:keydown)": "paletteKey($event)" },
+  host: {
+    "(window:keydown)": "paletteKey($event)",
+    "(window:online)": "online.set(true)",
+    "(window:offline)": "online.set(false)",
+  },
 })
 export class AppShell implements OnInit {
   protected readonly shortcuts = SHORTCUTS;
+  /** The browser's word on its connection: the status bar says Offline before a send fails on it. */
+  protected readonly online = signal(navigator.onLine);
   protected readonly jumps = JUMPS;
   protected readonly keys = keysOf;
   protected readonly ariaKeys = ariaKeysOf;

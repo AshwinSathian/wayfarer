@@ -46,7 +46,7 @@
   position: relative;
   flex: none;
   /* 2px more below: the chosen tab's line is drawn inside it, under the label. */
-  padding: 10px 16px 12px;
+  padding: 8px 16px 10px;
   border: 0;
   background: none;
   color: var(--label-secondary);
@@ -125,6 +125,8 @@
   display: inline-flex;
   /* A 24 px target (WCAG 2.5.8): the 14 px glyph's padding is outside the tab's own spacing. */
   margin-inline: -1px -9px;
+  /* Its target overhangs the tab's padding: the tab is as tall as its label, as the section tabs are. */
+  margin-block: -4px;
   min-width: 24px;
   min-height: 24px;
   align-items: center;
@@ -193,7 +195,7 @@
 /* The panes. Aria makes a pane that is not shown inert and leaves hiding it to us. */
 .tab-panes {
   display: block;
-  padding: 18px 0 0;
+  padding: 12px 0 0;
   color: var(--ctl-surface-text);
 }
 

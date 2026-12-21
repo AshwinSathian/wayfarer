@@ -92,6 +92,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   focused and selected in the tree, and an environment on its row; after an import's Undo focus goes back to where
   it was. The palette's way to a request or folder that was already selected moved no focus either; it does now.
 
+### Changed
+
+- **A response's body starts higher.** In a 1440 by 900 window the body started 157 px under the response's top, at
+  y = 380: the status line was 49 px, and 18 px of padding stood under each row of tabs. The status line is 45 px, the
+  padding under the tabs 12 px, the tabs themselves 4 px shorter, and the page's top margin 8 px; the body starts 135 px
+  under the response's top, at y = 346. A test holds it there.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

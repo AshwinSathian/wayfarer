@@ -3,13 +3,17 @@ import { expect, test, type Page } from "@playwright/test";
 // Audit 9: the request's tabs showed a dot, a triangle and a count in three shapes, and their widths changed as a
 // request was edited, so a tab moved from under a pointer. One slot, a count or nothing, always the same width.
 
-const tabBoxes = (page: Page) =>
-  page.locator("app-composer .composer-pane [role='tab']").evaluateAll((tabs) =>
+// evaluateAll does not wait: in WebKit it could read the composer before its six tabs were drawn, and gave none.
+const tabBoxes = async (page: Page) => {
+  const tabs = page.locator("app-composer .composer-pane [role='tab']");
+  await expect(tabs).toHaveCount(6);
+  return tabs.evaluateAll((tabs) =>
     tabs.map((tab) => {
       const { x, width } = tab.getBoundingClientRect();
       return `${tab.textContent?.trim().split(/\s+/)[0]} ${Math.round(x * 10) / 10},${Math.round(width * 10) / 10}`;
     }),
   );
+};
 
 test("the request's tabs keep their place and width as headers, a body and auth are added", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

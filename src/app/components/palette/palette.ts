@@ -13,6 +13,7 @@ import { UiModal } from "../../ui/modal";
 import { UiMethodGlyph } from "../../ui/method-glyph";
 import { recordDiagnostic } from "../../services/diagnostics";
 import { ariaKeysOf, keysOf, Shortcut } from "../../shared/shortcuts";
+import { nearWord } from "./near-word";
 
 /** One thing the palette finds: a command, or a request, collection, folder, environment or past request to open. */
 export interface PaletteItem {
@@ -96,20 +97,23 @@ export class Palette {
         })),
       ].filter((group) => group.items.length);
     }
-    // What starts with the words typed comes first, then what has them in its label, then in its address: Enter on
-    // "history" opens History, not the command that mentions it. The sort is stable, so the rest keep their order.
+    // What starts with the words typed comes first, then what has them in its label, then in its address, then what
+    // has them in its label with one slip ("histroy"), the label's first word first: Enter on "history" opens History, not the command that mentions
+    // it. The sort is stable, so the rest keep their order.
     const typed = words.join(" ");
+    const text = (item: PaletteItem) => `${item.label} ${item.detail ?? ""} ${item.method ?? ""}`.toLowerCase();
     const rank = (item: PaletteItem) =>
       item.label.toLowerCase().startsWith(typed)
         ? 0
         : words.every((word) => item.label.toLowerCase().includes(word))
           ? 1
-          : 2;
+          : words.every((word) => text(item).includes(word))
+            ? 2
+            : nearWord(words[0]!, item.label.toLowerCase().split(/\s+/)[0] ?? "")
+              ? 3
+              : 4;
     const found = this.items()
-      .filter((item) => {
-        const text = `${item.label} ${item.detail ?? ""} ${item.method ?? ""}`.toLowerCase();
-        return words.every((word) => text.includes(word));
-      })
+      .filter((item) => words.every((word) => text(item).includes(word) || nearWord(word, item.label.toLowerCase())))
       .sort((a, b) => rank(a) - rank(b));
     // The group with the best match leads, so that Enter runs the best match and not the first group's.
     return GROUPS.map((name) => ({

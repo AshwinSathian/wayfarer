@@ -106,10 +106,16 @@
   touch-action: none;
 }
 
-.ui-splitter-gutter:hover,
 .ui-splitter--resizing .ui-splitter-gutter {
   background-image: linear-gradient(var(--ink), var(--ink));
   background-size: 3px 100%;
+}
+
+@media (hover: hover) {
+  .ui-splitter-gutter:hover {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 3px 100%;
+  }
 }
 
 .ui-splitter--resizing {
@@ -123,9 +129,14 @@
     background-image: linear-gradient(CanvasText, CanvasText);
   }
 
-  .ui-splitter-gutter:hover,
   .ui-splitter--resizing .ui-splitter-gutter {
     background-image: linear-gradient(Highlight, Highlight);
+  }
+
+  @media (hover: hover) {
+    .ui-splitter-gutter:hover {
+      background-image: linear-gradient(Highlight, Highlight);
+    }
   }
 }
 
@@ -143,7 +154,12 @@
   cursor: row-resize;
 }
 
-.ui-splitter--horizontal > .ui-splitter-gutter:hover,
 .ui-splitter--horizontal.ui-splitter--resizing > .ui-splitter-gutter {
   background-size: 100% 3px;
+}
+
+@media (hover: hover) {
+  .ui-splitter--horizontal > .ui-splitter-gutter:hover {
+    background-size: 100% 3px;
+  }
 }

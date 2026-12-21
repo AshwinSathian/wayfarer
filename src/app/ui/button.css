@@ -57,9 +57,11 @@
   font-size: 1.125rem;
 }
 
-.ui-button:not(:disabled):hover {
-  background: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
+@media (hover: hover) {
+  .ui-button:not(:disabled):hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-border-hover);
+  }
 }
 
 .ui-button:not(:disabled):active {
@@ -210,8 +212,10 @@
   border: none;
 }
 
-.ui-button-icon.btn-plain:not(:disabled):hover {
-  --btn-fg: var(--label-primary);
+@media (hover: hover) {
+  .ui-button-icon.btn-plain:not(:disabled):hover {
+    --btn-fg: var(--label-primary);
+  }
 }
 
 .ui-button-icon.btn-plain::after {
@@ -233,8 +237,10 @@
 }
 
 /* No glow and no lift: the button the app is used for, all day (audit U-019). */
-.ui-button.send-btn:not(:disabled):hover {
-  background: var(--ink-hover);
+@media (hover: hover) {
+  .ui-button.send-btn:not(:disabled):hover {
+    background: var(--ink-hover);
+  }
 }
 
 .ui-button.send-btn:not(:disabled):active {
@@ -249,9 +255,11 @@
   color: var(--label-primary);
 }
 
-.ui-button.send-btn.send-btn-quiet:not(:disabled):hover {
-  border-color: var(--label-tertiary);
-  background: var(--fill-hover);
+@media (hover: hover) {
+  .ui-button.send-btn.send-btn-quiet:not(:disabled):hover {
+    border-color: var(--label-tertiary);
+    background: var(--fill-hover);
+  }
 }
 
 .ui-button.send-btn.send-btn-quiet:not(:disabled):active {

@@ -46,9 +46,14 @@
   display: none;
 }
 
-.ui-tree-row:hover,
 .ui-tree-row:focus-visible {
   background: var(--fill-hover);
+}
+
+@media (hover: hover) {
+  .ui-tree-row:hover {
+    background: var(--fill-hover);
+  }
 }
 
 /* The selected row: a fill, and a mark at its start in the route's hue (the brand's, rationed to this, the strip's
@@ -59,9 +64,14 @@
   box-shadow: inset 3px 0 0 var(--route);
 }
 
-.ui-tree-row--selected:hover,
 .ui-tree-row--selected:focus-visible {
   background: var(--fill-active);
+}
+
+@media (hover: hover) {
+  .ui-tree-row--selected:hover {
+    background: var(--fill-active);
+  }
 }
 
 .ui-tree-row--drop-before {

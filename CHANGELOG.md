@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **On a touch screen a tapped button or row no longer stays highlighted.** A touch screen keeps the last tapped
+  element "under the pointer" until the next tap, so its hover fill stayed. Hover fills now apply only where the
+  pointer can hover.
+
 - **Firefox draws thin scrollbars in the app's colours.** Only Chromium and Safari were given the 5 px bar;
   Firefox drew its own, up to 17 px wide on Windows and Linux, in every pane, so a pane was narrower there.
 

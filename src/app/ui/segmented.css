@@ -53,9 +53,11 @@
   box-shadow: inset 0 0 0 2px var(--on-ink);
 }
 
-.segment:hover:not(:has(> .segment-input:checked)) {
-  background: var(--fill-hover);
-  color: var(--label-primary);
+@media (hover: hover) {
+  .segment:hover:not(:has(> .segment-input:checked)) {
+    background: var(--fill-hover);
+    color: var(--label-primary);
+  }
 }
 
 /* The option's own radio button, with none of its look: it takes the

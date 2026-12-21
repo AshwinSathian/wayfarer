@@ -16,9 +16,14 @@
   border-radius: var(--radius-sm);
 }
 
-.history-row:hover,
 .history-row:focus-within {
   background: var(--fill-hover);
+}
+
+@media (hover: hover) {
+  .history-row:hover {
+    background: var(--fill-hover);
+  }
 }
 
 .history-tick {
@@ -91,13 +96,20 @@
   opacity: 0.6;
 }
 
-.history-row:hover .history-delete,
 .history-row:focus-within .history-delete {
   opacity: 1;
 }
 
-.history-delete:hover {
-  color: var(--status-error-text);
+@media (hover: hover) {
+  .history-row:hover .history-delete {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .history-delete:hover {
+    color: var(--status-error-text);
+  }
 }
 
 /* A model call (D4.10): "Model" with no method hue, since the method is always POST and says nothing. */
@@ -131,9 +143,14 @@
   opacity: 0.6;
 }
 
-.history-row:hover .history-details,
 .history-row:focus-within .history-details {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .history-row:hover .history-details {
+    opacity: 1;
+  }
 }
 
 /* The rail: under 64 em it is the pane and the list waits behind it; from 64 em the drawer is wide enough for both. */

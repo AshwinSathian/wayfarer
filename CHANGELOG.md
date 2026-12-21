@@ -7,6 +7,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Changed
+
+- **The route strip is one line.** Where a request leaves from, its path and its host stood on three rows under
+  the address, about 90 px before the request's own sections. They are now one row: where it leaves from, the path,
+  and the method and host at its end, so the request's sections and the response start about 50 px higher.
+
 ### Fixed
 
 - **Moving the pointer across the toolbar no longer flashes every tooltip.** A tooltip showed the moment the

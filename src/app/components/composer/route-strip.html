@@ -84,19 +84,19 @@
   }
 </ol>
 } } @else {
+<!-- One row (loupe, 2026-12-21): where it leaves from, the path, where it goes. It was the path on a line of its own
+     and the words in two rows under it, about 90 px under every request. -->
 <div class="route-wide-row">
   <div class="route-wide" role="group" tabindex="0" [attr.aria-label]="v.text">
-    <ng-container [ngTemplateOutlet]="track" />
-    <div class="route-labels" [class.has-block]="!!v.secrets" aria-hidden="true">
-      <p class="route-label route-label-route">{{ v.route }}</p>
-      @if (v.secrets) {
-      <p class="route-label route-label-block">{{ v.secrets }}</p>
-      }
-      <p class="route-label route-label-host">
-        <span class="route-method">{{ v.method }}</span>
-        <span class="route-host" [class.route-host-none]="!v.hasHost">{{ v.host }}</span>
-      </p>
-    </div>
+    <p class="route-label route-label-route" aria-hidden="true">{{ v.route }}</p>
+    @if (v.secrets) {
+    <p class="route-label route-label-block" aria-hidden="true">{{ v.secrets }}</p>
+    }
+    <div class="route-wide-track"><ng-container [ngTemplateOutlet]="track" /></div>
+    <p class="route-label route-label-host" aria-hidden="true">
+      <span class="route-method">{{ v.method }}</span>
+      <span class="route-host" [class.route-host-none]="!v.hasHost">{{ v.host }}</span>
+    </p>
   </div>
   @if (v.facts) {
   <p class="route-facts route-facts-side" aria-hidden="true">{{ v.facts }}</p>

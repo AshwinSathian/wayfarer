@@ -68,9 +68,14 @@
   }
 }
 
-.tab-bar [role="tab"]:hover,
 .tab-bar [role="tab"][aria-selected="true"] {
   color: var(--label-primary);
+}
+
+@media (hover: hover) {
+  .tab-bar [role="tab"]:hover {
+    color: var(--label-primary);
+  }
 }
 
 /* A border, not a background or a shadow: forced colours keep it. */
@@ -130,14 +135,21 @@
   visibility: hidden;
 }
 
-.request-tabs [role="tab"]:hover .request-tab-close,
 .request-tabs [role="tab"][aria-selected="true"] .request-tab-close {
   visibility: visible;
 }
 
-.request-tab-close:hover {
-  background: var(--fill-hover);
-  color: var(--label-primary);
+@media (hover: hover) {
+  .request-tabs [role="tab"]:hover .request-tab-close {
+    visibility: visible;
+  }
+}
+
+@media (hover: hover) {
+  .request-tab-close:hover {
+    background: var(--fill-hover);
+    color: var(--label-primary);
+  }
 }
 
 .request-tabs [role="tab"] {

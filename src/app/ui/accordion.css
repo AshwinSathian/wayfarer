@@ -45,9 +45,14 @@
   transition: color var(--dur-quick) var(--ease-standard);
 }
 
-.section-header:hover,
 .section-header[aria-expanded="true"] {
   color: var(--ctl-surface-text);
+}
+
+@media (hover: hover) {
+  .section-header:hover {
+    color: var(--ctl-surface-text);
+  }
 }
 
 /* The chevron is the app's own glyph; it turns over when the section opens. */

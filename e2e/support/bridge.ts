@@ -23,7 +23,8 @@ export async function startBridge(extra: string[] = []): Promise<TestBridge> {
       "--token",
       token,
       "--allow-origin",
-      "http://localhost:4200",
+      // The app's origin: 4200 locally and in CI, or the server BASE_URL names.
+      new URL(test.info().project.use.baseURL ?? "http://localhost:4200").origin,
       ...extra,
     ],
     { stdio: ["ignore", "pipe", "inherit"] },

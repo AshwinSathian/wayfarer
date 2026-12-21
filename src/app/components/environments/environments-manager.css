@@ -47,8 +47,10 @@
 
 /* Rows as the tree's are (U-093): no box, a fill under the pointer, the selected one with an ink mark at its start.
    Which is in use is said once, by its tag (U-043). */
-.env-item:hover {
-  background-color: var(--fill-hover);
+@media (hover: hover) {
+  .env-item:hover {
+    background-color: var(--fill-hover);
+  }
 }
 
 .env-item.active {
@@ -56,8 +58,10 @@
   box-shadow: inset 3px 0 0 var(--ink);
 }
 
-.env-item.active:hover {
-  background-color: var(--fill-active);
+@media (hover: hover) {
+  .env-item.active:hover {
+    background-color: var(--fill-active);
+  }
 }
 
 /* A row's buttons are quiet until it is hovered, focused or chosen. */
@@ -65,10 +69,15 @@
   opacity: 0.6;
 }
 
-.env-item:hover .env-item-actions,
 .env-item:focus-within .env-item-actions,
 .env-item.active .env-item-actions {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .env-item:hover .env-item-actions {
+    opacity: 1;
+  }
 }
 
 @media (forced-colors: active) {

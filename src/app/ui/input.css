@@ -50,8 +50,10 @@ textarea.ui-input {
   font-variant-ligatures: none;
 }
 
-.ui-input:hover:not(:disabled, :read-only) {
-  border-color: var(--label-tertiary);
+@media (hover: hover) {
+  .ui-input:hover:not(:disabled, :read-only) {
+    border-color: var(--label-tertiary);
+  }
 }
 
 /* The field draws its own focus: a 2 px edge in ink (1 px border and 1 px shadow), no ring (U-074). */

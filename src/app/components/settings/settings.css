@@ -42,9 +42,11 @@
     color var(--dur-quick) var(--ease-standard);
 }
 
-.settings-nav-item:hover {
-  background: var(--fill-hover);
-  color: var(--label-primary);
+@media (hover: hover) {
+  .settings-nav-item:hover {
+    background: var(--fill-hover);
+    color: var(--label-primary);
+  }
 }
 
 .settings-nav-item[aria-current="page"] {
@@ -63,10 +65,16 @@
   color: var(--status-error-text);
 }
 
-.settings-nav-danger:hover,
 .settings-nav-danger[aria-current="page"] {
   background: var(--status-error-fill);
   color: var(--status-error-text);
+}
+
+@media (hover: hover) {
+  .settings-nav-danger:hover {
+    background: var(--status-error-fill);
+    color: var(--status-error-text);
+  }
 }
 
 .settings-nav-danger[aria-current="page"] .app-icon:first-child {
@@ -160,8 +168,10 @@
   transition: background var(--dur-quick) var(--ease-standard);
 }
 
-.settings-row-link:hover {
-  background: var(--fill-hover);
+@media (hover: hover) {
+  .settings-row-link:hover {
+    background: var(--fill-hover);
+  }
 }
 
 .settings-actions,

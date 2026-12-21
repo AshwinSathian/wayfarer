@@ -1,0 +1,149 @@
+/* A table of name and value rows (loupe, 2026-12-21). The outer edge is a control's (3:1, U-109); the lines inside
+   are separators, as a table's are. Each row is as tall as a small control. */
+.rows-grid {
+  --rows-cols: minmax(0, 2fr) minmax(0, 3fr) var(--ctl-height-sm);
+  container: rows / inline-size;
+  border: 1px solid var(--ctl-boundary);
+  border-radius: var(--radius-sm);
+  overflow: clip;
+  background: var(--ctl-surface);
+}
+
+.rows-grid-switches {
+  --rows-cols: var(--ctl-height-sm) minmax(0, 2fr) minmax(0, 3fr) var(--ctl-height-sm);
+}
+
+.rows-head,
+.rows-row {
+  display: grid;
+  grid-template-columns: var(--rows-cols);
+  align-items: stretch;
+}
+
+.rows-row {
+  grid-auto-rows: var(--ctl-height-sm);
+}
+
+/* The switch and the remove button fit the row: a small button is taller than a small row. */
+.rows-end .ui-button {
+  width: var(--ctl-height-sm);
+  height: var(--ctl-height-sm);
+  min-height: 0;
+}
+
+.rows-row + .rows-row,
+.rows-head + .rows-row {
+  border-top: 1px solid var(--separator);
+}
+
+.rows-head {
+  border-bottom: 1px solid var(--separator);
+  background: var(--fill-secondary);
+  color: var(--label-secondary);
+}
+
+.rows-head-cell {
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+}
+
+.rows-switch,
+.rows-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A cell is the field: no box of its own, the table draws it. Its focus is the app's 2 px ink edge, inside it. */
+.ui-input.rows-cell {
+  height: var(--ctl-height-sm);
+  border: 0;
+  border-radius: 0;
+  padding-inline: 8px;
+  background: transparent;
+}
+
+.rows-name,
+.rows-head-cell:not(.rows-head-value) {
+  border-inline-end: 1px solid var(--separator);
+}
+
+.ui-input.rows-cell:focus {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* Adding a row is the table's last row, the same in every list (it was a button under Params and a full-width one
+   under the variables). */
+.rows-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: var(--ctl-height-sm);
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--label-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-callout-size);
+  line-height: var(--type-callout-line);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rows-head + .rows-add,
+.rows-row + .rows-add {
+  border-top: 1px solid var(--separator);
+}
+
+@media (hover: hover) {
+  .rows-add:hover {
+    background: var(--fill-hover);
+    color: var(--label-primary);
+  }
+}
+
+/* Narrow (a phone, a pane beside the pinned sidebar at large text): the value goes under its name, both beside the
+   row's switch and its remove button, and Name stands over the pair. */
+@container rows (width < 24rem) {
+  /* On the rows, not the grid: a container query does not reach the container itself. */
+  .rows-head,
+  .rows-row {
+    grid-template-columns: minmax(0, 1fr) var(--ctl-height-sm);
+  }
+
+  .rows-grid-switches .rows-head,
+  .rows-grid-switches .rows-row {
+    grid-template-columns: var(--ctl-height-sm) minmax(0, 1fr) var(--ctl-height-sm);
+  }
+
+  .rows-row .rows-switch {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .rows-row .rows-end {
+    grid-column: -2;
+    grid-row: 1 / span 2;
+  }
+
+  .rows-name,
+  .rows-value {
+    grid-column: -3 / -2;
+  }
+
+  .rows-value {
+    grid-row: 2;
+    border-top: 1px solid var(--separator);
+  }
+
+  .rows-name,
+  .rows-head-cell:not(.rows-head-value) {
+    border-inline-end: 0;
+  }
+
+  .rows-head-value {
+    display: none;
+  }
+}

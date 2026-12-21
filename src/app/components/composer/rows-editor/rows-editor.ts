@@ -12,6 +12,7 @@ import { rename } from "../../../state/tab-state";
   selector: "app-rows-editor",
   imports: [FormsModule, Icon, UiButton, UiCheckbox, UiInput],
   templateUrl: "./rows-editor.html",
+  styleUrl: "./rows-editor.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RowsEditor {

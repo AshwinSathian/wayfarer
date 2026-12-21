@@ -27,5 +27,15 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "New request",
+      "url": "./?open=new"
+    },
+    {
+      "name": "History",
+      "url": "./?open=history"
+    }
   ]
 }

@@ -105,6 +105,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
   "Edit environments…", which opens the Environments tab.
 
+### Added
+
+- **The installed app has shortcuts: New request and History.** Right-click its icon in the dock or taskbar (or
+  long-press it on Android) to open Wayfarer on a new request beside your open tabs, or on History. Before, the icon
+  only opened the app.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

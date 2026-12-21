@@ -99,6 +99,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   padding under the tabs 12 px, the tabs themselves 4 px shorter, and the page's top margin 8 px; the body starts 135 px
   under the response's top, at y = 346. A test holds it there.
 
+- **The toolbar is shorter, and Environments is in the environment menu.** On a laptop the bar across the top was
+  56 px tall and held an Environments button beside the environment menu that opened the same tab. The bar is now
+  48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
+  "Edit environments…", which opens the Environments tab.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

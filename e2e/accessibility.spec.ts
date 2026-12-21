@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { axe } from "./support/axe";
 import { settled } from "./support/settled";
 import { ECHO } from "./support/echo";
-import { closeEnvironments, closeHolderSettings, openHolderSettings } from "./support/app";
+import { closeEnvironments, closeHolderSettings, openEnvironments, openHolderSettings } from "./support/app";
 
 // Scan only once the page has stopped animating (see settled()).
 async function analyze(page: Page) {
@@ -226,8 +226,7 @@ test.describe("Accessibility (primary flows)", () => {
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       // The Environments tab (D4.5).
-      await button("Environments").first().click();
-      await expect(page.getByRole("region", { name: "Environments", exact: true })).toBeVisible();
+      await openEnvironments(page);
       await scan("Environments tab");
       await closeEnvironments(page);
 
@@ -275,7 +274,7 @@ test.describe("Accessibility (primary flows)", () => {
       await expect(page.getByRole("dialog")).toHaveCount(0);
 
       // The environments, and their export with the file for Postman chosen: it then asks which environment.
-      await button("Environments").click();
+      await openEnvironments(page);
       await button("New environment").first().click();
       await scan("new environment");
       await page.locator("#new-env-name-input").fill("Swept env");

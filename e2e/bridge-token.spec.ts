@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { PASSPHRASE, dumpIdb, openSettings, seedAndOpen, send } from "./support/app";
 import { ECHO } from "./support/echo";
+import { appOrigin } from "./support/bridge";
 
 // F83 (#266): the Local Bridge's token was plain text in localStorage. It is a vault secret while the vault is
 // unlocked, and otherwise in the tab's memory.
@@ -67,7 +68,7 @@ test("with the vault unlocked the token is a vault secret: after a reload a send
   const port = 7750 + test.info().parallelIndex;
   const bridge = spawn(
     process.execPath,
-    ["packages/bridge/bin/cli.js", "--port", String(port), "--token", TOKEN, "--allow-origin", "http://localhost:4200"],
+    ["packages/bridge/bin/cli.js", "--port", String(port), "--token", TOKEN, "--allow-origin", appOrigin()],
     { stdio: ["ignore", "pipe", "inherit"] },
   );
   try {

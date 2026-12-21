@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { ECHO } from "./support/echo";
-import { closeEnvironments } from "./support/app";
+import { closeEnvironments, openEnvironments } from "./support/app";
 
 // P7.1: the core flow with the keyboard alone. No click, no fill: keys only, as a user without a pointer has them.
 // No control draws a focus ring, from the keyboard either (maintainer, 2026-11-09).
@@ -208,7 +208,7 @@ test("@claim:C-067 a dialog with a field to fill opens with focus on that field"
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await opens("Search or run a command", page.getByPlaceholder("Search or run a command"));
   // New environment is in the Environments tab: its row opens on its field, and Escape gives focus back to the button.
-  await page.getByRole("button", { name: "Environments", exact: true }).click();
+  await openEnvironments(page);
   const newEnvironment = page.getByRole("button", { name: "New environment", exact: true }).first();
   await newEnvironment.focus();
   await page.keyboard.press("Enter");

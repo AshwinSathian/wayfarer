@@ -77,6 +77,12 @@
   background: var(--surface-toolbar);
 }
 
+@media (min-width: 48em) {
+  .splash-toolbar {
+    height: 48px;
+  }
+}
+
 .splash-cluster {
   display: flex;
   align-items: center;

@@ -367,6 +367,12 @@ export async function toolbarOrDrawer(page: Page, name: "Environments" | "Histor
   await untilBooted(page);
   const inToolbar = page.getByRole("banner").getByRole("button", { name, exact: true });
   if (await inToolbar.count()) return inToolbar.click();
+  // From 768 px Environments is the environment select's last item.
+  const select = page.getByRole("banner").getByRole("combobox", { name: "Environment" });
+  if (name === "Environments" && (await select.count())) {
+    await select.click();
+    return page.getByRole("option", { name: "Edit environments…" }).click();
+  }
   await page.getByRole("button", { name: /^(Show|Hide) sidebar$/ }).click();
   await page.getByRole("dialog", { name: "Navigation" }).getByRole("button", { name, exact: true }).click();
 }

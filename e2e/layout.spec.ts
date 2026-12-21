@@ -807,7 +807,11 @@ test.describe("the response's height", () => {
 // D3.3m: the toolbar is a <header>, no longer Material's toolbar; what Material gave it is the stylesheet's.
 test.describe("the toolbar", () => {
   for (const width of [390, 1440]) {
-    test(`at ${width} px it is the page's banner, 56 px tall, and stays at the top of the page`, async ({ page }) => {
+    // 48 px from 768 px, 56 on a phone (loupe, 2026-12-21).
+    const tall = width < 768 ? 56 : 48;
+    test(`at ${width} px it is the page's banner, ${tall} px tall, and stays at the top of the page`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 700 });
       await page.goto("/app/");
       const banner = page.getByRole("banner");
@@ -817,12 +821,12 @@ test.describe("the toolbar", () => {
         const style = getComputedStyle(el);
         return { height: el.getBoundingClientRect().height, position: style.position, top: style.top };
       });
-      expect(box).toEqual({ height: 56, position: "sticky", top: "0px" });
-      // Its row does not wrap: each control sits on the centre line of the 55 px above its border.
+      expect(box).toEqual({ height: tall, position: "sticky", top: "0px" });
+      // Its row does not wrap: each control sits on the centre line of the room above its border.
       for (const control of await banner.getByRole("button").all()) {
         if (!(await control.isVisible())) continue;
         const rect = await control.boundingBox();
-        expect(rect && rect.y + rect.height / 2).toBe(27.5);
+        expect(rect && rect.y + rect.height / 2).toBe((tall - 1) / 2);
       }
     });
   }

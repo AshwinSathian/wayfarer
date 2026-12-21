@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Changed
 
+- **The route strip is one line.** Where a request leaves from, its path and its host stood on three rows under
+  the address, about 90 px before the request's own sections. They are now one row: where it leaves from, the path,
+  and the method and host at its end, so the request's sections and the response start about 50 px higher.
+
 - **Params, Headers and form fields are a table.** Each row was two boxed fields with gaps, 52 px tall, so a
   900 px window showed about five rows of a request. The rows are now one table with a header that names its
   columns, 29 px a row, and adding a row is the table's last row. On a phone, the value sits under its name.
@@ -95,6 +99,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   rows are now 29 px, in one bordered table with Name and Value over the columns, the lock and remove buttons in the
   last column, and Add variable as the table's last row. A secret's value says "Secret stored" in its cell, and the
   Reveal link no longer has the browser's button border.
+
+- **The toolbar is shorter, and Environments is in the environment menu.** On a laptop the bar across the top was
+  56 px tall and held an Environments button beside the environment menu that opened the same tab. The bar is now
+  48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
+  "Edit environments…", which opens the Environments tab.
 
 ## [3.6.2] - 2026-12-19
 

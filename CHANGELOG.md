@@ -105,6 +105,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
   "Edit environments…", which opens the Environments tab.
 
+### Fixed
+
+- **Two of the documented claims said more than the app does.** The README said a response "fades in": it has had
+  no entrance since the motion review, and is drawn in the frame it is ready; it now says so, and its test fails on a
+  fade. The roadmap said the type keeps 0 and O, or l and 1, apart: that is true of the monospaced face used for
+  addresses, values and bodies, not of the text face (whose I and l are the same), and it now says which.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

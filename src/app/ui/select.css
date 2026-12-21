@@ -19,8 +19,10 @@
   transition: border-color var(--dur-quick) var(--ease-standard);
 }
 
-.ui-select:hover {
-  border-color: var(--label-tertiary);
+@media (hover: hover) {
+  .ui-select:hover {
+    border-color: var(--label-tertiary);
+  }
 }
 
 /* The select draws its own focus: a 2 px edge in ink, as a field does (U-074). */
@@ -92,16 +94,17 @@
   white-space: nowrap;
 }
 
-/* The option the keys are on, and the one under the pointer. */
-.ui-select-option[data-active="true"],
-.ui-select-option:hover {
+/* The option the keys are on, and the one under the pointer. The fill alone was 1.08:1 in light and 1.19:1 in dark
+   (U-107): the option the keys are on also has a mark at its start, which contrast.test.mjs holds to 3:1 on the list. */
+.ui-select-option[data-active="true"] {
   background: var(--fill-hover);
+  box-shadow: inset 3px 0 0 var(--ink);
 }
 
-/* The fill alone was 1.08:1 in light and 1.19:1 in dark (U-107): the option the keys are on also has a mark at its
-   start, which contrast.test.mjs holds to 3:1 on the list. */
-.ui-select-option[data-active="true"] {
-  box-shadow: inset 3px 0 0 var(--ink);
+@media (hover: hover) {
+  .ui-select-option:hover {
+    background: var(--fill-hover);
+  }
 }
 
 /* The chosen option is ticked. */

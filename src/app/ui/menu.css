@@ -37,9 +37,13 @@
 }
 
 /* Focus from the keyboard shows; the first item, focused as a click opens the menu, does not. */
-.ui-menu-item:hover,
 .ui-menu-item:focus-visible {
   background: var(--fill-hover);
+}
+@media (hover: hover) {
+  .ui-menu-item:hover {
+    background: var(--fill-hover);
+  }
 }
 
 .ui-menu-icon {

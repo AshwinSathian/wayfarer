@@ -88,6 +88,14 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   focused and selected in the tree, and an environment on its row; after an import's Undo focus goes back to where
   it was. The palette's way to a request or folder that was already selected moved no focus either; it does now.
 
+### Changed
+
+- **An environment's variables are a table, like a request's params and headers.** Each variable was a boxed form
+  row with two outlined buttons and a gap around it, and Add variable was a full-width button under the list. The
+  rows are now 29 px, in one bordered table with Name and Value over the columns, the lock and remove buttons in the
+  last column, and Add variable as the table's last row. A secret's value says "Secret stored" in its cell, and the
+  Reveal link no longer has the browser's button border.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

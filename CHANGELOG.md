@@ -119,6 +119,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   icons follow. Every contrast ratio is solved again from the same targets, so no text reads less well than before.
   The run report and the installed app's window colour match.
 
+### Added
+
+- **The status bar says Offline.** When the browser loses its connection, "Offline" shows in the status bar (and a
+  screen reader hears it), and goes when the connection is back. Before, you learnt it only from a failed send.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

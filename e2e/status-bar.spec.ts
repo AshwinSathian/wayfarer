@@ -104,3 +104,22 @@ test("@claim:C-098 the status bar says Not backed up, then how long ago the last
   await page.reload();
   await expect(page.getByRole("contentinfo", { name: "Status" })).toContainText("Backed up 3 days ago");
 });
+
+// Phase 5: the failure panel said "You are offline." only after a send failed. The status bar says it as soon as the
+// browser goes offline, and a live region that is there from the start says it once.
+test("the status bar says Offline while the browser is offline, and nothing once it is back", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/app/");
+  const bar = page.getByRole("contentinfo", { name: "Status" });
+  const said = page.getByRole("status").filter({ hasText: /^Offline$/ });
+  await expect(bar).not.toContainText("Offline");
+  await context.setOffline(true);
+  await expect(bar.getByText("Offline", { exact: true })).toBeVisible();
+  await expect(said).toHaveCount(1);
+  await context.setOffline(false);
+  await expect(bar).not.toContainText("Offline");
+  await expect(said).toHaveCount(0);
+});

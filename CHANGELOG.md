@@ -12,6 +12,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 - **Firefox draws thin scrollbars in the app's colours.** Only Chromium and Safari were given the 5 px bar;
   Firefox drew its own, up to 17 px wide on Windows and Linux, in every pane, so a pane was narrower there.
 
+- **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
+  browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
+  `{{baseUrl}}` as a misspelling. Every such field now turns those off.
+
 - **A ticked checkbox shows when it has keyboard focus.** A ticked box is filled with ink, and the focus edge was
   ink drawn inside it, so Tab onto a ticked box (a parameter's, a setting's) changed nothing on screen. Focus is now
   an ink edge round the box.

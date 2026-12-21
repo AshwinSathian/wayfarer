@@ -125,6 +125,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Changed
 
+- **The command palette forgives a slip.** Typing "histroy" or "enviroment" found nothing. A word of four letters or
+  more now also matches a word of a command's name one letter off (one added, dropped, changed, or two swapped), listed
+  after what matches as typed.
+
 - **The greys are the brand's sea colour, not warm.** The surfaces and text were a warm grey (hue 84) that measured
   within a hair of a common component kit's defaults, beside a teal route line that was the only colour of Wayfarer's
   own. The neutrals now take the route's hue (205) at the same low chroma, in both themes: the light canvas is

@@ -138,7 +138,8 @@ test.describe("Resizable composer/response layout (desktop)", () => {
       await page.goto("/app/");
       const name = await page.getByRole("textbox", { name: "Parameter name, 1 of 1" }).boundingBox();
       const value = await page.getByRole("textbox", { name: "Value of this parameter" }).boundingBox();
-      expect(value!.y).toBeGreaterThan(name!.y + name!.height);
+      // Cells of one table: the value's top edge is the name's bottom one.
+      expect(value!.y).toBeGreaterThanOrEqual(name!.y + name!.height);
       expect(Math.abs(value!.x - name!.x)).toBeLessThanOrEqual(1);
     });
   }
@@ -164,6 +165,21 @@ test.describe("Resizable composer/response layout (desktop)", () => {
       }
     });
   }
+
+  // Loupe (2026-12-21): a row was two boxed 36 px fields with gaps, 52 px a row, so a 900 px window showed about five
+  // rows of a request. The rows are a table now, a row as tall as a small control.
+  test("a request's rows are a table, 29 px a row, with adding a row as its last row", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/app/");
+    await page.locator("input.address-url").fill(`${ECHO}/echo?a=1&b=2&c=3`);
+    const name = (n: number) => page.getByRole("textbox", { name: `Parameter name, ${n} of 3` }).boundingBox();
+    const [first, second, third] = await Promise.all([name(1), name(2), name(3)]);
+    expect(second!.y - first!.y).toBeLessThanOrEqual(30);
+    expect(third!.y - second!.y).toBeLessThanOrEqual(30);
+    const add = await page.getByRole("button", { name: "Add parameter" }).boundingBox();
+    expect(add!.y - third!.y).toBeLessThanOrEqual(30);
+    expect(Math.abs(add!.x - first!.x)).toBeLessThanOrEqual(40);
+  });
 
   // D3.3e: in a 390 px window the export's three choices ran past the dialog's edge, and
   // "Plain text" was cut off; fitted to the dialog by clipping, "With the vault" lost its edge.

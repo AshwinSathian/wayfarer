@@ -7,6 +7,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ## [Unreleased]
 
+### Changed
+
+- **Params, Headers and form fields are a table.** Each row was two boxed fields with gaps, 52 px tall, so a
+  900 px window showed about five rows of a request. The rows are now one table with a header that names its
+  columns, 29 px a row, and adding a row is the table's last row. On a phone, the value sits under its name.
+
 ### Fixed
 
 - **On a touch screen a tapped button or row no longer stays highlighted.** A touch screen keeps the last tapped

@@ -26,8 +26,8 @@ interface Recording {
  * A slow machine draws few frames (a CI runner drew 2 in 500 ms), and an
  * animation could run between two of them unseen. So at the first frame it
  * also reads the animations themselves: one that runs on a sampled element,
- * or on anything around it, may change how the element is painted (its
- * opacity, a colour, a shadow) and not where it is or how big.
+ * or on anything around it, may change a colour or a shadow, and not its
+ * opacity, where it is or how big.
  */
 async function sampleAfterResponse(page: Page, status: string, duration: number): Promise<() => Promise<Recording>> {
   await page.evaluate(
@@ -70,9 +70,10 @@ async function sampleAfterResponse(page: Page, status: string, duration: number)
             (effect as KeyframeEffect).getKeyframes().flatMap((keyframe) => Object.keys(keyframe)),
           );
           for (const property of ["offset", "computedOffset", "easing", "composite"]) properties.delete(property);
-          // Paint only: the status badge fades between colours, and that moves nothing.
+          // Paint only: the status badge fades between colours, and that moves nothing. Opacity is not let through: the
+          // response has no entrance, so a fade of it is a failure too (C-050).
           for (const property of [...properties])
-            if (/^(opacity|boxShadow|.*[cC]olor)$/.test(property)) properties.delete(property);
+            if (/^(boxShadow|.*[cC]olor)$/.test(property)) properties.delete(property);
           for (const property of properties)
             animated.push(
               `${property} on <${target.tagName.toLowerCase()} class="${target.getAttribute("class") ?? ""}">`,

@@ -40,7 +40,6 @@
     background var(--dur-quick) var(--ease-standard),
     border-color var(--dur-quick) var(--ease-standard),
     color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard),
     opacity var(--dur-quick) var(--ease-standard);
 }
 

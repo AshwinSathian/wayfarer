@@ -866,6 +866,27 @@ export class AppShell implements OnInit {
     void this.environmentsService.ensureLoaded();
     // The status bar and the backup reminder say whether the browser keeps the data (U-137).
     void this.persistence.refresh();
+    this.openFromShortcut();
+  }
+
+  /**
+   * The installed app's shortcuts (the manifest's `shortcuts`) open `?open=new` or `?open=history`. The stored tabs are
+   * read before the first render (`restoreTabsAtStart`), so a new tab joins them. The word is taken off the address, so a
+   * reload does not do it again.
+   */
+  private openFromShortcut(): void {
+    const url = new URL(location.href);
+    const open = url.searchParams.get("open");
+    if (!open) return;
+    url.searchParams.delete("open");
+    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    afterNextRender(
+      () => {
+        if (open === "new") this.handleNewRequest();
+        else if (open === "history") this.openHistory();
+      },
+      { injector: this.injector },
+    );
   }
 
   /** What the status bar says of the data's safety: a backup once there is one, else that there is none (audit 21). */

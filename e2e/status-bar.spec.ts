@@ -123,3 +123,23 @@ test("the status bar says Offline while the browser is offline, and nothing once
   await expect(bar).not.toContainText("Offline");
   await expect(said).toHaveCount(0);
 });
+
+// The installed app's shortcuts (manifest `shortcuts`): each opens the app at its place, and the address loses the word.
+test("the installed app's shortcuts open History, and a new request beside the stored tabs", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/app/?open=history");
+  await expect(page.getByRole("dialog", { name: "History", exact: true })).toBeVisible();
+  expect(new URL(page.url()).search).toBe("");
+
+  await page.goto("/app/");
+  await page.locator("input.address-url").fill("https://example.com/kept");
+  const tabs = page.locator(".request-tabs [role='tab']");
+  await expect(tabs).toHaveCount(1);
+  // Written as the field is left; a reload reads it back.
+  await page.locator("input.address-url").blur();
+  await page.waitForTimeout(600);
+  await page.goto("/app/?open=new");
+  await expect(tabs).toHaveCount(2);
+  await expect(tabs.first()).toContainText("kept");
+  expect(new URL(page.url()).search).toBe("");
+});

@@ -29,7 +29,7 @@
     <!-- One line (U-030): the status, then what it took, in words, not pills. -->
     <div
       appResponseStatus
-      class="response-status flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-separator px-4 py-2"
+      class="response-status flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-separator px-4 py-1.5"
       [exchange]="ex"
       [loading]="loading()"
       [recordOpen]="recordOpen()"
@@ -92,7 +92,7 @@
     <!-- ── Response tabs ──────────────────────────────────── -->
     <!-- With no response (U-175) there is no body, no headers and no timings: only Tests, when one ran. -->
     @if (!noResponse || ex.testResults.length || ex.sent) {
-    <div class="response-tabs px-4 pt-1">
+    <div class="response-tabs px-4">
       <div ngTabs class="tabs">
         <div uiTabList [selectedTab]="shownTab()" (selectedTabChange)="activeTab.set($event)">
           @if (!noResponse) {
@@ -117,7 +117,7 @@
             ><ng-template ngTabContent>
               <div
                 appResponseBody
-                class="space-y-3 pb-4"
+                class="space-y-2 pb-4"
                 [exchange]="ex"
                 [model]="body"
                 [fill]="fill()"

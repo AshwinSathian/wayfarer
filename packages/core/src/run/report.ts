@@ -98,22 +98,22 @@ export function junitXml(report: RunReport, info: RunInfo): string {
  */
 const REPORT_COLOURS = {
   light: {
-    canvas: "#FBFAF8",
-    panel: "#F6F5F2",
-    primary: "#26231E",
-    secondary: "#55524D",
-    tertiary: "#726F69",
-    line: "#DEDAD3",
+    canvas: "#F7FBFB",
+    panel: "#F0F7F7",
+    primary: "#1B2527",
+    secondary: "#485456",
+    tertiary: "#667274",
+    line: "#D0DEE0",
     error: "#904039",
   },
   dark: {
-    canvas: "#161513",
-    panel: "#22211E",
-    primary: "#EBE9E4",
-    secondary: "#C0BDB6",
-    tertiary: "#9A9790",
-    line: "#423F39",
-    error: "#FBA196",
+    canvas: "#101716",
+    panel: "#1B2322",
+    primary: "#E3ECED",
+    secondary: "#B3C1C2",
+    tertiary: "#8E9B9C",
+    line: "#374243",
+    error: "#FCA196",
   },
 } as const;
 

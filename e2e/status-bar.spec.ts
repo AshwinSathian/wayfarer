@@ -47,13 +47,13 @@ test("the window's colour follows the app's theme, from the first paint", async 
     page.evaluate(() =>
       [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => meta.getAttribute("content")),
     );
-  expect(await colours()).toEqual(["#FBFAF8", "#FBFAF8"]);
+  expect(await colours()).toEqual(["#F7FBFB", "#F7FBFB"]);
   await page
     .locator(".status-bar")
     .getByRole("button", { name: /^Theme: / })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  expect(await colours()).toEqual(["#161513", "#161513"]);
+  expect(await colours()).toEqual(["#101716", "#101716"]);
 });
 
 // Overhaul S3 (audit 21): the status bar says the setting, not what one send did, and whether the data is backed up.

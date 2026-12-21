@@ -284,7 +284,9 @@ pre,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  /* A minimum, and it wraps: with larger text the toolbar grows a row instead of cutting its words (WCAG 1.4.4). */
+  /* A minimum, and it wraps: with larger text the toolbar grows a row instead of cutting its words (WCAG 1.4.4).
+     48 px from 768 px: a control's height and 8 px each side (loupe, 2026-12-21: two rows of chrome before the
+     request); a phone keeps 56 for the thumb. */
   min-height: 56px;
   flex-wrap: wrap;
   padding: 0 20px;
@@ -295,6 +297,12 @@ pre,
   position: sticky;
   top: 0;
   z-index: 50;
+}
+
+@media (min-width: 48em) {
+  .ds-toolbar {
+    min-height: 48px;
+  }
 }
 
 /* Below the desktop width the toolbar shares the row with the pinned sidebar, or is on a phone. */

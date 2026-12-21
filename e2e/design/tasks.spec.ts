@@ -173,8 +173,9 @@ const TASKS: Task[] = [
     name: "Add an environment and switch to it",
     do: async (user) => {
       const { page } = user;
-      await user.click(button(page, "Environments"));
-      await user.click(button(page, "New environment").first());
+      // The toolbar's environment menu ends with New environment… (the Environments button left it in #807).
+      await user.click(page.getByRole("banner").getByRole("combobox", { name: "Environment" }));
+      await user.click(page.getByRole("option", { name: "New environment…" }));
       // The new environment is a row named in place, and Enter makes it (U-044).
       await user.type(page.locator("#new-env-name-input"), "Staging", false);
       await user.press("Enter");
@@ -193,8 +194,9 @@ const TASKS: Task[] = [
     do: async (user) => {
       const { page } = user;
       const passphrase = "correct horse battery staple";
-      await user.click(button(page, "Environments"));
-      await user.click(button(page, "New environment").first());
+      // The toolbar's environment menu ends with New environment… (the Environments button left it in #807).
+      await user.click(page.getByRole("banner").getByRole("combobox", { name: "Environment" }));
+      await user.click(page.getByRole("option", { name: "New environment…" }));
       // The new environment is a row named in place, and Enter makes it (U-044).
       await user.type(page.locator("#new-env-name-input"), "Prod", false);
       await user.press("Enter");

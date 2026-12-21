@@ -99,6 +99,15 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
   "Edit environments…", which opens the Environments tab.
 
+### Changed
+
+- **The greys are the brand's sea colour, not warm.** The surfaces and text were a warm grey (hue 84) that measured
+  within a hair of a common component kit's defaults, beside a teal route line that was the only colour of Wayfarer's
+  own. The neutrals now take the route's hue (205) at the same low chroma, in both themes: the light canvas is
+  `#F7FBFB` (was `#FBFAF8`), the dark one `#101716` (was `#161513`), and the text, lines, Send button, mark and app
+  icons follow. Every contrast ratio is solved again from the same targets, so no text reads less well than before.
+  The run report and the installed app's window colour match.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

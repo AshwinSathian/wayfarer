@@ -1,9 +1,9 @@
 {
-  "$description": "Wayfarer's dark theme: warm graphite, ink for chrome and actions, hue for protocol (methods, statuses) and the route (the brand hue, rationed). DTCG 2025.10; colours in OKLCH. The tokens with a com.wayfarer.derive extension have no hand-set value: packages/tokens/tokens.mjs solves them from this file's inputs and base's contrast targets.",
+  "$description": "Wayfarer's dark theme: sea-grey neutrals at the brand hue (205, chroma at most 0.015), ink for chrome and actions, hue for protocol (methods, statuses) and the route (the brand hue, rationed). DTCG 2025.10; colours in OKLCH. The tokens with a com.wayfarer.derive extension have no hand-set value: packages/tokens/tokens.mjs solves them from this file's inputs and base's contrast targets.",
   "$extensions": {
     "com.wayfarer.inputs": {
-      "hue": 84,
-      "chroma": 0.01
+      "hue": 205,
+      "chroma": 0.015
     }
   },
   "canvas": {
@@ -12,35 +12,35 @@
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.196091, 0.004248, 84.5908]
+        "components": [0.196091, 0.01, 190]
       }
     },
     "canvas-sidebar": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.178407, 0.002613, 67.6588]
+        "components": [0.178407, 0.009, 190]
       }
     },
     "canvas-panel": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.218127, 0.00414, 84.5884]
+        "components": [0.218127, 0.011, 190]
       }
     },
     "canvas-elevated": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.247717, 0.005756, 91.5971]
+        "components": [0.247717, 0.012, 190]
       }
     },
     "canvas-overlay": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.28089, 0.005586, 91.5728]
+        "components": [0.28089, 0.012, 190]
       }
     }
   },
@@ -54,7 +54,7 @@
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.31, 0.006, 84]
+        "components": [0.31, 0.013, 190]
       }
     },
     "surface-dialog": {
@@ -357,14 +357,14 @@
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.625638, 0.011953, 76.5537]
+        "components": [0.625638, 0.011953, 205]
       }
     },
     "method-head-fill": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.625638, 0.011953, 76.5537],
+        "components": [0.625638, 0.011953, 205],
         "alpha": 0.12
       }
     },
@@ -372,7 +372,7 @@
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.80277, 0.01395, 82.3983]
+        "components": [0.815, 0.01395, 205]
       }
     },
     "method-get": {

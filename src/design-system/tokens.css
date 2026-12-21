@@ -111,45 +111,45 @@
   --type-site-caption-tracking: 0.005em;
 
   /* canvas */
-  --canvas-app: #161513;
-  --canvas-sidebar: #121110;
-  --canvas-panel: #1B1A18;
-  --canvas-elevated: #22211E;
-  --canvas-overlay: #2A2926;
+  --canvas-app: #101716;
+  --canvas-sidebar: #0D1312;
+  --canvas-panel: #141C1B;
+  --canvas-elevated: #1B2322;
+  --canvas-overlay: #232B2A;
 
   /* surface */
   --surface-toolbar: var(--canvas-app);
-  --surface-overlay: #32302D;
+  --surface-overlay: #293332;
   --surface-dialog: var(--canvas-overlay);
 
   /* label */
-  --label-primary: #EBE9E4;
-  --label-secondary: #C0BDB6;
-  --label-tertiary: #9A9790;
+  --label-primary: #E3ECED;
+  --label-secondary: #B3C1C2;
+  --label-tertiary: #8E9B9C;
 
   /* ink */
   --ink: var(--label-primary);
   --on-ink: var(--canvas-app);
-  --ink-hover: #DDDAD3;
-  --ink-press: #CCC9C2;
+  --ink-hover: #CFDDDE;
+  --ink-press: #BFCCCE;
 
   /* control */
-  --ctl-boundary: #7C7973;
+  --ctl-boundary: #6F7C7D;
 
   /* fill */
-  --fill-secondary: rgba(235, 233, 228, 0.04);
-  --fill-primary: rgba(235, 233, 228, 0.07);
-  --fill-hover: rgba(235, 233, 228, 0.089);
-  --fill-active: rgba(235, 233, 228, 0.137);
-  --fill-selected: rgba(235, 233, 228, 0.112);
+  --fill-secondary: rgba(227, 236, 237, 0.039);
+  --fill-primary: rgba(227, 236, 237, 0.069);
+  --fill-hover: rgba(227, 236, 237, 0.088);
+  --fill-active: rgba(227, 236, 237, 0.135);
+  --fill-selected: rgba(227, 236, 237, 0.111);
 
   /* separator */
-  --separator: rgba(235, 233, 228, 0.098);
-  --separator-opaque: #423F39;
+  --separator: rgba(227, 236, 237, 0.097);
+  --separator-opaque: #374243;
 
   /* border */
-  --border-subtle: rgba(235, 233, 228, 0.056);
-  --border-strong: rgba(235, 233, 228, 0.098);
+  --border-subtle: rgba(227, 236, 237, 0.055);
+  --border-strong: rgba(227, 236, 237, 0.097);
 
   /* status */
   --status-info-fill: var(--fill-secondary);
@@ -158,45 +158,45 @@
   --status-success: #228B45;
   --status-success-fill: rgba(34, 139, 69, 0.1);
   --status-success-border: rgba(34, 139, 69, 0.28);
-  --status-warning: #A86C00;
-  --status-warning-fill: rgba(168, 108, 0, 0.1);
-  --status-warning-border: rgba(168, 108, 0, 0.28);
-  --status-error: #C3574E;
-  --status-error-fill: rgba(195, 87, 78, 0.1);
-  --status-error-border: rgba(195, 87, 78, 0.28);
+  --status-warning: #A86D00;
+  --status-warning-fill: rgba(168, 109, 0, 0.1);
+  --status-warning-border: rgba(168, 109, 0, 0.28);
+  --status-error: #C4584F;
+  --status-error-fill: rgba(196, 88, 79, 0.1);
+  --status-error-border: rgba(196, 88, 79, 0.28);
   --status-success-text: #80C98F;
-  --status-warning-text: #E6AE67;
-  --status-error-text: #FBA196;
+  --status-warning-text: #E6AF68;
+  --status-error-text: #FCA196;
 
   /* method */
-  --method-head: #8C8780;
-  --method-head-fill: rgba(140, 135, 128, 0.12);
-  --method-head-text: #C3BEB5;
-  --method-get: #0E8B4A;
-  --method-get-fill: rgba(14, 139, 74, 0.1);
+  --method-head: #808A8B;
+  --method-head-fill: rgba(128, 138, 139, 0.12);
+  --method-head-text: #B9C5C7;
+  --method-get: #118C4B;
+  --method-get-fill: rgba(17, 140, 75, 0.1);
   --method-post: #A66E00;
   --method-post-fill: rgba(166, 110, 0, 0.1);
-  --method-put: #7C6BC8;
-  --method-put-fill: rgba(124, 107, 200, 0.1);
+  --method-put: #7D6CC9;
+  --method-put-fill: rgba(125, 108, 201, 0.1);
   --method-patch: #B05B9F;
   --method-patch-fill: rgba(176, 91, 159, 0.1);
-  --method-delete: #C3574E;
-  --method-delete-fill: rgba(195, 87, 78, 0.1);
-  --method-options: #0E7EC4;
-  --method-options-fill: rgba(14, 126, 196, 0.1);
-  --method-get-text: #7BC993;
-  --method-post-text: #E4AF66;
-  --method-put-text: #BAAFFD;
-  --method-patch-text: #E9A2D9;
-  --method-delete-text: #FBA196;
-  --method-options-text: #78BFF9;
+  --method-delete: #C4584F;
+  --method-delete-fill: rgba(196, 88, 79, 0.1);
+  --method-options: #107FC5;
+  --method-options-fill: rgba(16, 127, 197, 0.1);
+  --method-get-text: #7CCA94;
+  --method-post-text: #E5B067;
+  --method-put-text: #BBB0FE;
+  --method-patch-text: #EAA2DA;
+  --method-delete-text: #FCA196;
+  --method-options-text: #79C0FA;
 
   /* scrollbar */
-  --scrollbar-thumb: rgba(235, 233, 228, 0.179);
-  --scrollbar-thumb-hover: rgba(235, 233, 228, 0.308);
+  --scrollbar-thumb: rgba(227, 236, 237, 0.177);
+  --scrollbar-thumb-hover: rgba(227, 236, 237, 0.308);
 
   /* selection */
-  --selection-bg: rgba(235, 233, 228, 0.197);
+  --selection-bg: rgba(227, 236, 237, 0.196);
   --selection-text: var(--label-primary);
 
   /* shadow */
@@ -216,10 +216,10 @@
   color-scheme: light;
 
   /* canvas */
-  --canvas-app: #FBFAF8;
-  --canvas-sidebar: #F4F3F0;
+  --canvas-app: #F7FBFB;
+  --canvas-sidebar: #EEF5F5;
   --canvas-panel: #FFFFFF;
-  --canvas-elevated: #F6F5F2;
+  --canvas-elevated: #F0F7F7;
   --canvas-overlay: #FFFFFF;
 
   /* surface */
@@ -228,33 +228,33 @@
   --surface-dialog: var(--canvas-overlay);
 
   /* label */
-  --label-primary: #26231E;
-  --label-secondary: #55524D;
-  --label-tertiary: #726F69;
+  --label-primary: #1B2527;
+  --label-secondary: #485456;
+  --label-tertiary: #667274;
 
   /* ink */
   --ink: var(--label-primary);
   --on-ink: var(--canvas-panel);
-  --ink-hover: #33312B;
-  --ink-press: #3E3B36;
+  --ink-hover: #283335;
+  --ink-press: #333E40;
 
   /* control */
-  --ctl-boundary: #908C86;
+  --ctl-boundary: #828F91;
 
   /* fill */
-  --fill-secondary: rgba(38, 35, 30, 0.042);
-  --fill-primary: rgba(38, 35, 30, 0.079);
-  --fill-hover: rgba(38, 35, 30, 0.105);
-  --fill-active: rgba(38, 35, 30, 0.172);
-  --fill-selected: rgba(38, 35, 30, 0.136);
+  --fill-secondary: rgba(27, 37, 39, 0.042);
+  --fill-primary: rgba(27, 37, 39, 0.079);
+  --fill-hover: rgba(27, 37, 39, 0.105);
+  --fill-active: rgba(27, 37, 39, 0.172);
+  --fill-selected: rgba(27, 37, 39, 0.136);
 
   /* separator */
-  --separator: rgba(38, 35, 30, 0.117);
-  --separator-opaque: #DEDAD3;
+  --separator: rgba(27, 37, 39, 0.117);
+  --separator-opaque: #D0DEE0;
 
   /* border */
-  --border-subtle: rgba(38, 35, 30, 0.061);
-  --border-strong: rgba(38, 35, 30, 0.117);
+  --border-subtle: rgba(27, 37, 39, 0.061);
+  --border-strong: rgba(27, 37, 39, 0.117);
 
   /* status */
   --status-info-fill: var(--fill-secondary);
@@ -263,53 +263,53 @@
   --status-success: #3C9F59;
   --status-success-fill: rgba(60, 159, 89, 0.1);
   --status-success-border: rgba(60, 159, 89, 0.28);
-  --status-warning: #C27E00;
-  --status-warning-fill: rgba(194, 126, 0, 0.1);
-  --status-warning-border: rgba(194, 126, 0, 0.28);
-  --status-error: #DA6C62;
-  --status-error-fill: rgba(218, 108, 98, 0.1);
-  --status-error-border: rgba(218, 108, 98, 0.28);
+  --status-warning: #C27F00;
+  --status-warning-fill: rgba(194, 127, 0, 0.1);
+  --status-warning-border: rgba(194, 127, 0, 0.28);
+  --status-error: #DB6C62;
+  --status-error-fill: rgba(219, 108, 98, 0.1);
+  --status-error-border: rgba(219, 108, 98, 0.28);
   --status-success-text: #1A6633;
   --status-warning-text: #7C4F00;
   --status-error-text: #904039;
 
   /* method */
-  --method-head: #8C8780;
-  --method-head-fill: rgba(140, 135, 128, 0.1);
-  --method-head-text: #57534C;
-  --method-get: #309F5D;
-  --method-get-fill: rgba(48, 159, 93, 0.1);
-  --method-post: #BF8000;
-  --method-post-fill: rgba(191, 128, 0, 0.1);
+  --method-head: #808A8B;
+  --method-head-fill: rgba(128, 138, 139, 0.1);
+  --method-head-text: #4C5657;
+  --method-get: #32A05E;
+  --method-get-fill: rgba(50, 160, 94, 0.1);
+  --method-post: #C08000;
+  --method-post-fill: rgba(192, 128, 0, 0.1);
   --method-put: #907FDF;
   --method-put-fill: rgba(144, 127, 223, 0.1);
-  --method-patch: #C66EB4;
-  --method-patch-fill: rgba(198, 110, 180, 0.1);
-  --method-delete: #DA6C62;
-  --method-delete-fill: rgba(218, 108, 98, 0.1);
-  --method-options: #2F92DA;
-  --method-options-fill: rgba(47, 146, 218, 0.1);
-  --method-get-text: #0E6636;
+  --method-patch: #C66FB4;
+  --method-patch-fill: rgba(198, 111, 180, 0.1);
+  --method-delete: #DB6C62;
+  --method-delete-fill: rgba(219, 108, 98, 0.1);
+  --method-options: #3193DB;
+  --method-options-fill: rgba(49, 147, 219, 0.1);
+  --method-get-text: #0F6737;
   --method-post-text: #7B5000;
-  --method-put-text: #5B4F94;
-  --method-patch-text: #824275;
+  --method-put-text: #5C4F95;
+  --method-patch-text: #824376;
   --method-delete-text: #904039;
   --method-options-text: #0F5D92;
 
   /* scrollbar */
-  --scrollbar-thumb: rgba(38, 35, 30, 0.235);
-  --scrollbar-thumb-hover: rgba(38, 35, 30, 0.407);
+  --scrollbar-thumb: rgba(27, 37, 39, 0.234);
+  --scrollbar-thumb-hover: rgba(27, 37, 39, 0.407);
 
   /* selection */
-  --selection-bg: rgba(38, 35, 30, 0.262);
+  --selection-bg: rgba(27, 37, 39, 0.262);
   --selection-text: var(--label-primary);
 
   /* shadow */
-  --shadow-overlay: 0 8px 28px 0 rgba(24, 22, 17, 0.1), 0 1px 3px 0 rgba(24, 22, 17, 0.06);
-  --shadow-dialog: 0 24px 64px 0 rgba(24, 22, 17, 0.14), 0 4px 16px 0 rgba(24, 22, 17, 0.08);
+  --shadow-overlay: 0 8px 28px 0 rgba(17, 23, 24, 0.1), 0 1px 3px 0 rgba(17, 23, 24, 0.06);
+  --shadow-dialog: 0 24px 64px 0 rgba(17, 23, 24, 0.14), 0 4px 16px 0 rgba(17, 23, 24, 0.08);
 
   /* scrim */
-  --scrim: rgba(24, 22, 17, 0.45);
+  --scrim: rgba(17, 23, 24, 0.45);
 
   /* route */
   --route: #008187;
@@ -320,110 +320,110 @@
 @media (prefers-contrast: more) {
   [data-theme="dark"],
   :root {
-    --label-primary: #FBFAF9;
-    --label-secondary: #E4E1DA;
-    --label-tertiary: #C0BDB6;
-    --ink-hover: #EBE9E4;
-    --ink-press: #DDDAD3;
-    --ctl-boundary: #9A9790;
-    --fill-secondary: rgba(251, 250, 249, 0.052);
-    --fill-primary: rgba(251, 250, 249, 0.091);
-    --fill-hover: rgba(251, 250, 249, 0.116);
-    --fill-active: rgba(251, 250, 249, 0.166);
-    --fill-selected: rgba(251, 250, 249, 0.147);
-    --separator: rgba(251, 250, 249, 0.147);
-    --separator-opaque: #4D4B45;
-    --border-subtle: rgba(251, 250, 249, 0.091);
-    --border-strong: rgba(251, 250, 249, 0.147);
-    --status-success: #47AA62;
-    --status-success-fill: rgba(71, 170, 98, 0.1);
-    --status-success-border: rgba(71, 170, 98, 0.28);
-    --status-warning: #CE8919;
-    --status-warning-fill: rgba(206, 137, 25, 0.1);
-    --status-warning-border: rgba(206, 137, 25, 0.28);
-    --status-error: #E6776C;
-    --status-error-fill: rgba(230, 119, 108, 0.1);
-    --status-error-border: rgba(230, 119, 108, 0.28);
-    --status-success-text: #DBFAE0;
-    --status-warning-text: #FFF0DE;
-    --status-error-text: #FFEFED;
-    --method-get: #3EAB68;
-    --method-get-fill: rgba(62, 171, 104, 0.1);
-    --method-post: #CB8A14;
-    --method-post-fill: rgba(203, 138, 20, 0.1);
-    --method-put: #9A8AEA;
-    --method-put-fill: rgba(154, 138, 234, 0.1);
-    --method-patch: #D179BE;
-    --method-patch-fill: rgba(209, 121, 190, 0.1);
-    --method-delete: #E6776C;
-    --method-delete-fill: rgba(230, 119, 108, 0.1);
-    --method-options: #3D9EE6;
-    --method-options-fill: rgba(61, 158, 230, 0.1);
-    --method-get-text: #D9FBE1;
-    --method-post-text: #FFF0DC;
-    --method-put-text: #F2F1FF;
-    --method-patch-text: #FFEDFA;
-    --method-delete-text: #FFEFED;
-    --method-options-text: #E7F4FF;
-    --scrollbar-thumb: rgba(251, 250, 249, 0.254);
-    --scrollbar-thumb-hover: rgba(251, 250, 249, 0.381);
-    --selection-bg: rgba(251, 250, 249, 0.228);
+    --label-primary: #FAFBFC;
+    --label-secondary: #D8E4E5;
+    --label-tertiary: #B3C1C2;
+    --ink-hover: #E3ECED;
+    --ink-press: #CFDDDE;
+    --ctl-boundary: #8E9B9C;
+    --fill-secondary: rgba(250, 251, 252, 0.051);
+    --fill-primary: rgba(250, 251, 252, 0.09);
+    --fill-hover: rgba(250, 251, 252, 0.115);
+    --fill-active: rgba(250, 251, 252, 0.165);
+    --fill-selected: rgba(250, 251, 252, 0.146);
+    --separator: rgba(250, 251, 252, 0.146);
+    --separator-opaque: #424E4F;
+    --border-subtle: rgba(250, 251, 252, 0.09);
+    --border-strong: rgba(250, 251, 252, 0.146);
+    --status-success: #48AB63;
+    --status-success-fill: rgba(72, 171, 99, 0.1);
+    --status-success-border: rgba(72, 171, 99, 0.28);
+    --status-warning: #CF8A1B;
+    --status-warning-fill: rgba(207, 138, 27, 0.1);
+    --status-warning-border: rgba(207, 138, 27, 0.28);
+    --status-error: #E7786D;
+    --status-error-fill: rgba(231, 120, 109, 0.1);
+    --status-error-border: rgba(231, 120, 109, 0.28);
+    --status-success-text: #DCFBE1;
+    --status-warning-text: #FFF1E0;
+    --status-error-text: #FFF0EE;
+    --method-get: #3FAC69;
+    --method-get-fill: rgba(63, 172, 105, 0.1);
+    --method-post: #CC8B16;
+    --method-post-fill: rgba(204, 139, 22, 0.1);
+    --method-put: #9B8BEB;
+    --method-put-fill: rgba(155, 139, 235, 0.1);
+    --method-patch: #D27AC0;
+    --method-patch-fill: rgba(210, 122, 192, 0.1);
+    --method-delete: #E7786D;
+    --method-delete-fill: rgba(231, 120, 109, 0.1);
+    --method-options: #3E9FE8;
+    --method-options-fill: rgba(62, 159, 232, 0.1);
+    --method-get-text: #DBFBE3;
+    --method-post-text: #FFF1DF;
+    --method-put-text: #F3F2FF;
+    --method-patch-text: #FFEFFB;
+    --method-delete-text: #FFF0EE;
+    --method-options-text: #E9F5FF;
+    --scrollbar-thumb: rgba(250, 251, 252, 0.254);
+    --scrollbar-thumb-hover: rgba(250, 251, 252, 0.382);
+    --selection-bg: rgba(250, 251, 252, 0.226);
     --route: #00DAE3;
     --route-fill: rgba(0, 218, 227, 0.1);
-    --route-text: #CCFBFD;
+    --route-text: #D0FBFD;
   }
 
   [data-theme="light"] {
-    --label-primary: #171410;
-    --label-secondary: #3E3B36;
-    --label-tertiary: #55524D;
-    --ink-hover: #292621;
-    --ink-press: #33312B;
-    --ctl-boundary: #726F69;
-    --fill-secondary: rgba(23, 20, 16, 0.057);
-    --fill-primary: rgba(23, 20, 16, 0.109);
-    --fill-hover: rgba(23, 20, 16, 0.145);
-    --fill-active: rgba(23, 20, 16, 0.219);
-    --fill-selected: rgba(23, 20, 16, 0.191);
-    --separator: rgba(23, 20, 16, 0.191);
-    --separator-opaque: #CCC8C2;
-    --border-subtle: rgba(23, 20, 16, 0.109);
-    --border-strong: rgba(23, 20, 16, 0.191);
+    --label-primary: #0C1618;
+    --label-secondary: #323E3F;
+    --label-tertiary: #485456;
+    --ink-hover: #1E282A;
+    --ink-press: #283335;
+    --ctl-boundary: #667274;
+    --fill-secondary: rgba(12, 22, 24, 0.057);
+    --fill-primary: rgba(12, 22, 24, 0.109);
+    --fill-hover: rgba(12, 22, 24, 0.144);
+    --fill-active: rgba(12, 22, 24, 0.219);
+    --fill-selected: rgba(12, 22, 24, 0.191);
+    --separator: rgba(12, 22, 24, 0.191);
+    --separator-opaque: #BECBCD;
+    --border-subtle: rgba(12, 22, 24, 0.109);
+    --border-strong: rgba(12, 22, 24, 0.191);
     --status-success: #0F803C;
     --status-success-fill: rgba(15, 128, 60, 0.1);
     --status-success-border: rgba(15, 128, 60, 0.28);
-    --status-warning: #9A6400;
-    --status-warning-fill: rgba(154, 100, 0, 0.1);
-    --status-warning-border: rgba(154, 100, 0, 0.28);
-    --status-error: #B84D45;
-    --status-error-fill: rgba(184, 77, 69, 0.1);
-    --status-error-border: rgba(184, 77, 69, 0.28);
+    --status-warning: #9B6400;
+    --status-warning-fill: rgba(155, 100, 0, 0.1);
+    --status-warning-border: rgba(155, 100, 0, 0.28);
+    --status-error: #B84E45;
+    --status-error-fill: rgba(184, 78, 69, 0.1);
+    --status-error-border: rgba(184, 78, 69, 0.28);
     --status-success-text: #003D18;
-    --status-warning-text: #4A2E00;
-    --status-error-text: #641815;
-    --method-get: #008043;
-    --method-get-fill: rgba(0, 128, 67, 0.1);
-    --method-post: #986500;
-    --method-post-fill: rgba(152, 101, 0, 0.1);
+    --status-warning-text: #4B2E00;
+    --status-error-text: #651815;
+    --method-get: #008143;
+    --method-get-fill: rgba(0, 129, 67, 0.1);
+    --method-post: #996500;
+    --method-post-fill: rgba(153, 101, 0, 0.1);
     --method-put: #7361BE;
     --method-put-fill: rgba(115, 97, 190, 0.1);
-    --method-patch: #A55095;
-    --method-patch-fill: rgba(165, 80, 149, 0.1);
-    --method-delete: #B84D45;
-    --method-delete-fill: rgba(184, 77, 69, 0.1);
+    --method-patch: #A55195;
+    --method-patch-fill: rgba(165, 81, 149, 0.1);
+    --method-delete: #B84E45;
+    --method-delete-fill: rgba(184, 78, 69, 0.1);
     --method-options: #0074B8;
     --method-options-fill: rgba(0, 116, 184, 0.1);
     --method-get-text: #003D1D;
     --method-post-text: #4A2E00;
-    --method-put-text: #38286A;
-    --method-patch-text: #581B4D;
-    --method-delete-text: #641815;
-    --method-options-text: #00365A;
-    --scrollbar-thumb: rgba(23, 20, 16, 0.347);
-    --scrollbar-thumb-hover: rgba(23, 20, 16, 0.482);
-    --selection-bg: rgba(23, 20, 16, 0.311);
+    --method-put-text: #38296A;
+    --method-patch-text: #581C4E;
+    --method-delete-text: #651815;
+    --method-options-text: #00375A;
+    --scrollbar-thumb: rgba(12, 22, 24, 0.347);
+    --scrollbar-thumb-hover: rgba(12, 22, 24, 0.481);
+    --selection-bg: rgba(12, 22, 24, 0.31);
     --route: #005A5E;
     --route-fill: rgba(0, 90, 94, 0.1);
-    --route-text: #003A3D;
+    --route-text: #003B3D;
   }
 }

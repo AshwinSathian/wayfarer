@@ -1,6 +1,11 @@
 import { spawn } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 
+/** The app's origin: 4200 locally and in CI, or the server BASE_URL names. */
+export function appOrigin(): string {
+  return new URL(test.info().project.use.baseURL ?? "http://localhost:4200").origin;
+}
+
 /** A Local Bridge of this test's own, on its own port, that allows the app's origin. */
 export interface TestBridge {
   url: string;
@@ -16,17 +21,7 @@ export async function startBridge(extra: string[] = []): Promise<TestBridge> {
   const token = "bridge-token-for-an-e2e-0123456789abcdef";
   const bridge = spawn(
     process.execPath,
-    [
-      "packages/bridge/bin/cli.js",
-      "--port",
-      String(port),
-      "--token",
-      token,
-      "--allow-origin",
-      // The app's origin: 4200 locally and in CI, or the server BASE_URL names.
-      new URL(test.info().project.use.baseURL ?? "http://localhost:4200").origin,
-      ...extra,
-    ],
+    ["packages/bridge/bin/cli.js", "--port", String(port), "--token", token, "--allow-origin", appOrigin(), ...extra],
     { stdio: ["ignore", "pipe", "inherit"] },
   );
   let printed = "";

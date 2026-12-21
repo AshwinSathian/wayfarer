@@ -2,6 +2,7 @@ import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { dumpIdb, expectProdParity, seedAndOpen, send } from "./support/app";
 import { ECHO } from "./support/echo";
+import { appOrigin } from "./support/bridge";
 
 // P4.7: OAuth 2.0 against the mock identity provider of the echo server, on
 // the production build under its own headers (so `Cross-Origin-Opener-Policy:
@@ -107,7 +108,7 @@ test("@claim:C-062 Authorization Code with PKCE: the sign-in window answers over
   await page.locator("#auth-oauth-token-url").fill(`${ECHO}/oauth/token`);
   await page.locator("#auth-oauth-client-id").fill("wayfarer-e2e");
   await page.locator("#auth-oauth-scope").fill("read");
-  await expect(page.locator(".oauth-redirect-uri")).toHaveValue("http://localhost:4200/app/oauth/callback");
+  await expect(page.locator(".oauth-redirect-uri")).toHaveValue(`${appOrigin()}/app/oauth/callback`);
   await expect(status(page)).toContainText("No token yet.");
 
   const authorize = context.waitForEvent("request", (request) => request.url().startsWith(`${ECHO}/oauth/authorize`));
@@ -120,7 +121,7 @@ test("@claim:C-062 Authorization Code with PKCE: the sign-in window answers over
   if (!popup.isClosed()) await popup.waitForEvent("close");
   const asked = new URL((await authorize).url()).searchParams;
   expect(asked.get("response_type")).toBe("code");
-  expect(asked.get("redirect_uri")).toBe("http://localhost:4200/app/oauth/callback");
+  expect(asked.get("redirect_uri")).toBe(`${appOrigin()}/app/oauth/callback`);
   expect(asked.get("code_challenge_method")).toBe("S256");
   expect(asked.get("code_challenge")).toMatch(/^[A-Za-z0-9_-]{43}$/);
   expect(asked.get("state")).toMatch(/^[0-9a-f-]{36}$/);
@@ -128,7 +129,7 @@ test("@claim:C-062 Authorization Code with PKCE: the sign-in window answers over
   expect(tokens).toHaveLength(1);
   expect(tokens[0]).toMatchObject({
     grant_type: "authorization_code",
-    redirect_uri: "http://localhost:4200/app/oauth/callback",
+    redirect_uri: `${appOrigin()}/app/oauth/callback`,
     client_id: "wayfarer-e2e",
   });
   expect(tokens[0]["code_verifier"]).toMatch(/^[A-Za-z0-9._~-]{43,128}$/);
@@ -375,7 +376,7 @@ test("through the Local Bridge the same token endpoint answers, and the token re
   const token = "bridge-token-for-the-oauth-e2e-0123456789";
   const bridge = spawn(
     process.execPath,
-    ["packages/bridge/bin/cli.js", "--port", String(port), "--token", token, "--allow-origin", "http://localhost:4200"],
+    ["packages/bridge/bin/cli.js", "--port", String(port), "--token", token, "--allow-origin", appOrigin()],
     { stdio: ["ignore", "pipe", "inherit"] },
   );
   try {

@@ -63,7 +63,8 @@ What each task ends on, and how it gets there:
   been made again.
 - **3.** An environment made while none is in use is the one in use (a
   first one already was; now any is), so the toolbar's select is
-  not part of the task: Environments, New environment, the name, Enter,
+  not part of the task: the environment menu, New environment… (it was the
+  toolbar's Environments button, then New environment, until #807), the name, Enter,
   Add variable, the variable's name (the caret is already there),
   a click into the value and the value: 8. Before, the script also opened
   the select and chose the environment already in use (2), and clicked

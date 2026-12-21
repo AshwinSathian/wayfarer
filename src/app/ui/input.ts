@@ -14,7 +14,7 @@ import { Directive, HostAttributeToken, inject } from "@angular/core";
  * area grows with its text (`field-sizing`), so its `rows` are its least
  * height: `--ui-rows` hands them to `input.css`.
  *
- * A monospace field holds wire text (an address, a header, a variable), so
+ * A monospace field holds text a server reads (an address, a header, a variable), so
  * it tells the browser not to complete, capitalise, correct or spell-check
  * it, unless the template chose otherwise (the method's `characters`).
  */
@@ -23,10 +23,10 @@ import { Directive, HostAttributeToken, inject } from "@angular/core";
   host: {
     class: "ui-input",
     "[style.--ui-rows]": "rows",
-    "[attr.autocomplete]": "wire ? (autocomplete ?? 'off') : autocomplete",
-    "[attr.autocapitalize]": "wire ? (autocapitalize ?? 'off') : autocapitalize",
-    "[attr.autocorrect]": "wire ? (autocorrect ?? 'off') : autocorrect",
-    "[attr.spellcheck]": "wire ? (spellcheck ?? 'false') : spellcheck",
+    "[attr.autocomplete]": "mono ? (autocomplete ?? 'off') : autocomplete",
+    "[attr.autocapitalize]": "mono ? (autocapitalize ?? 'off') : autocapitalize",
+    "[attr.autocorrect]": "mono ? (autocorrect ?? 'off') : autocorrect",
+    "[attr.spellcheck]": "mono ? (spellcheck ?? 'false') : spellcheck",
   },
 })
 export class UiInput {
@@ -35,7 +35,7 @@ export class UiInput {
   protected readonly autocapitalize = attribute("autocapitalize");
   protected readonly autocorrect = attribute("autocorrect");
   protected readonly spellcheck = attribute("spellcheck");
-  protected readonly wire = /\b(font-mono|type-mono-[\w-]+)\b/.test(attribute("class") ?? "");
+  protected readonly mono = /\b(font-mono|type-mono-[\w-]+)\b/.test(attribute("class") ?? "");
 }
 
 function attribute(name: string): string | null {

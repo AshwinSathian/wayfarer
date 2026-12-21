@@ -68,9 +68,9 @@ describe("UiInput", () => {
     fixture.destroy();
   });
 
-  // A wire value is text a server reads: a browser that offers its own history of addresses over it, capitalises its
+  // A monospace value is text a server reads: a browser that offers its own history of addresses over it, capitalises its
   // first letter on a phone or underlines {{baseUrl}} as a misspelling is changing or hiding what will be sent.
-  it("tells the browser a monospace field holds wire text, and leaves words and a field's own choice alone", async () => {
+  it("tells the browser a monospace field holds text a server reads, and leaves words and a field's own choice alone", async () => {
     const { fixture, el } = await setup();
     for (const id of ["field", "lines"]) {
       expect(el(id).getAttribute("autocomplete")).toBe("off");

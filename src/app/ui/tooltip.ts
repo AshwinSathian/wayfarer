@@ -19,6 +19,17 @@ const GAP = 8;
 /** Time for the pointer to travel from the host onto the tooltip. */
 const HIDE_DELAY_MS = 80;
 
+/**
+ * Hover waits before the first tooltip, so a pointer crossing a row of icon buttons on its way somewhere does not
+ * flash each one; once a tooltip has shown, its neighbours show at once until none has shown for `warmMs`.
+ * Keyboard focus never waits. A record, not constants, so that a test can set the wait to nothing.
+ */
+export const tooltipTiming = { showMs: 400, warmMs: 600 };
+/** When a tooltip was last open (now, while one is). */
+let warmAt = -Infinity;
+let openCount = 0;
+const warm = (): boolean => openCount > 0 || performance.now() - warmAt < tooltipTiming.warmMs;
+
 export type TooltipPosition = "above" | "below";
 
 /**
@@ -47,8 +58,9 @@ export function placeTooltip(
 /**
  * A tooltip (WAI-ARIA's pattern, D3.3h): text, or a card of a template, in
  * the platform's `popover`, in the top layer and placed against its host.
- * It shows on hover, not for a touch, and on focus from the keyboard, not
- * a click's or code's. It stays while the pointer is on it, moves with its
+ * It shows on hover, not for a touch, after a wait unless another tooltip
+ * has just shown (`tooltipTiming`), and at once on focus from the
+ * keyboard, not a click's or code's. It stays while the pointer is on it, moves with its
  * host on a scroll, and goes on leave, blur, a press on the host and
  * Escape. Escape is heard in the capture phase and not
  * stopped: a menu trigger stops it on its button, and a dialog the tooltip
@@ -72,7 +84,7 @@ export function placeTooltip(
   selector: "[uiTooltip]",
   host: {
     "(pointerenter)": "pointerEnter($event)",
-    "(pointerleave)": "hideSoon()",
+    "(pointerleave)": "pointerLeave()",
     "(pointerdown)": "hide()",
   },
 })
@@ -87,6 +99,7 @@ export class UiTooltip {
   readonly popover: HTMLElement = document.createElement("div");
   private card: EmbeddedViewRef<unknown> | null = null;
   private hideTimer: ReturnType<typeof setTimeout> | undefined;
+  private showTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly onKeydown = (event: KeyboardEvent): void => {
     if (event.key === "Escape") this.hide();
   };
@@ -137,11 +150,20 @@ export class UiTooltip {
   }
 
   protected pointerEnter(event: PointerEvent): void {
-    if (event.pointerType !== "touch") this.show();
+    if (event.pointerType === "touch") return;
+    clearTimeout(this.showTimer);
+    if (warm() || this.popover.matches(":popover-open")) this.show();
+    else this.showTimer = setTimeout(() => this.show(), tooltipTiming.showMs);
+  }
+
+  protected pointerLeave(): void {
+    clearTimeout(this.showTimer);
+    this.hideSoon();
   }
 
   show(): void {
     clearTimeout(this.hideTimer);
+    clearTimeout(this.showTimer);
     const content = this.uiTooltip();
     if (!content || this.popover.matches(":popover-open")) return;
     if (content instanceof TemplateRef) {
@@ -154,6 +176,7 @@ export class UiTooltip {
     // before the dialog holds it.
     (this.host.closest("dialog") ?? document.body).append(this.popover);
     this.popover.showPopover();
+    openCount++;
     this.place();
     document.addEventListener("keydown", this.onKeydown, true);
     document.addEventListener("scroll", this.onScroll, true);
@@ -181,9 +204,14 @@ export class UiTooltip {
 
   hide(): void {
     clearTimeout(this.hideTimer);
+    clearTimeout(this.showTimer);
     document.removeEventListener("keydown", this.onKeydown, true);
     document.removeEventListener("scroll", this.onScroll, true);
-    if (this.popover.matches(":popover-open")) this.popover.hidePopover();
+    if (this.popover.matches(":popover-open")) {
+      this.popover.hidePopover();
+      openCount--;
+      warmAt = performance.now();
+    }
     if (this.card) {
       this.card.destroy();
       this.card = null;

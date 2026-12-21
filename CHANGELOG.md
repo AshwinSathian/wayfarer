@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **On a touch screen a tapped button or row no longer stays highlighted.** A touch screen keeps the last tapped
+  element "under the pointer" until the next tap, so its hover fill stayed. Hover fills now apply only where the
+  pointer can hover.
+
 - **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
   browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
   `{{baseUrl}}` as a misspelling. Every such field now turns those off.

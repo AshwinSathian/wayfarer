@@ -38,9 +38,14 @@
   opacity: 1;
 }
 
-.ui-checkbox:hover,
 .ui-checkbox:focus {
   border-color: var(--label-secondary);
+}
+
+@media (hover: hover) {
+  .ui-checkbox:hover {
+    border-color: var(--label-secondary);
+  }
 }
 
 .ui-checkbox:checked {

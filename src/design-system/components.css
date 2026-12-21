@@ -525,8 +525,10 @@ pre,
   border-bottom: none;
 }
 
-.ds-table tr:hover {
-  background: var(--fill-hover);
+@media (hover: hover) {
+  .ds-table tr:hover {
+    background: var(--fill-hover);
+  }
 }
 
 /* A column's name is Wayfarer's word, not the wire's: the text face (U-181). */

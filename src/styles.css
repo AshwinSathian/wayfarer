@@ -143,8 +143,10 @@ body {
   transition: background-color var(--dur-quick) var(--ease-standard);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-thumb-hover);
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
 }
 
 /* ── Selection ──────────────────────────────────────────── */

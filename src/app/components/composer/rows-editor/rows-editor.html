@@ -1,25 +1,23 @@
-<div class="flex flex-col gap-2">
-  <!-- A placeholder goes once the field holds text: each column keeps a caption, over its field and wrapping as the
-       rows do. Wrapped, the Value caption goes onto a second line, which the box's one line clips, and Name stands
-       over both. Hidden from assistive technology: each field has its own name. -->
+<!-- One table of name and value rows (loupe, 2026-12-21): a header that names the columns, a row as tall as a small
+     control, the cells divided by lines, and the way to add a row as the table's last row. It was a form: two boxed
+     36 px fields a row with gaps between, 52 px a row, and a button under the list. -->
+<div class="rows-grid" [class.rows-grid-switches]="switches()">
+  <!-- Hidden from assistive technology: each field has its own name. Stacked (a narrow pane), Name stands over both. -->
   @if (items().length) {
-  <div class="rows-captions flex items-start gap-3" aria-hidden="true">
+  <div class="rows-head rows-captions" aria-hidden="true">
     @if (switches()) {
-    <span class="w-[22px] shrink-0"></span>
+    <span class="rows-switch"></span>
     }
-    <div class="flex max-h-[var(--type-footnote-line)] min-w-0 flex-1 flex-wrap gap-x-3 overflow-hidden">
-      <span class="ds-form-label type-footnote mb-0 min-w-0 flex-1 basis-40">Name</span>
-      <span class="ds-form-label type-footnote mb-0 min-w-0 flex-1 basis-48">Value</span>
-    </div>
+    <span class="rows-head-cell type-footnote">Name</span>
+    <span class="rows-head-cell rows-head-value type-footnote">Value</span>
+    <span class="rows-end"></span>
   </div>
   }
   <!-- By place, not by object: a list that is replaced (a request is opened) would otherwise destroy and rebuild every row (NG0956). -->
   @for (item of items(); track $index; let index = $index) {
-  <!-- Wraps by its own room, not by the window's width: beside the pinned sidebar the composer is 391 px. The switch
-       stands outside the part that wraps, as tall as a field, so a wrapped value lines up under its name. -->
-  <div class="flex items-start gap-3">
+  <div class="rows-row">
     @if (switches()) {
-    <span class="flex h-[var(--ctl-height-lg)] shrink-0 items-center">
+    <span class="rows-switch">
       <input
         type="checkbox"
         uiCheckbox
@@ -29,43 +27,37 @@
       />
     </span>
     }
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
-      <input
-        class="font-mono min-w-0 flex-1 basis-40"
-        uiInput
-        placeholder="Name"
-        #nameField
-        [ngModel]="item.key"
-        (ngModelChange)="rename(item, $event)"
-        [attr.aria-label]="title() + ' name, ' + (index + 1) + ' of ' + items().length"
-      />
-      <!-- The value and its remove button wrap together: the button never stands on a line alone. -->
-      <div class="flex min-w-0 flex-1 basis-48 items-center gap-2">
-        <input
-          class="font-mono min-w-0 flex-1"
-          uiInput
-          placeholder="Value"
-          [(ngModel)]="item.value"
-          (ngModelChange)="itemChange.emit()"
-          [attr.aria-label]="'Value of ' + (item.key || 'this ' + noun())"
-        />
-        <!-- Grey until hovered: red is for the one destructive action in view, not one on every row (U-018). -->
-        <button
-          uiButton="icon"
-          class="btn-plain"
-          type="button"
-          [attr.aria-label]="'Remove ' + (item.key || 'this ' + noun())"
-          (click)="remove.emit(index)"
-          ><app-icon name="close"
-        /></button>
-      </div>
-    </div>
+    <input
+      class="rows-cell rows-name font-mono"
+      uiInput
+      placeholder="Name"
+      #nameField
+      [ngModel]="item.key"
+      (ngModelChange)="rename(item, $event)"
+      [attr.aria-label]="title() + ' name, ' + (index + 1) + ' of ' + items().length"
+    />
+    <input
+      class="rows-cell rows-value font-mono"
+      uiInput
+      placeholder="Value"
+      [(ngModel)]="item.value"
+      (ngModelChange)="itemChange.emit()"
+      [attr.aria-label]="'Value of ' + (item.key || 'this ' + noun())"
+    />
+    <!-- Grey until hovered: red is for the one destructive action in view, not one on every row (U-018). -->
+    <span class="rows-end">
+      <button
+        uiButton="icon"
+        class="btn-plain btn-sm"
+        type="button"
+        [attr.aria-label]="'Remove ' + (item.key || 'this ' + noun())"
+        (click)="remove.emit(index)"
+        ><app-icon name="close" class="icon-sm"
+      /></button>
+    </span>
   </div>
   }
-
-  <div class="pt-2">
-    <button uiButton="filled" class="btn-secondary" type="button" [attr.aria-label]="addLabel()" (click)="addRow()"
-      ><app-icon name="add" /> {{ addLabel() }}</button
-    >
-  </div>
+  <button class="rows-add" type="button" [attr.aria-label]="addLabel()" (click)="addRow()"
+    ><app-icon name="add" class="icon-sm" /> {{ addLabel() }}</button
+  >
 </div>

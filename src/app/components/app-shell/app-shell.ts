@@ -25,6 +25,7 @@ function paletteGroupOf(id: string): PaletteGroup {
 
 /** The toolbar select's last item, which is not an environment. */
 const NEW_ENVIRONMENT = "\u0000new-environment";
+const EDIT_ENVIRONMENTS = "\u0000edit-environments";
 
 /** "today", "1 day ago", "3 days ago": how long since a backup, for the status bar. */
 function daysAgo(time: number): string {
@@ -208,6 +209,8 @@ export class AppShell implements OnInit {
       ...envs.map((env) => ({ label: env.name, value: env.meta.id })),
       // The way to make the first one, and another (audit 20): the select with nothing in it led nowhere.
       { label: "New environment…", value: NEW_ENVIRONMENT },
+      // The toolbar's Environments button was this select's neighbour and said the same (loupe, 2026-12-21).
+      { label: "Edit environments…", value: EDIT_ENVIRONMENTS },
     ]);
     this.selectedEnvironmentId.set(this.environmentsService.activeEnvironment()?.meta.id ?? null);
   });
@@ -872,10 +875,10 @@ export class AppShell implements OnInit {
     this.backup.lastBackup() ? "Data and storage settings" : statusBar.backup.tip,
   );
 
-  /** The toolbar select's choice: an environment, or the item that opens Environments at a new one's name. */
+  /** The toolbar select's choice: an environment, or the items that open Environments (at a new one's name). */
   protected chooseEnvironment(id: string | null): void {
-    if (id === NEW_ENVIRONMENT) {
-      this.environmentsService.newRequested.set(true);
+    if (id === NEW_ENVIRONMENT || id === EDIT_ENVIRONMENTS) {
+      if (id === NEW_ENVIRONMENT) this.environmentsService.newRequested.set(true);
       this.openEnvironmentsTab();
       return;
     }

@@ -92,6 +92,13 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   focused and selected in the tree, and an environment on its row; after an import's Undo focus goes back to where
   it was. The palette's way to a request or folder that was already selected moved no focus either; it does now.
 
+### Changed
+
+- **The toolbar is shorter, and Environments is in the environment menu.** On a laptop the bar across the top was
+  56 px tall and held an Environments button beside the environment menu that opened the same tab. The bar is now
+  48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with
+  "Edit environments…", which opens the Environments tab.
+
 ## [3.6.2] - 2026-12-19
 
 Fixes from a review of the app and the site: input methods, keyboard focus, a run's results, cURL's `-k`, and the website's focus and large text.

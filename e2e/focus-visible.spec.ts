@@ -103,7 +103,8 @@ for (const forcedColors of [false, true]) {
     await page.locator("#creation-name-input").fill("Focus");
     await page.getByRole("button", { name: "Create", exact: true }).click();
     await expect(page.locator("#creation-name-input")).toHaveCount(0);
-    await page.locator("input.address-url").fill(`${ECHO}/echo`);
+    // A query gives the Params tab a row, whose ticked checkbox drew nothing when focused (loupe, 2026-12-21).
+    await page.locator("input.address-url").fill(`${ECHO}/echo?focus=1`);
     await page.getByRole("button", { name: "Send request" }).click();
     await expect(page.locator(".status-badge")).toHaveText("200", { timeout: 15_000 });
     expect(await stopsWithNoChange(page)).toEqual([]);
@@ -120,3 +121,39 @@ for (const forcedColors of [false, true]) {
     expect(await stopsWithNoChange(page)).toEqual([]);
   });
 }
+
+// The edge is drawn in the frame focus arrives: it faded in over 120 ms, so a fast Tab past a control showed nothing
+// there, and a check made at once (loupe's) read no focus at all.
+test("@claim:C-097 the focus edge is drawn at once, not faded in", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/app/");
+  await page.locator("input.address-url").fill(`${ECHO}/echo`);
+  await page.keyboard.press("Tab");
+  const shadow = await page.getByRole("button", { name: "Send request" }).evaluate(
+    (button: HTMLElement) =>
+      new Promise<string>((done) => {
+        button.focus();
+        requestAnimationFrame(() => done(getComputedStyle(button).boxShadow));
+      }),
+  );
+  expect(shadow).toMatch(/ 2px inset|inset .* 2px/);
+});
+
+// A ticked box is filled with ink, so an inset ink edge drew nothing on it (WCAG 2.4.7, loupe F7).
+test("@claim:C-097 a ticked checkbox shows that it has focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/app/");
+  await page.locator("input.address-url").fill(`${ECHO}/echo?focus=1`);
+  const box = page.locator("app-params-panel input.ui-checkbox").first();
+  await expect(box).toBeChecked();
+  await page.keyboard.press("Tab");
+  await page.mouse.move(1, 1);
+  const area = await box.boundingBox();
+  if (!area) throw new Error("the checkbox has no box");
+  const clip = { x: area.x - 4, y: area.y - 4, width: area.width + 8, height: area.height + 8 };
+  const rest = await page.screenshot({ clip });
+  await box.evaluate((element: HTMLElement) => element.focus());
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  expect((await page.screenshot({ clip })).equals(rest)).toBe(false);
+});

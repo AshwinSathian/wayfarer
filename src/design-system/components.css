@@ -329,9 +329,7 @@ pre,
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--canvas-elevated);
-  transition:
-    border-color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard);
+  transition: border-color var(--dur-quick) var(--ease-standard);
 }
 
 .address-bar .address-method {

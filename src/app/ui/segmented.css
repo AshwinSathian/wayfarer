@@ -34,8 +34,7 @@
   cursor: pointer;
   transition:
     background var(--dur-quick) var(--ease-standard),
-    color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard);
+    color var(--dur-quick) var(--ease-standard);
 }
 
 /* The chosen option is a filled ink segment, as Send is and a checked box: it reads at a glance, in both themes

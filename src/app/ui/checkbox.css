@@ -1,7 +1,9 @@
 /* The platform's checkbox (UiCheckbox, D3.3l) with none of the browser's
    look: a 16 px box in a 22 px slot, as Material's was (it had the box
    in the slot's top left corner; here it is in the middle). The global
-   :focus-visible rule (styles.css) draws its focus ring, 2 px off the box. */
+   focus edge (styles.css) leaves inputs out: a ticked box is filled with
+   ink, so an inset ink edge drew nothing on it. Its focus is an edge of
+   ink 2 px round the box, inside the slot's 3 px margin. */
 .ui-checkbox {
   display: inline-grid;
   flex: 0 0 16px;
@@ -44,6 +46,11 @@
 .ui-checkbox:checked {
   border-color: var(--ink);
   background: var(--ink);
+}
+
+.ui-checkbox:focus-visible {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 .ui-checkbox {

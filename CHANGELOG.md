@@ -94,6 +94,17 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Changed
 
+- **A response's body starts higher.** In a 1440 by 900 window the body started 157 px under the response's top, at
+  y = 380: the status line was 49 px, and 18 px of padding stood under each row of tabs. The status line is 45 px, the
+  padding under the tabs 12 px, the tabs themselves 4 px shorter, and the page's top margin 8 px; the body starts 135 px
+  under the response's top, at y = 346. A test holds it there.
+
+- **An environment's variables are a table, like a request's params and headers.** Each variable was a boxed form
+  row with two outlined buttons and a gap around it, and Add variable was a full-width button under the list. The
+  rows are now 29 px, in one bordered table with Name and Value over the columns, the lock and remove buttons in the
+  last column, and Add variable as the table's last row. A secret's value says "Secret stored" in its cell, and the
+  Reveal link no longer has the browser's button border.
+
 - **The toolbar is shorter, and Environments is in the environment menu.** On a laptop the bar across the top was
   56 px tall and held an Environments button beside the environment menu that opened the same tab. The bar is now
   48 px from 768 px wide up (56 px on a phone, where it holds the menu button), and the environment menu ends with

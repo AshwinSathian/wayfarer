@@ -181,6 +181,27 @@ test.describe("Resizable composer/response layout (desktop)", () => {
     expect(Math.abs(add!.x - first!.x)).toBeLessThanOrEqual(40);
   });
 
+  test("an environment's variables are the same table, with the lock and remove buttons in its last column", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await seedAndOpen(page, { a: "1", b: "2", c: "3" }, { method: "GET", url: `${ECHO}/echo` });
+    await openEnvironments(page);
+    const pane = page.getByRole("region", { name: "Environments", exact: true });
+    const name = (n: number) => pane.getByRole("textbox", { name: `Variable name, ${n} of 3` }).boundingBox();
+    const [first, second, third] = await Promise.all([name(1), name(2), name(3)]);
+    expect(second!.y - first!.y).toBeLessThanOrEqual(30);
+    expect(third!.y - second!.y).toBeLessThanOrEqual(30);
+    const add = await pane.getByRole("button", { name: "Add variable" }).boundingBox();
+    expect(add!.y - third!.y).toBeLessThanOrEqual(30);
+    const [lock, remove] = await Promise.all([
+      pane.getByRole("button", { name: "Mark a as secret" }).boundingBox(),
+      pane.getByRole("button", { name: "Remove a" }).boundingBox(),
+    ]);
+    expect(Math.abs(lock!.y + lock!.height / 2 - (first!.y + first!.height / 2))).toBeLessThanOrEqual(1);
+    expect(remove!.x).toBeGreaterThan(lock!.x);
+  });
+
   // D3.3e: in a 390 px window the export's three choices ran past the dialog's edge, and
   // "Plain text" was cut off; fitted to the dialog by clipping, "With the vault" lost its edge.
   for (const width of [360, 390]) {
@@ -759,7 +780,11 @@ test.describe("the response's height", () => {
   });
 
   // U-030 of docs/design/audit.md: the status, the tabs and the body's tools took 310 px before the body.
-  test("the body starts within 240 px of the response's top: one status line, one row of tools", async ({ page }) => {
+  // The frame's room budget (loupe F3, 2026-12-21): the body started at y = 478 in a 1440 by 900 window, 157 px under
+  // the response's top, behind a 49 px status line and 18 px of padding under each row of tabs.
+  test("the body starts within 140 px of the response's top, and by y = 350: one status line, one row of tools", async ({
+    page,
+  }) => {
     await page.route("https://fills.test/**", (route) =>
       route.fulfill({
         status: 200,
@@ -776,10 +801,12 @@ test.describe("the response's height", () => {
     const editor = viewer.locator("app-json-editor");
     await expect(editor).toBeVisible();
     const top = (await viewer.boundingBox())?.y ?? 0;
-    expect(((await editor.boundingBox())?.y ?? 0) - top).toBeLessThanOrEqual(240);
+    const body = (await editor.boundingBox())?.y ?? 0;
+    expect(body - top).toBeLessThanOrEqual(140);
+    expect(body).toBeLessThanOrEqual(350);
     // The status line is one line: the status and every fact share a row.
     const status = await viewer.locator(".response-status").boundingBox();
-    expect(status?.height ?? 0).toBeLessThanOrEqual(56);
+    expect(status?.height ?? 0).toBeLessThanOrEqual(48);
   });
 });
 

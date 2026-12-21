@@ -49,7 +49,7 @@ test("a click on an environment variable's chip opens the environments with that
   const dialog = page.getByRole("region", { name: "Environments", exact: true });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("input[placeholder='Name']")).toHaveValue("host");
-  await expect(dialog.locator(".ring-2")).toHaveCount(1);
+  await expect(dialog.locator(".rows-row-focused")).toHaveCount(1);
 });
 
 // U-060 and D4.11's AC (DQ9): the editor writes as it goes. Whichever way it is left, the edit is there when it opens again.

@@ -9,6 +9,10 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Fixed
 
+- **Moving the pointer across the toolbar no longer flashes every tooltip.** A tooltip showed the moment the
+  pointer touched its button, so crossing a row of icon buttons on the way somewhere lit each one in turn. The first
+  tooltip now waits 0.4 seconds; once one has shown, its neighbours show at once. Keyboard focus never waits.
+
 - **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
   alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.
 

@@ -12,6 +12,12 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 - **The browser leaves addresses, headers and variables as typed.** Fields that hold text a server reads let the
   browser offer its own history of addresses, capitalise the first letter on a phone keyboard and underline
   `{{baseUrl}}` as a misspelling. Every such field now turns those off.
+- **A ticked checkbox shows when it has keyboard focus.** A ticked box is filled with ink, and the focus edge was
+  ink drawn inside it, so Tab onto a ticked box (a parameter's, a setting's) changed nothing on screen. Focus is now
+  an ink edge round the box.
+
+- **The focus edge is there the moment focus arrives.** It faded in over 120 ms, so a quick Tab past a control
+  showed little or nothing. Hover still fades; focus does not.
 
 - **Params, Headers and a form body name their columns.** A row's name and value were labelled by their placeholders
   alone, which go as soon as something is typed. A Name and a Value caption now stand over the rows.

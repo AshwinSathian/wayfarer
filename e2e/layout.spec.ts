@@ -922,3 +922,29 @@ test("on a phone Environments and History are named rows of the drawer, not tool
   await page.getByRole("dialog", { name: "Navigation" }).getByRole("button", { name: "History", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "History", exact: true })).toBeVisible();
 });
+
+// Firefox draws no ::-webkit-scrollbar, so it drew its own default bar (12 to 17 px on Windows and Linux) in every
+// pane where Chromium and WebKit draw 5 px, and a pane's width differed by engine (loupe, 2026-12-21). Playwright's
+// Firefox hides every scrollbar itself (a computed "none"), so this reads the rule the page gives it.
+test("Firefox is given a thin scrollbar in the app's colours, and the other engines keep theirs", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/app/");
+  await expect(page.locator("input.address-url")).toBeVisible();
+  const rule = await page.evaluate(() => {
+    for (const sheet of Array.from(document.styleSheets))
+      for (const outer of Array.from(sheet.cssRules))
+        if (outer instanceof CSSSupportsRule && CSS.supports(outer.conditionText))
+          for (const inner of Array.from(outer.cssRules))
+            if (inner instanceof CSSStyleRule && inner.style.getPropertyValue("scrollbar-width"))
+              return {
+                width: inner.style.getPropertyValue("scrollbar-width"),
+                color: inner.style.getPropertyValue("scrollbar-color"),
+              };
+    return null;
+  });
+  if (browserName === "firefox") expect(rule).toEqual({ width: "thin", color: "var(--scrollbar-thumb) transparent" });
+  // Chromium drops its ::-webkit-scrollbar look once either property is set.
+  else expect(rule).toBeNull();
+});

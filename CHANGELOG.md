@@ -94,6 +94,11 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
 
 ### Changed
 
+- **A response's body starts higher.** In a 1440 by 900 window the body started 157 px under the response's top, at
+  y = 380: the status line was 49 px, and 18 px of padding stood under each row of tabs. The status line is 45 px, the
+  padding under the tabs 12 px, the tabs themselves 4 px shorter, and the page's top margin 8 px; the body starts 135 px
+  under the response's top, at y = 346. A test holds it there.
+
 - **An environment's variables are a table, like a request's params and headers.** Each variable was a boxed form
   row with two outlined buttons and a gap around it, and Add variable was a full-width button under the list. The
   rows are now 29 px, in one bordered table with Name and Value over the columns, the lock and remove buttons in the
@@ -111,6 +116,15 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   no entrance since the motion review, and is drawn in the frame it is ready; it now says so, and its test fails on a
   fade. The roadmap said the type keeps 0 and O, or l and 1, apart: that is true of the monospaced face used for
   addresses, values and bodies, not of the text face (whose I and l are the same), and it now says which.
+
+### Changed
+
+- **The greys are the brand's sea colour, not warm.** The surfaces and text were a warm grey (hue 84) that measured
+  within a hair of a common component kit's defaults, beside a teal route line that was the only colour of Wayfarer's
+  own. The neutrals now take the route's hue (205) at the same low chroma, in both themes: the light canvas is
+  `#F7FBFB` (was `#FBFAF8`), the dark one `#101716` (was `#161513`), and the text, lines, Send button, mark and app
+  icons follow. Every contrast ratio is solved again from the same targets, so no text reads less well than before.
+  The run report and the installed app's window colour match.
 
 ## [3.6.2] - 2026-12-19
 

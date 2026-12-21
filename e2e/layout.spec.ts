@@ -780,7 +780,11 @@ test.describe("the response's height", () => {
   });
 
   // U-030 of docs/design/audit.md: the status, the tabs and the body's tools took 310 px before the body.
-  test("the body starts within 240 px of the response's top: one status line, one row of tools", async ({ page }) => {
+  // The frame's room budget (loupe F3, 2026-12-21): the body started at y = 478 in a 1440 by 900 window, 157 px under
+  // the response's top, behind a 49 px status line and 18 px of padding under each row of tabs.
+  test("the body starts within 140 px of the response's top, and by y = 350: one status line, one row of tools", async ({
+    page,
+  }) => {
     await page.route("https://fills.test/**", (route) =>
       route.fulfill({
         status: 200,
@@ -797,10 +801,12 @@ test.describe("the response's height", () => {
     const editor = viewer.locator("app-json-editor");
     await expect(editor).toBeVisible();
     const top = (await viewer.boundingBox())?.y ?? 0;
-    expect(((await editor.boundingBox())?.y ?? 0) - top).toBeLessThanOrEqual(240);
+    const body = (await editor.boundingBox())?.y ?? 0;
+    expect(body - top).toBeLessThanOrEqual(140);
+    expect(body).toBeLessThanOrEqual(350);
     // The status line is one line: the status and every fact share a row.
     const status = await viewer.locator(".response-status").boundingBox();
-    expect(status?.height ?? 0).toBeLessThanOrEqual(56);
+    expect(status?.height ?? 0).toBeLessThanOrEqual(48);
   });
 });
 

@@ -13,6 +13,9 @@ and this project intends to adhere to [Semantic Versioning](https://semver.org/s
   element "under the pointer" until the next tap, so its hover fill stayed. Hover fills now apply only where the
   pointer can hover.
 
+- **Firefox draws thin scrollbars in the app's colours.** Only Chromium and Safari were given the 5 px bar;
+  Firefox drew its own, up to 17 px wide on Windows and Linux, in every pane, so a pane was narrower there.
+
 - **Moving the pointer across the toolbar no longer flashes every tooltip.** A tooltip showed the moment the
   pointer touched its button, so crossing a row of icon buttons on the way somewhere lit each one in turn. The first
   tooltip now waits 0.4 seconds; once one has shown, its neighbours show at once. Keyboard focus never waits.

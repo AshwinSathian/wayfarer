@@ -128,6 +128,16 @@ body {
 }
 
 /* ── Scrollbar ──────────────────────────────────────────── */
+/* Firefox draws no ::-webkit-scrollbar: it gets the standard properties, a thin bar in the same colours, so a pane is
+   about as wide in the three engines. Only there: Chromium drops its ::-webkit-scrollbar rules once scrollbar-width or
+   scrollbar-color is set, and its bar would grow from 5 px to its own thin one. */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;

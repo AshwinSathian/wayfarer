@@ -190,7 +190,8 @@ summary:focus-visible,
   }
 }
 
-/* Controls fade their colours on hover and focus. Nothing else has a colour
+/* Controls fade their colours on hover. The focus edge (a box-shadow) is not in the list: it is drawn in the frame
+   focus arrives, or a quick Tab past a control showed nothing there. Nothing else has a colour
    transition, so a theme change is instant (docs/design/motion.md). */
 button,
 a,
@@ -201,6 +202,5 @@ textarea {
     background-color var(--dur-quick) var(--ease-standard),
     border-color var(--dur-quick) var(--ease-standard),
     color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard),
     opacity var(--dur-quick) var(--ease-standard);
 }

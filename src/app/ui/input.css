@@ -21,9 +21,7 @@
   font-weight: 400;
   line-height: var(--type-callout-line);
   vertical-align: middle;
-  transition:
-    border-color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard);
+  transition: border-color var(--dur-quick) var(--ease-standard);
 }
 
 /* No grip: Chromium's and Firefox's own was the browser's look (U-179). The box grows with its text instead, from

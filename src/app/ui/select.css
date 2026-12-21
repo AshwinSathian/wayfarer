@@ -16,9 +16,7 @@
   cursor: pointer;
   user-select: none;
   vertical-align: middle;
-  transition:
-    border-color var(--dur-quick) var(--ease-standard),
-    box-shadow var(--dur-quick) var(--ease-standard);
+  transition: border-color var(--dur-quick) var(--ease-standard);
 }
 
 .ui-select:hover {

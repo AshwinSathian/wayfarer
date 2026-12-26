@@ -18,11 +18,11 @@
     "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/vite": "4.3.5",
     "github-slugger": "2.0.0",
-    "marked": "18.4.2",
+    "marked": "18.4.4",
     "pagefind": "^1.6.0",
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "astro": "7.5.2"
+    "astro": "7.5.3"
   }
 }

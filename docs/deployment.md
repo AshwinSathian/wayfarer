@@ -27,13 +27,13 @@ deploys a green CI run's artifact without rebuilding, and only when an
 `e2e.yml` run of the same commit passed in all three engines (a run with
 `engines` set to one browser is green too, and does not count):
 
-1. records the live version (the rollback target);
+1. checks that production answers and has a version to go back to;
 2. `wrangler versions upload` (not live yet), tagged with the commit;
 3. runs the `@smoke` tests against the version's preview URL in 3 browsers;
    if they fail, the workflow stops and **production is untouched**;
 4. `wrangler versions deploy <id>@100%`;
 5. runs `@smoke` against production; if they fail, `wrangler rollback` to
-   the version from step 1 and opens a `prod-down` issue.
+   the version before (see below) and opens a `prod-down` issue.
 
 `ci_run_id` picks a specific CI run (default: the latest green run on
 `main`). `drill_failing_smoke` makes step 3 fail on purpose, to prove that a
@@ -94,7 +94,9 @@ npm run deploy
 if the commit has no green CI run on `main` or no E2E run that passed in all
 three engines. It downloads the files that CI built and E2E tested, uploads
 them, runs `@smoke` on the preview URL, promotes the version and runs `@smoke`
-on production. If that fails it rolls back and exits 1.
+on production. If that fails it rolls back and exits 1. Both ways
+go back to the deployment just before this one, and only while this one is live:
+after somebody else's deploy they say what is live and leave it.
 
 CI's `dist` artifact is kept 14 days. For an older commit, run `ci.yml` again
 (`gh run rerun`), then `e2e.yml`. The

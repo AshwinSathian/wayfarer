@@ -11,18 +11,23 @@ const ENGINES = ["chromium", "firefox", "webkit"];
 
 function deploy(
   t,
-  { engines = ENGINES, ci = '[{"databaseId":7}]', dirty = "", bad = "nothing", account = "acc" } = {},
+  { race = "nothing", engines = ENGINES, ci = '[{"databaseId":7}]', dirty = "", bad = "nothing", account = "acc" } = {},
 ) {
   const root = mkdtempSync(join(tmpdir(), "wayfarer-deploy-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, "scripts"));
   mkdirSync(join(root, "bin"));
-  copyFileSync(new URL("deploy.sh", import.meta.url), join(root, "scripts/deploy.sh"));
+  for (const f of ["deploy.sh", "rollback-target.mjs"])
+    copyFileSync(new URL(f, import.meta.url), join(root, "scripts", f));
+  writeFileSync(join(root, "live"), "old\n");
   writeFileSync(join(root, "package.json"), '{"version":"3.6.2"}');
   const jobs = JSON.stringify({ jobs: engines.map((e) => ({ name: `E2E (${e})`, conclusion: "success" })) });
   const stub = `#!/bin/bash
 echo "\${0##*/} $*" >> "${root}/calls"
 call="\${0##*/} $* $BASE_URL"
+[[ "$call" == curl* ]] && call=curl
+# Where somebody else deploys, once.
+if [[ "$call" == *${race}* ]] && ! grep -q theirs "${root}/live"; then echo theirs >> "${root}/live"; fi
 [[ "$call" == *${bad}* ]] && exit 1
 case "$call" in
   "git status"*) printf '%s' '${dirty}' ;;
@@ -32,10 +37,12 @@ case "$call" in
   "gh run view 8 --json jobs"*) echo '${jobs}' ;;
   "gh run download"*) mkdir -p dist/deploy ;;
   "npx wrangler deployments status"*) echo '{"versions":[{"version_id":"old","percentage":100}]}' ;;
+  "npx wrangler deployments list"*) awk '{ printf "%s{\\"created_on\\":\\"2026-12-29T00:00:%02dZ\\",\\"versions\\":[{\\"version_id\\":\\"%s\\",\\"percentage\\":100}]}", (NR > 1 ? "," : "["), NR, $1 } END { print "]" }' "${root}/live" ;;
+  "npx wrangler versions deploy"*) echo new >> "${root}/live" ;;
   "npx wrangler versions upload"*) echo '{"type":"version-upload","version_id":"new","preview_url":"https://p.test"}' > "$WRANGLER_OUTPUT_FILE_PATH" ;;
 esac
 `;
-  for (const name of ["git", "gh", "npx"]) {
+  for (const name of ["git", "gh", "npx", "curl"]) {
     writeFileSync(join(root, "bin", name), stub);
     chmodSync(join(root, "bin", name), 0o755);
   }
@@ -68,6 +75,7 @@ test("nothing is uploaded from a changed checkout, or without a green CI run and
     [{ ci: "[]" }, /no green CI run/],
     [{ engines: ["chromium"] }, /gh workflow run e2e.yml/],
     [{ bad: '"deployments status"' }, /./],
+    [{ bad: "curl" }, /can't be reached/],
   ]) {
     const run = deploy(t, how);
     assert.equal(run.status, 1, JSON.stringify(how));
@@ -88,4 +96,14 @@ test("a production that fails goes back to the version before", (t) => {
   assert.equal(run.status, 1);
   assert.match(run.stderr, /back on old/);
   assert.equal(run.changes.at(-1), "npx wrangler rollback old");
+});
+
+test("a deploy that landed after ours stays, and one that landed before ours is what we go back to", (t) => {
+  const bad = "https://wayfarer.ashwinsathian.com";
+  const after = deploy(t, { bad, race: bad });
+  assert.equal(after.status, 1);
+  assert.match(after.stderr, /live is theirs@100%/);
+  assert.equal(after.changes.at(-1), "npx wrangler versions deploy new@100%");
+  const during = deploy(t, { bad, race: "https://p.test" });
+  assert.equal(during.changes.at(-1), "npx wrangler rollback theirs");
 });

@@ -33,8 +33,9 @@ gh run download "$ci" -n dist -D dist
 gh run view "$e2e" --json databaseId,headSha,createdAt --jq '{run: .databaseId, commit: .headSha, date: .createdAt}' >dist/deploy/ci-run.json
 npx playwright install chromium firefox webkit
 
-before=$(npx wrangler deployments status --json | pick 'r.versions?.toSorted((a, b) => b.percentage - a.percentage)[0]?.version_id')
-[[ -n "$before" ]] || fail "wrangler names no live version, so there is nothing to go back to"
+[[ -n "$(npx wrangler deployments status --json | pick 'r.versions?.[0]?.version_id')" ]] || fail "wrangler names no live version, so there is nothing to go back to"
+# Any answer will do. Without one the smoke would fail for the network's sake, and take a good version down.
+curl -sS -o /dev/null --max-time 20 --retry 2 "$PROD_URL" || fail "$PROD_URL can't be reached from here, so nothing was uploaded"
 
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
@@ -57,9 +58,11 @@ smoke_production() {
   fi
 }
 if npx wrangler versions deploy "$id@100%" --yes --message "promote v$version" && smoke_production; then
-  echo "deploy: v$version ($id) is live and passed @smoke; the version before was $before"
+  echo "deploy: v$version ($id) is live and passed @smoke"
   exit 0
 fi
+before=$(npx wrangler deployments list --json | node scripts/rollback-target.mjs "$id") ||
+  fail "v$version ($id) failed, and nothing was rolled back, because it is not what is live (above)"
 npx wrangler rollback "$before" --yes --message "production smoke of v$version failed" ||
   fail "production failed and so did the rollback: npx wrangler rollback $before"
 fail "production failed @smoke, so it is back on $before"

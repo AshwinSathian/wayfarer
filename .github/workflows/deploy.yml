@@ -107,8 +107,7 @@ jobs:
             --jq '{run: .databaseId, commit: .headSha, date: .createdAt}' > dist/deploy/ci-run.json
           cat dist/deploy/ci-run.json
 
-      - name: Record the live version (rollback target)
-        id: previous
+      - name: Production has a version to go back to, and answers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -118,8 +117,9 @@ jobs:
             const s = require("./status.json");
             const live = [...(s.versions ?? [])].sort((a, b) => b.percentage - a.percentage)[0];
             if (!live?.version_id) { console.error("No live version found", s); process.exit(1); }
-            console.log(`version_id=${live.version_id}`);
-          ' >> "$GITHUB_OUTPUT"
+            console.log("live now:", live.version_id);
+          '
+          curl -sS -o /dev/null --max-time 20 --retry 2 "$PROD_URL"
 
       - name: Upload version (not live)
         id: upload
@@ -175,12 +175,20 @@ jobs:
           fi
 
       - name: Roll back
+        id: rollback
         if: failure() && steps.promote.outcome == 'success'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PREVIOUS: ${{ steps.previous.outputs.version_id }}
+          OURS: ${{ steps.upload.outputs.version_id }}
         run: |
+          # `npm run deploy` on a computer is outside this workflow's concurrency group, so look at what is live now.
+          # The script comes from the workflow's commit: the one that is deployed may be older.
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:scripts/rollback-target.mjs" > "$RUNNER_TEMP/rollback-target.mjs"
+          npx wrangler deployments list --json > "$RUNNER_TEMP/deployments.json"
+          PREVIOUS=$(node "$RUNNER_TEMP/rollback-target.mjs" "$OURS" < "$RUNNER_TEMP/deployments.json")
+          echo "version_id=$PREVIOUS" >> "$GITHUB_OUTPUT"
           npx wrangler rollback "$PREVIOUS" --yes --message "auto-rollback: production smoke failed (run $GITHUB_RUN_ID)"
 
       - name: Open a prod-down issue
@@ -188,12 +196,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.run.outputs.sha }}
-          PREVIOUS: ${{ steps.previous.outputs.version_id }}
+          RESULT: ${{ steps.rollback.outcome == 'success' && format('rolled back to {0}', steps.rollback.outputs.version_id) || 'NOT rolled back, see the run' }}
         run: |
           gh label create prod-down -R "$GITHUB_REPOSITORY" --color B60205 --description "Production is failing smoke tests" --force
           gh issue create -R "$GITHUB_REPOSITORY" --label prod-down \
-            --title "Deploy of $SHA failed production smoke; rolled back" \
-            --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Rolled back to version $PREVIOUS."
+            --title "Deploy of $SHA failed production smoke; $RESULT" \
+            --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Result: $RESULT."
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

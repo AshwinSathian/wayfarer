@@ -64,6 +64,7 @@ Thumbs.db
 # Claude Code local state
 /.claude/worktrees
 /.claude/settings.local.json
+/CLAUDE.local.md
 bundle-report.json
 /screens
 

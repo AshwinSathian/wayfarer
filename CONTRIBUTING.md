@@ -103,9 +103,9 @@ When contributing:
   `src/app/components/composer/` may not pass 400 lines (ESLint), and a
   composer template stays under 250.
 - **Styling** is Tailwind CSS 4 utilities over the design system, with no
-  Tailwind reset. See "Styling and layout" in [`CLAUDE.md`](CLAUDE.md) before
+  Tailwind reset. See [`.claude/rules/styling.md`](.claude/rules/styling.md) before
   touching `src/styles.css`, `--ctl-*` colours or a breakpoint. Nothing may
-  be wider than the window from 360 px up; an e2e test checks it.
+  be wider than the window from 320 px up; an e2e test checks it.
 - **No guards for environments the app cannot run in** (`typeof window`,
   `typeof Worker`, a `structuredClone` fallback). It is a browser app on
   current browsers.
@@ -114,10 +114,10 @@ When contributing:
   colors/spacing.
 - **Widgets are the app's own** (Angular Material is gone): the composite widgets on Angular Aria, the
   others on the platform's own elements, each in `src/app/ui` with its own
-  styles and none of the browser's look. "The platform" and "Angular Aria"
-  in [`CLAUDE.md`](CLAUDE.md) have the markup for each widget and the places
-  where it differs from what a test or a user expects; read the entry for a
-  widget before using it.
+  styles and none of the browser's look. The comment at the top of each file
+  has the widget's markup and where it differs from what a test or a user
+  expects; read it before using the widget. The traps they share are in
+  [`.claude/rules/ui.md`](.claude/rules/ui.md).
 
 ## Tests
 

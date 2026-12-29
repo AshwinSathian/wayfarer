@@ -8,8 +8,8 @@ lives in [`wrangler.jsonc`](../wrangler.jsonc).
 
 ## How it ships
 
-Production ships by hand today: [Manual deploy](#manual-deploy), from a
-laptop logged in to Cloudflare with `wrangler login`. `deploy.yml` below
+Production ships today with `npm run deploy` ([below](#deploy-from-a-computer)),
+from a computer logged in to Cloudflare with `wrangler login`. `deploy.yml`
 needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets
 ([One-time setup](#one-time-setup-owner)), which the repository does not
 have yet, and has not run without them.
@@ -52,7 +52,8 @@ production every 6 hours in 3 browsers and opens (or comments on) a
 2. GitHub → Settings → Secrets and variables → Actions → add
    `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID`.
 3. GitHub → Settings → Environments → create `production` (the deploy job
-   uses it). Optionally add yourself as a required reviewer.
+   uses it), without a required reviewer: the checks and the rollback guard
+   a deploy, and nobody has to be there for it.
 
 Two repository variables (Settings → Secrets and variables → Actions →
 Variables) stage the rollout, because the Cloudflare changes are scheduled
@@ -61,12 +62,9 @@ last:
 | Variable | Set to `true` when | Until then |
 |---|---|---|
 | `ZONE_HARDENED` | the zone changes in [`runbook.md`](runbook.md#cloudflare-zone) are done | deploy and synthetic skip the `no-edge-injection` test, with a warning; the zone still injects scripts, which the CSP blocks |
-| `SYNTHETIC_ENABLED` | production runs a release CI built (by `deploy.yml`, or by hand from CI's `dist` artifact) | the 6-hourly schedule does nothing; manual runs still work |
+| `SYNTHETIC_ENABLED` | production runs a release CI built (by `deploy.yml` or `npm run deploy`) | the 6-hourly schedule does nothing; manual runs still work |
 
-The manual procedure below is how production ships until those secrets are
-set.
-
-## Manual deploy
+## Deploy from a computer
 
 ### Prerequisites (once)
 
@@ -81,96 +79,37 @@ set.
   export CLOUDFLARE_ACCOUNT_ID=<the account that owns the wayfarer Worker>
   ```
 
-### 1. Preflight
+### Ship
 
 From a worktree of the release tag, not a checkout with other work in it:
 
 ```bash
 git worktree add ../wayfarer-deploy v1.x.y && cd ../wayfarer-deploy
-git status --short                          # must print nothing
-CI_RUN=$(gh run list --workflow ci.yml --commit "$(git rev-parse HEAD)" --status success \
-  --limit 1 --json databaseId --jq '.[0].databaseId')
-test -n "$CI_RUN" || { echo "no green ci.yml run for HEAD"; exit 1; }
-npm ci                                      # wrangler and Playwright
-gh run download "$CI_RUN" -n dist -D dist   # the files CI built and e2e.yml tested
+npm ci            # wrangler and Playwright
+npm run deploy
 ```
 
-Deploy only a commit whose CI run and E2E run are green, and only from a
-clean tree. CI's `dist` artifact is kept 14 days; past that, `npm run
-build` makes the files again from the same commit, but they are not the
-bytes that were tested. The
+[`scripts/deploy.sh`](../scripts/deploy.sh) takes the same steps as
+`deploy.yml`. It stops before it uploads anything if the tree has changes, or
+if the commit has no green CI run on `main` or no E2E run that passed in all
+three engines. It downloads the files that CI built and E2E tested, uploads
+them, runs `@smoke` on the preview URL, promotes the version and runs `@smoke`
+on production. If that fails it rolls back and exits 1.
+
+CI's `dist` artifact is kept 14 days. For an older commit, run `ci.yml` again
+(`gh run rerun`), then `e2e.yml`. The
 deployed files are exactly what is in `dist/deploy`: the site at its root,
 the app under `app/`, and `version.json`, the release they are (the
 synthetic monitor runs that release's tests). `deploy.yml` adds one file
 beside them, `ci-run.json`: the E2E run they passed (where the `@claim` tests
-run), its commit and its date, which the claims page (`/docs/claims/`) shows on each claim's row. A
-deploy by hand writes the same file, from the green E2E run of the commit it
-deploys:
-
-```bash
-RUN=
-for id in $(gh run list --workflow e2e.yml --commit "$(git rev-parse HEAD)" --status success \
-  --limit 20 --json databaseId --jq '.[].databaseId'); do
-  n=$(gh run view "$id" --json jobs --jq '[.jobs[] | select(.name | test("^E2E \\((chromium|firefox|webkit)\\)$")) | select(.conclusion == "success")] | length')
-  [ "$n" = 3 ] && { RUN=$id; break; }
-done
-test -n "$RUN" || { echo "no e2e.yml run of HEAD passed in all three engines: run it first"; exit 1; }
-gh run view "$RUN" --json databaseId,headSha,createdAt \
-  --jq '{run: .databaseId, commit: .headSha, date: .createdAt}' > dist/deploy/ci-run.json
-cat dist/deploy/ci-run.json
-```
-
+run), its commit and its date, which the claims page (`/docs/claims/`) shows on each claim's row.
 Without it the claims page says it was not deployed from a CI run.
-
-Optional local check, with production's headers applied (Playwright serves
-`dist/deploy` through `e2e/support/prod-server.mjs` itself, and builds only
-when there is none):
-
-```bash
-CI=1 npx playwright test
-```
-
-### 2. Upload a version (not live yet)
-
-```bash
-npx wrangler versions upload --message "v$(node -p 'require("./package.json").version') $(git rev-parse --short HEAD)"
-```
-
-This prints a **Version ID** and a **Version Preview URL** (`*.workers.dev`).
-Production traffic still goes to the previous version.
-
-Check the preview before promoting it:
-
-```bash
-PREVIEW=https://<preview-url-from-the-output>
-curl -sI "$PREVIEW/app/" | grep -i content-security-policy     # the app's CSP from _headers
-BASE_URL="$PREVIEW" npx playwright test --grep @smoke
-```
 
 The preview runs on `workers.dev`, outside the `ashwinsathian.com` zone,
 so zone features (Web Analytics, Bot Fight Mode) don't apply there. The
-`no-edge-injection` test only means something on the custom domain (step 4).
+`no-edge-injection` test only means something on the custom domain.
 
-### 3. Promote
-
-```bash
-npx wrangler versions deploy <version-id>@100% --message "promote v1.x.y"
-```
-
-(`npx wrangler deploy` does upload and promote in one step. Use it only when
-you're skipping the preview check on purpose.)
-
-### 4. Verify production
-
-```bash
-curl -sI https://wayfarer.ashwinsathian.com/ | grep -iE 'content-security-policy|nel|report-to'
-curl -s https://wayfarer.ashwinsathian.com/app/ | grep -oE 'main-[A-Z0-9]+\.js'   # same name as dist/deploy/app/index.html
-BASE_URL=https://wayfarer.ashwinsathian.com npx playwright test --grep @smoke
-```
-
-Then open Settings in the live app and check the version.
-
-### 5. Roll back if anything is wrong
+### Roll back later
 
 ```bash
 npx wrangler deployments list            # find the previous version ID

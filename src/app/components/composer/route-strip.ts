@@ -126,7 +126,7 @@ export class RouteStrip {
 
   constructor() {
     // The segment runs along the line only for a send that takes longer than RUN_AFTER_MS, and stops at the
-    // request's timeout, if it has one: a loop that ends (CLAUDE.md, Styling).
+    // request's timeout, if it has one: a loop that ends (.claude/rules/styling.md).
     effect((onCleanup) => {
       if (!this.store.loadingState()) {
         this.slow.set(false);

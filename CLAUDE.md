@@ -46,10 +46,18 @@ browser tests: `e2e.yml` is run by hand (maintainer, 2026-10-26), so your local
 run is the only one a PR gets. For CSS, layout, a template, a transport or the
 service worker, run the affected specs in all three engines.
 
-A session ends when its PRs are merged and `gh workflow run e2e.yml` on `main`
-is green. Start it once `ci.yml` is green for that commit, since it tests that
-run's build. Fix what is red in a new PR. `deploy.yml` refuses a commit without
-a green `e2e.yml` run. Merging to `main` deploys nothing.
+Merge your own PR when its required checks are green and a review of its diff has
+no open finding: `gh pr merge --merge`, never `--admin`. A session ends when its
+PRs are merged and `gh workflow run e2e.yml` on `main` is green (35 minutes).
+Start it once `ci.yml` is green for that commit, since it tests that run's build.
+Fix what is red in a new PR.
+
+Merging deploys nothing. To ship, after that green `e2e.yml` run, check that commit
+out clean, run `npm ci`, set `CLOUDFLARE_ACCOUNT_ID` and run `npm run deploy`. It
+refuses a commit without both runs, tests the preview before production, and rolls
+back if production fails its smoke. No step waits for the maintainer.
+`deploy.yml` does the same once the repository has a Cloudflare token
+(`docs/deployment.md`).
 
 Run `npm ci` after switching to a branch whose `package.json` differs, and in
 every new worktree: it also writes `packages/core/src/scripting/vm-libs`, and
@@ -130,8 +138,9 @@ These can be broken from any file.
   a series merges, merge `main` into the others and rerun their suites.
 - Before merging your own PR, read its diff looking for a reason to reject it:
   plain-http origins, stored data, imported files, the three browsers.
-- A PR that changes security posture, stored data or public claims waits for the
-  maintainer unless they have said otherwise for the session.
+- A PR that changes security posture, stored data or public claims gets a second
+  review before it merges, by an agent that did not write it and is given the diff
+  without your conclusion. Say in the PR what it found.
 - Stage files by name: `git add -A` has committed test screenshots here.
 - Run the command behind a claim in a changelog entry or PR body and quote it.
 - Close a Dependabot PR that a hand-made update supersedes, with the reason.

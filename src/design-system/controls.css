@@ -3,7 +3,7 @@
    Markup: native elements plus the directives in src/app/ui/.
    ============================================================ */
 
-/* Control colours, from the design tokens in both themes (CLAUDE.md): the
+/* Control colours, from the design tokens in both themes (.claude/rules/styling.md): the
    primary is the ink (DQ11: chrome and actions carry no hue), a neutral is a
    label or a fill, and nothing here is a colour of its own. */
 [data-theme="dark"],

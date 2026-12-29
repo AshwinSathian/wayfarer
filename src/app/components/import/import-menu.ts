@@ -30,7 +30,7 @@ export class ImportMenu {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /**
-   * Aria's trigger takes Escape on its button and stops it, also with the menu closed (CLAUDE.md, Angular Aria). A
+   * Aria's trigger takes Escape on its button and stops it, also with the menu closed (.claude/rules/ui.md). A
    * dialog around the menu (Settings) must still hear it: the key goes on from the host's parent, as a new event.
    * With the menu open, focus is in its items and not on this button, so this is only a closed menu's key.
    */

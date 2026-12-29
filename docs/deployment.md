@@ -81,18 +81,19 @@ last:
 
 ### Ship
 
-From a worktree of the release tag, not a checkout with other work in it:
+From any checkout; what is in it doesn't matter:
 
 ```bash
-git worktree add ../wayfarer-deploy v1.x.y && cd ../wayfarer-deploy
-npm ci            # wrangler and Playwright
-npm run deploy
+npm run deploy              # origin/main
+npm run deploy -- v1.x.y    # an older tag or commit on main
 ```
 
+It takes more than ten minutes, so an agent starts it in the background.
+
 [`scripts/deploy.sh`](../scripts/deploy.sh) takes the same steps as
-`deploy.yml`. It stops before it uploads anything if the tree has changes, or
-if the commit has no green CI run on `main` or no E2E run that passed in all
-three engines. It downloads the files that CI built and E2E tested, uploads
+`deploy.yml`, in a worktree of its own with its own install. It stops before it
+uploads anything if the commit has no green CI run on `main` or no E2E run that
+passed in all three engines. It downloads the files that CI built and E2E tested, uploads
 them, runs `@smoke` on the preview URL, promotes the version and runs `@smoke`
 on production. If that fails it rolls back and exits 1. Both ways
 go back to the deployment just before this one, and only while this one is live:

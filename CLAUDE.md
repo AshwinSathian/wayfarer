@@ -52,9 +52,9 @@ PRs are merged and `gh workflow run e2e.yml` on `main` is green (35 minutes).
 Start it once `ci.yml` is green for that commit, since it tests that run's build.
 Fix what is red in a new PR.
 
-Merging deploys nothing. To ship, after that green `e2e.yml` run, check that commit
-out clean, run `npm ci`, set `CLOUDFLARE_ACCOUNT_ID` and run `npm run deploy`. It
-refuses a commit without both runs, tests the preview before production, and rolls
+Merging deploys nothing. To ship, after that green `e2e.yml` run, set
+`CLOUDFLARE_ACCOUNT_ID` and run `npm run deploy` in the background (it outlasts a
+ten-minute limit). It ships origin/main from any checkout, refuses a commit without both runs, tests the preview before production, and rolls
 back if production fails its smoke. No step waits for the maintainer.
 `deploy.yml` does the same once the repository has a Cloudflare token
 (`docs/deployment.md`).

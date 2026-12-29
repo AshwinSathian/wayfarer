@@ -94,7 +94,7 @@ test("a bare form control takes the font of the text around it, not the browser'
   expect(fonts).toEqual(["BUTTON 17px true", "INPUT 17px true", "SELECT 17px true", "TEXTAREA 17px true"]);
 });
 
-// The final pass (L-8 to L-10): the wire's face is never under 13 px (CLAUDE.md, U-151). A `font-mono` span inside
+// The final pass (L-8 to L-10): the wire's face is never under 13 px (.claude/rules/styling.md, U-151). A `font-mono` span inside
 // 12 px text inherited 12 px: the exchange record's host and reported words, the bridge's command, History's status.
 for (const id of ["response-error", "history", "response-headers", "run"] as const) {
   test(`no JetBrains Mono text is under 13 px: ${id}`, async ({ page }) => {

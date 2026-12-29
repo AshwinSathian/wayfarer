@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ECHO } from "./support/echo";
 
-// WCAG 2.4.7: where the keyboard is, shows. The app draws no focus ring (CLAUDE.md), so each control draws its own
+// WCAG 2.4.7: where the keyboard is, shows. The app draws no focus ring (.claude/rules/styling.md), so each control draws its own
 // change: a field's edge, a row's fill, an inset edge for a button, a tab or a splitter. This holds every control the
 // keyboard can reach: focused from the keyboard, its box must not look as it does at rest. (loupe's review of 3.5.0
 // found 14 of 43 stops of the first-run screen identical, by pixels.)
